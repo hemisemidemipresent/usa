@@ -1,0 +1,199 @@
+/**
+ * Browser-side access to results and map shapes. Islands load data only through this module.
+ *
+ * Today these are static files in public/data/. For live results, point
+ * `resultsUrl` at the live feed or a server route and poll it with `watchResults`; nothing else
+ * needs to change.
+ */
+import type {
+    CountyOffice,
+    CountyResults,
+    CountyResultsIndex,
+    CountyShapes,
+    ElectionYear,
+    GeoNationalShapes,
+    GeoStateShapes,
+    HexMapShapes,
+    PlaceCode,
+    PresidentialResults,
+    RegionMap,
+    StateCode,
+    HouseResults,
+    StatewideOffice,
+    StatewideResults,
+} from "./types.ts";
+
+export function resultsUrl(year: ElectionYear, office: "house"): string;
+export function resultsUrl(year: ElectionYear, office: CountyOffice): string;
+export function resultsUrl(
+    year: ElectionYear,
+    office: "house" | CountyOffice,
+): string {
+    return `/data/results/${year}/${office}.json`;
+}
+
+export const US_MAP_URL = "/data/shapes/usmap.svg";
+
+export function hexShapesUrl(year: ElectionYear): string {
+    return `/data/shapes/hex${year}.json`;
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    return (await response.json()) as T;
+}
+
+export function fetchHouseResults(year: ElectionYear): Promise<HouseResults> {
+    return fetchJson(resultsUrl(year, "house"));
+}
+
+export function fetchStatewideResults(
+    year: ElectionYear,
+    office: StatewideOffice,
+): Promise<StatewideResults> {
+    return fetchJson(resultsUrl(year, office));
+}
+
+export function fetchPresidentialResults(
+    year: ElectionYear,
+): Promise<PresidentialResults> {
+    return fetchJson(resultsUrl(year, "president"));
+}
+
+const hexShapeRequests = new Map<ElectionYear, Promise<HexMapShapes>>();
+
+/** Hexmap shapes for a year, fetched once and shared by every map on the page. */
+export function fetchHexShapes(year: ElectionYear): Promise<HexMapShapes> {
+    let request = hexShapeRequests.get(year);
+    if (!request) {
+        request = fetchJson<HexMapShapes>(hexShapesUrl(year));
+        request.catch(() => hexShapeRequests.delete(year));
+        hexShapeRequests.set(year, request);
+    }
+    return request;
+}
+
+const geoRequests = new Map<string, Promise<unknown>>();
+
+/** Fetches a URL once per page; a failed request is forgotten so it can be retried. */
+function fetchOnce<T>(url: string): Promise<T> {
+    let request = geoRequests.get(url) as Promise<T> | undefined;
+    if (!request) {
+        request = fetchJson<T>(url);
+        request.catch(() => geoRequests.delete(url));
+        geoRequests.set(url, request);
+    }
+    return request;
+}
+
+export function geoNationalShapesUrl(year: ElectionYear): string {
+    return `/data/shapes/geo${year}.json`;
+}
+
+export function geoStateShapesUrl(
+    year: ElectionYear,
+    stateCode: StateCode,
+): string {
+    return `/data/shapes/geo${year}/${stateCode}.json`;
+}
+
+/** The national geographic district map for a year. */
+export function fetchGeoNationalShapes(
+    year: ElectionYear,
+): Promise<GeoNationalShapes> {
+    return fetchOnce(geoNationalShapesUrl(year));
+}
+
+/** One state's detailed geographic district map for a year, for its pop-up. */
+export function fetchGeoStateShapes(
+    year: ElectionYear,
+    stateCode: StateCode,
+): Promise<GeoStateShapes> {
+    return fetchOnce(geoStateShapesUrl(year, stateCode));
+}
+
+/** Which races have county results (avoids asking for files that do not exist). */
+export function fetchCountyResultsIndex(): Promise<CountyResultsIndex> {
+    return fetchOnce("/data/counties/index.json");
+}
+
+/** The key of a race's county results in the index, and the file's name under its year. */
+export function countyResultsKey(
+    year: ElectionYear,
+    office: CountyOffice,
+    stateCode: PlaceCode,
+    special: boolean,
+): string {
+    return `${year}/${office}-${stateCode}${special ? "-special" : ""}`;
+}
+
+export function fetchCountyResults(key: string): Promise<CountyResults> {
+    return fetchOnce(`/data/counties/${key}.json`);
+}
+
+/** A county map by name (see CountyResults.shapes): a state code. */
+export function fetchCountyShapes(name: string): Promise<CountyShapes> {
+    return fetchOnce(`/data/shapes/counties/${name}.json`);
+}
+
+/** A state's region hexmap (see RegionMap); only states in REGION_MAP_STATES have one. */
+export function fetchRegionMap(stateCode: StateCode): Promise<RegionMap> {
+    return fetchOnce(`/data/shapes/regions/${stateCode}.json`);
+}
+
+const presidentMapRequests = new Map<ElectionYear, Promise<string>>();
+
+/**
+ * The presidential map's SVG markup, fetched once, by the first election it applies to (see
+ * presidentMapYear).
+ */
+export function fetchPresidentMap(mapYear: ElectionYear): Promise<string> {
+    let request = presidentMapRequests.get(mapYear);
+    if (!request) {
+        const url = `/data/shapes/president-${mapYear}.svg`;
+        request = fetch(url).then((response) => {
+            if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+            return response.text();
+        });
+        request.catch(() => presidentMapRequests.delete(mapYear));
+        presidentMapRequests.set(mapYear, request);
+    }
+    return request;
+}
+
+let usMapRequest: Promise<string> | undefined;
+
+/** The national state map's SVG markup, fetched once. */
+export function fetchUsMap(): Promise<string> {
+    usMapRequest ??= fetch(US_MAP_URL).then((response) => {
+        if (!response.ok)
+            throw new Error(`${US_MAP_URL}: HTTP ${response.status}`);
+        return response.text();
+    });
+    return usMapRequest;
+}
+
+/**
+ * Calls `onUpdate` with fresh results every `intervalMs` until the returned function is called.
+ * Unused while all results are final; this is where a live refresh timer plugs in.
+ */
+export function watchResults<T>(
+    load: () => Promise<T>,
+    onUpdate: (results: T) => void,
+    intervalMs: number,
+): () => void {
+    let stopped = false;
+    const timer = setInterval(async () => {
+        try {
+            const results = await load();
+            if (!stopped) onUpdate(results);
+        } catch {
+            // Keep showing the last results; the next tick tries again.
+        }
+    }, intervalMs);
+    return () => {
+        stopped = true;
+        clearInterval(timer);
+    };
+}

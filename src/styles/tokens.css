@@ -1,0 +1,59 @@
+/* Registered as a colour so it can fade with the theme: the map panels and the outlines of every
+   shape on them share it, and so stay in step (see global.css). */
+@property --panel {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #f0f0f0;
+}
+
+/* Design tokens. Light theme by default; dark via data-theme. */
+:root {
+    /* How long the page takes to change theme, and the national maps to change year or office. */
+    --theme-time: 0.2s;
+    --map-time: 0.5s;
+    --page: #ffffff;
+    --panel: #f0f0f0;
+    --ink: #222222;
+    --muted: #6b6b6b;
+    --hairline: #d4d4d4;
+    --rule: #222222;
+    --no-data: #d9d9d9;
+    --no-data-ink: #8b8b8b;
+    /* An election held whose results are not in the data yet. */
+    --awaiting: #b3b3b3;
+    --hover: rgba(0, 0, 0, 0.06);
+    --democratic-text: #0b62a4;
+    --republican-text: #c42a12;
+    --independent-text: #9a6c12;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+    --scrim: rgba(20, 20, 20, 0.5);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono:
+        "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+        monospace;
+    /* Margins ("D+12.3"), in a narrower face than the rest of the mono text. */
+    --margin-mono: "Iosevka", var(--mono);
+    color-scheme: light;
+}
+:root[data-theme="dark"] {
+    --page: #171717;
+    --panel: #232323;
+    --ink: #ececec;
+    --muted: #a3a3a3;
+    --hairline: #3a3a3a;
+    --rule: #ececec;
+    --no-data: #3b3b3b;
+    --no-data-ink: #8f8f8f;
+    --awaiting: #5a5a5a;
+    --hover: rgba(255, 255, 255, 0.06);
+    --democratic-text: #66b5ef;
+    --republican-text: #ff8069;
+    --independent-text: #ecc15a;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+    --scrim: rgba(0, 0, 0, 0.65);
+    color-scheme: dark;
+}
+/* While the theme changes (see ThemeToggle), the maps' fills keep pace with the page. */
+:root[data-theme-changing] {
+    --map-time: var(--theme-time);
+}

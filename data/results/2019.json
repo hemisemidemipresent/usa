@@ -1,0 +1,176 @@
+{
+ "year": 2019,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2019,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 22,
+   "republican": 25,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "KY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Andy Beshear",
+      "party": "Dem",
+      "votes": 709890,
+      "percent": 49.19,
+      "won": true
+     },
+     {
+      "name": "Matt Bevin",
+      "party": "GOP",
+      "votes": 704754,
+      "percent": 48.84,
+      "won": false
+     },
+     {
+      "name": "John Hicks",
+      "party": "Lib",
+      "votes": 28433,
+      "percent": 1.97,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 46,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "LA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "John Bel Edwards",
+      "party": "Dem",
+      "votes": 774498,
+      "percent": 51.33,
+      "won": true
+     },
+     {
+      "name": "Eddie Rispone",
+      "party": "GOP",
+      "votes": 734286,
+      "percent": 48.67,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": true,
+    "rankedChoice": false,
+    "firstRound": [
+     {
+      "name": "John Bel Edwards",
+      "party": "Dem",
+      "votes": 625970,
+      "percent": 46.59,
+      "won": true
+     },
+     {
+      "name": "Eddie Rispone",
+      "party": "GOP",
+      "votes": 368319,
+      "percent": 27.42,
+      "won": false
+     },
+     {
+      "name": "Ralph Abraham",
+      "party": "GOP",
+      "votes": 317149,
+      "percent": 23.61,
+      "won": false
+     },
+     {
+      "name": "Oscar Dantzler",
+      "party": "Dem",
+      "votes": 10993,
+      "percent": 0.82,
+      "won": false
+     },
+     {
+      "name": "Patrick Landry",
+      "party": "GOP",
+      "votes": 10966,
+      "percent": 0.82,
+      "won": false
+     },
+     {
+      "name": "Gary Landrieu",
+      "party": "Ind",
+      "votes": 10084,
+      "percent": 0.75,
+      "won": false
+     }
+    ],
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MS",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Tate Reeves",
+      "party": "GOP",
+      "votes": 459396,
+      "percent": 51.91,
+      "won": true
+     },
+     {
+      "name": "Jim Hood",
+      "party": "Dem",
+      "votes": 414368,
+      "percent": 46.83,
+      "won": false
+     },
+     {
+      "name": "David Singletary",
+      "party": "Ind",
+      "votes": 8522,
+      "percent": 0.96,
+      "won": false
+     },
+     {
+      "name": "Bob Hickingbottom",
+      "party": "CST",
+      "votes": 2625,
+      "percent": 0.3,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

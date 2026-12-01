@@ -1,0 +1,7 @@
+---
+// The front page: the latest year's House results.
+import ResultsPage from "../components/static/ResultsPage.astro";
+import { latestYear } from "../lib/data.ts";
+---
+
+<ResultsPage year={latestYear()} office="house" />

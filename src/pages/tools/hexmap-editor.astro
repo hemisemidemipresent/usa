@@ -1,0 +1,25 @@
+---
+// A tool for drawing a state's districts on hexagons: from its geographic district map, north up,
+// on a grid of any size and position, or by redrawing a House hexmap (e.g. Pennsylvania's 2018
+// hexagons into its 2016 districts). Not linked from the site, kept out of the sitemap and
+// search engines.
+import HexmapEditor from "../../components/tools/HexmapEditor.svelte";
+import Base from "../../layouts/Base.astro";
+import { officeYears, stateNames } from "../../lib/data.ts";
+
+const houseYears = officeYears("house");
+---
+
+<Base title="Hexmap editor" noindex>
+    <HexmapEditor
+        client:only="svelte"
+        years={houseYears}
+        stateNames={stateNames()}
+        defaults={{
+            base: "geo",
+            stateCode: "PA",
+            year: houseYears[houseYears.length - 1] ?? 2024,
+            hexYear: 2018,
+        }}
+    />
+</Base>

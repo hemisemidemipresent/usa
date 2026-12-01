@@ -1,0 +1,24 @@
+---
+// National results for one office and year, e.g. /2026/senate/.
+import type { GetStaticPaths } from "astro";
+import ResultsPage from "../../../components/static/ResultsPage.astro";
+import { OFFICES, officeYears } from "../../../lib/data.ts";
+import type { Office } from "../../../lib/types.ts";
+
+export const getStaticPaths = (() =>
+    OFFICES.flatMap((office) =>
+        officeYears(office).map((year) => ({
+            params: { year: String(year), office },
+            props: { year, office },
+        })),
+    )) satisfies GetStaticPaths;
+
+interface Props {
+    year: number;
+    office: Office;
+}
+
+const { year, office } = Astro.props;
+---
+
+<ResultsPage year={year} office={office} />

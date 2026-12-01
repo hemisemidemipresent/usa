@@ -1,0 +1,392 @@
+<!--
+    The results page's single island: masthead tabs, controls, seat tally, maps, closest races,
+    the state pop-up and the tooltip, all driven by one ResultsState. The static notes and credits
+    come in as Astro slots.
+-->
+<script lang="ts">
+    import { onMount, tick, type Snippet } from "svelte";
+    import {
+        documentTitle,
+        mapHint,
+        mapTitle,
+        PAGE_TITLES,
+        sourceNote,
+    } from "../../lib/copy.ts";
+    import {
+        closestContests,
+        electoralVoteTally,
+    } from "../../lib/president.ts";
+    import { parseStateCode } from "../../lib/state-codes.ts";
+    import {
+        ResultsState,
+        setResultsState,
+        type ResultsInit,
+    } from "../../lib/state.svelte.ts";
+    import {
+        closestHouseRaces,
+        closestStatewideRaces,
+        houseSeatTally,
+        statewideSeatTally,
+        type CloseRace,
+    } from "../../lib/summaries.ts";
+    import type { ElectionYear, Office } from "../../lib/types.ts";
+    import ClosestRaces from "../shared/ClosestRaces.svelte";
+    import Legend from "../shared/Legend.svelte";
+    import MarginText from "../shared/MarginText.svelte";
+    import PopularVote from "../shared/PopularVote.svelte";
+    import SeatTally from "../shared/SeatTally.svelte";
+    import GeoDistrictMap from "./GeoDistrictMap.svelte";
+    import HexMap from "./HexMap.svelte";
+    import MapControls from "./MapControls.svelte";
+    import Masthead from "./Masthead.svelte";
+    import NationalMap from "./NationalMap.svelte";
+    import PresidentialMap from "./PresidentialMap.svelte";
+    import StateCounties from "./StateCounties.svelte";
+    import StateDistricts from "./StateDistricts.svelte";
+    import Tooltip from "./Tooltip.svelte";
+
+    interface Props {
+        init: ResultsInit;
+        notes?: Snippet;
+        credits?: Snippet;
+        /** Unused. Declared so Astro's types accept the named slots above as element children. */
+        children?: Snippet;
+    }
+
+    let { init, notes, credits }: Props = $props();
+    // The island is created once per page; later prop changes are not expected.
+    // svelte-ignore state_referenced_locally
+    const results = setResultsState(new ResultsState(init));
+
+    const current = $derived(results.current);
+    const tally = $derived(
+        current.office === "house"
+            ? houseSeatTally(current)
+            : current.office === "president"
+              ? electoralVoteTally(current)
+              : statewideSeatTally(current),
+    );
+    /** Races held this year whose results are not in the data yet (2016 Senate and governor). */
+    const awaitingResults = $derived(
+        (current.office === "senate" || current.office === "governor") &&
+            current.races.some((race) => race.status === "noResults"),
+    );
+    const closest = $derived(
+        current.office === "house"
+            ? closestHouseRaces(current)
+            : current.office === "president"
+              ? closestContests(current, results.stateNames)
+              : closestStatewideRaces(current, results.stateNames),
+    );
+    const SEAT_NOUNS: Record<Office, string> = {
+        house: "seats",
+        senate: "seats",
+        governor: "governors",
+        president: "electoral votes",
+    };
+
+    function openRace({ stateCode, special }: CloseRace) {
+        if (results.office !== "house") {
+            results.openCounties({ stateCode, special });
+            return;
+        }
+        const state = parseStateCode(stateCode);
+        if (state) results.openDistricts(state);
+    }
+
+    let panel: HTMLDivElement;
+    let cycling = $state(false);
+    let cycleTimer: ReturnType<typeof setInterval> | undefined;
+    let pointerOverMap = false;
+
+    function selectOffice(office: Office) {
+        results.change({ office }).then(() => results.prefetchYears(office));
+    }
+
+    /** On page load: district → state → district, then the map holds still. */
+    const AUTO_SWITCHES = 2;
+
+    // On page load the House map shows the state view for 3 seconds and goes back to districts,
+    // holding still while the pointer is over the map or the pop-up is open. Any click, tap or
+    // key press stops it early.
+    function startCycling() {
+        if (cycleTimer || results.office !== "house") return;
+        cycling = true;
+        let switchesLeft = AUTO_SWITCHES;
+        cycleTimer = setInterval(() => {
+            if (
+                pointerOverMap ||
+                results.drawerOpen ||
+                results.office !== "house"
+            ) {
+                return;
+            }
+            results.change({
+                view: results.view === "state" ? "district" : "state",
+            });
+            switchesLeft--;
+            if (switchesLeft === 0) stopCycling();
+        }, 3000);
+    }
+
+    function stopCycling() {
+        if (!cycleTimer) return;
+        clearInterval(cycleTimer);
+        cycleTimer = undefined;
+        cycling = false;
+    }
+
+    /**
+     * ←/→ step through the years anywhere except the office tabs and text fields. With a county
+     * pop-up open, they skip the years in which that state held no such race.
+     */
+    async function stepYear(event: KeyboardEvent) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+        }
+        const active = document.activeElement as HTMLElement | null;
+        if (
+            active &&
+            (active.closest(".office-tabs") ||
+                /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) ||
+                active.isContentEditable)
+        ) {
+            return;
+        }
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const index = results.years.indexOf(results.year) + step;
+        let year: ElectionYear | undefined = results.years[index];
+        if (year === undefined) return;
+        event.preventDefault();
+        const picker = active?.closest(".year-picker");
+        const openRace = results.counties.open;
+        if (openRace && results.office !== "house") {
+            const office = results.office;
+            year = await results
+                .adjacentRaceYear(office, openRace.stateCode, step)
+                .catch(() => undefined);
+            // The pop-up closed or the office changed while years were loading.
+            if (
+                year === undefined ||
+                results.office !== office ||
+                results.counties.open?.stateCode !== openRace.stateCode
+            ) {
+                return;
+            }
+        }
+        await results.change({ year });
+        await tick();
+        // A step button that just reached the first or last year is disabled: keep focus in the picker.
+        if (picker && active instanceof HTMLButtonElement && active.disabled) {
+            picker.querySelector<HTMLElement>("select")?.focus();
+        }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+        if (event.key === "Escape" && results.drawerOpen) {
+            results.closePopUps();
+            return;
+        }
+        stepYear(event);
+    }
+
+    onMount(() => {
+        results.elements.panel = panel;
+        const rememberPointer = (event: PointerEvent) => {
+            results.lastPointer = {
+                clientX: event.clientX,
+                clientY: event.clientY,
+            };
+        };
+        const forgetPointer = (event: MouseEvent) => {
+            if (!event.relatedTarget) results.lastPointer = null;
+        };
+        const hideTooltip = () => results.hideTooltip();
+        addEventListener("pointermove", rememberPointer, { passive: true });
+        document.addEventListener("mouseout", forgetPointer);
+        addEventListener("scroll", hideTooltip, { passive: true });
+        addEventListener("pointerdown", stopCycling, true);
+        addEventListener("keydown", stopCycling, true);
+        addEventListener("keydown", onKeyDown);
+
+        results.prefetchYears(results.office);
+        startCycling();
+
+        return () => {
+            stopCycling();
+            removeEventListener("pointermove", rememberPointer);
+            document.removeEventListener("mouseout", forgetPointer);
+            removeEventListener("scroll", hideTooltip);
+            removeEventListener("pointerdown", stopCycling, true);
+            removeEventListener("keydown", stopCycling, true);
+            removeEventListener("keydown", onKeyDown);
+        };
+    });
+
+    $effect(() => {
+        document.title = documentTitle(results.office, results.year);
+    });
+</script>
+
+<Masthead office={results.office} onSelectOffice={selectOffice} />
+
+<main class="page">
+    <div class="headline-block">
+        <h1>{PAGE_TITLES[results.office]}</h1>
+    </div>
+
+    <MapControls {cycling} onStopCycling={stopCycling} />
+
+    <SeatTally {tally} seatNoun={SEAT_NOUNS[results.office]} />
+    {#if current.office === "president"}
+        <PopularVote results={current} />
+    {/if}
+
+    <section class="section" aria-labelledby="map-title">
+        <div class="section-head">
+            <h2 id="map-title">
+                {mapTitle(
+                    results.office,
+                    results.showingDistricts,
+                    results.year,
+                )}
+            </h2>
+            {#if current.office === "house"}
+                <p class="section-stat">
+                    Popular vote margin (est.)
+                    <b><MarginText margin={current.national.margin} /></b>
+                </p>
+            {/if}
+        </div>
+        <p class="section-subtitle">
+            {mapHint(
+                results.office,
+                results.showingDistricts,
+                results.districtShapes,
+                awaitingResults,
+            )}
+        </p>
+        <div
+            class="map-panel"
+            role="presentation"
+            bind:this={panel}
+            onpointerenter={() => (pointerOverMap = true)}
+            onpointerleave={() => (pointerOverMap = false)}
+        >
+            <NationalMap />
+            <PresidentialMap />
+            <HexMap />
+            <GeoDistrictMap />
+        </div>
+        <Legend
+            showIndependent={results.office === "senate" ||
+                results.office === "governor"}
+            showUncontested={results.showingDistricts}
+            showFlipped={results.office !== "house" || results.showingDistricts}
+            flippedLabel={results.office === "president"
+                ? "Flipped since the last election"
+                : undefined}
+        />
+        <div class="source-line">
+            {#if awaitingResults}
+                <span>Results for {results.year} not yet added</span>
+            {:else}
+                <span>
+                    {sourceNote(results.year, current.resultsAsOf)}
+                </span>
+            {/if}
+        </div>
+        {#if current.office === "president" && current.electorsNote}
+            <p class="electors-note">{current.electorsNote}</p>
+        {/if}
+    </section>
+
+    <div class="lower-sections">
+        <ClosestRaces
+            rows={closest}
+            office={results.office}
+            year={results.year}
+            onOpenRace={openRace}
+        />
+        {@render notes?.()}
+    </div>
+
+    {@render credits?.()}
+</main>
+
+<StateDistricts />
+<StateCounties />
+<Tooltip />
+
+<style>
+    .headline-block {
+        padding: 26px 0 16px;
+        border-bottom: 4px solid var(--rule);
+    }
+    h1 {
+        font-weight: 800;
+        font-size: clamp(26px, 3.6vw, 38px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0;
+        font-variation-settings: "wdth" 85;
+        text-wrap: balance;
+    }
+    .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 24px;
+    }
+    .section-stat {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+    }
+    .section-stat b {
+        font: 500 22px var(--mono);
+        letter-spacing: -0.02em;
+        margin-left: 8px;
+    }
+    .map-panel {
+        background: var(--panel);
+        padding: 18px 18px 12px;
+        position: relative;
+        overflow: hidden;
+    }
+    .source-line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        font: 400 12px var(--mono);
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 10px 0 0;
+    }
+    .electors-note {
+        font: 400 12px/1.5 var(--mono);
+        color: var(--muted);
+        margin: 8px 0 0;
+    }
+    .lower-sections {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 40px;
+        margin-top: 40px;
+    }
+    @media (max-width: 820px) {
+        .lower-sections {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+    @media (max-width: 560px) {
+        .map-panel {
+            padding: 10px 8px 8px;
+        }
+    }
+</style>

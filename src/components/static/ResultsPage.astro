@@ -1,0 +1,39 @@
+---
+// The national results page for one year and office: the ResultsView island, server-rendered
+// with that year's results for that office, plus the static notes and credits.
+import ResultsView from "../interactive/ResultsView.svelte";
+import Credits from "./Credits.astro";
+import Notes from "./Notes.astro";
+import Base from "../../layouts/Base.astro";
+import { documentTitle } from "../../lib/copy.ts";
+import {
+    allOfficeYears,
+    hexMapBounds,
+    officeResults,
+    stateNames,
+} from "../../lib/data.ts";
+import type { ResultsInit } from "../../lib/state.svelte.ts";
+import type { ElectionYear, Office } from "../../lib/types.ts";
+
+interface Props {
+    year: ElectionYear;
+    office: Office;
+}
+
+const { year, office } = Astro.props;
+const init: ResultsInit = {
+    officeYears: allOfficeYears(),
+    stateNames: stateNames(),
+    year,
+    office,
+    results: officeResults(year, office),
+    hexBounds: hexMapBounds(),
+};
+---
+
+<Base title={documentTitle(office, year)}>
+    <ResultsView client:load init={init}>
+        <Notes slot="notes" />
+        <Credits slot="credits" />
+    </ResultsView>
+</Base>

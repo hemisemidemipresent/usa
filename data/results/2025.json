@@ -1,0 +1,97 @@
+{
+ "year": 2025,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2025,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 22,
+   "republican": 26,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "NJ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Mikie Sherrill",
+      "party": "Dem",
+      "votes": 1896610,
+      "percent": 56.88,
+      "won": true
+     },
+     {
+      "name": "Jack Ciattarelli",
+      "party": "GOP",
+      "votes": 1417705,
+      "percent": 42.52,
+      "won": false
+     },
+     {
+      "name": "Vic Kaplan",
+      "party": "Lib",
+      "votes": 11880,
+      "percent": 0.36,
+      "won": false
+     },
+     {
+      "name": "Joanne Kuniansky",
+      "party": "SWP",
+      "votes": 8164,
+      "percent": 0.24,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Abigail Spanberger",
+      "party": "Dem",
+      "votes": 1976857,
+      "percent": 57.58,
+      "won": true
+     },
+     {
+      "name": "Winsome Earle-Sears",
+      "party": "GOP",
+      "votes": 1449586,
+      "percent": 42.22,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 6897,
+      "percent": 0.2,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

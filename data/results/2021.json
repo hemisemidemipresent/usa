@@ -1,0 +1,140 @@
+{
+ "year": 2021,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2021,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 20,
+   "republican": 27,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "CA",
+    "special": true,
+    "candidates": [
+     {
+      "name": "Gavin Newsom",
+      "party": "Dem",
+      "votes": 7944092,
+      "percent": 61.88,
+      "won": true
+     },
+     {
+      "name": "Recall",
+      "party": "Ind",
+      "votes": 4894473,
+      "percent": 38.12,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NJ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Phil Murphy",
+      "party": "Dem",
+      "votes": 1339471,
+      "percent": 51.22,
+      "won": true
+     },
+     {
+      "name": "Jack Ciattarelli",
+      "party": "GOP",
+      "votes": 1255185,
+      "percent": 48,
+      "won": false
+     },
+     {
+      "name": "Madelyn R. Hoffman",
+      "party": "Grn",
+      "votes": 8450,
+      "percent": 0.32,
+      "won": false
+     },
+     {
+      "name": "Gregg Mele",
+      "party": "Lib",
+      "votes": 7768,
+      "percent": 0.3,
+      "won": false
+     },
+     {
+      "name": "Joanne Kuniansky",
+      "party": "SWP",
+      "votes": 4012,
+      "percent": 0.15,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Glenn Youngkin",
+      "party": "GOP",
+      "votes": 1663158,
+      "percent": 50.58,
+      "won": true
+     },
+     {
+      "name": "Terry McAuliffe",
+      "party": "Dem",
+      "votes": 1599470,
+      "percent": 48.64,
+      "won": false
+     },
+     {
+      "name": "Princess Blanding",
+      "party": "PSL",
+      "votes": 23107,
+      "percent": 0.7,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2592,
+      "percent": 0.08,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

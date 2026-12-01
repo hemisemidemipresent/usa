@@ -1,0 +1,26 @@
+/* Iosevka, for margins, hosted here because Google Fonts doesn't have it. The files are Fontsource's
+   (@fontsource/iosevka 5.3.0), cut down with subset-font from about 1 MB each to Latin letters,
+   punctuation, arrows and a few maths signs, without ligatures or alternate letterforms. A
+   character outside those falls back to the next font in --margin-mono. Its licence is beside them.
+   Weights 600 and up use the 700 file. */
+@font-face {
+    font-family: "Iosevka";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/iosevka-400.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Iosevka";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/iosevka-500.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Iosevka";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../assets/fonts/iosevka-700.woff2") format("woff2");
+}

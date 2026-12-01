@@ -1,0 +1,48 @@
+---
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    /** Keep the page out of search engines (tools). */
+    noindex?: boolean;
+}
+
+const { title, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        {noindex && <meta name="robots" content="noindex" />}
+        <script is:inline>
+            (function () {
+                var theme = null;
+                try {
+                    theme = localStorage.getItem("results-theme");
+                } catch (error) {}
+                if (theme !== "dark" && theme !== "light") {
+                    theme =
+                        window.matchMedia &&
+                        matchMedia("(prefers-color-scheme: dark)").matches
+                            ? "dark"
+                            : "light";
+                }
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

@@ -1,0 +1,81 @@
+---
+// "How to read this", including the note on ranked-choice races and runoffs.
+---
+
+<section class="section notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">How to read this</h2>
+    <p class="section-subtitle">
+        What the margins mean and where the estimates come from.
+    </p>
+    <h3>Margins</h3>
+    <p>
+        For senate and governor races, the margin of victory is the gap between
+        the top two candidates' shares of all votes. e.g. D+10 means a 55–45
+        split.
+        <br />
+        For house races, we take the percentage of 2-party vote share instead of
+        raw percentage points in order to make better estimations for
+        uncontested seats.
+        <br />
+        If a race has no Democrat or no Republican, other candidates can count
+        for the missing side; where an independent outpolled one party's
+        candidate, the independent takes that party's side.
+        <br />
+        If no one passes 50% in the first round of a ranked-choice race, its
+        margin is from the final round. The estimated House popular vote still
+        counts first choices.
+    </p>
+    <h3>Estimated House popular vote</h3>
+    <p>
+        Uncontested races and races between two candidates of the same party get
+        an expected margin built from the presidential race on that year's
+        district lines: 2024 for the 2024 and 2026 House, 2020 for 2020 and
+        2022, and 2016 for 2016 and 2018. The district's presidential margin is
+        shifted by the state's average gap between House and presidential
+        margins in its contested districts, and expected turnout is the
+        district's presidential two-party vote scaled by the state's ratio of
+        House to presidential votes in those same districts. These districts get
+        the deepest shade; hover over one to see its calculation.
+    </p>
+    <h3>Presidential elections</h3>
+    <p>
+        Margins are the gap between the top two candidates' shares of all votes,
+        as for senate and governor races. Maine and Nebraska give two electoral
+        votes to their statewide winner and one to the winner of each House
+        district; their districts are drawn schematically, with one set of lines
+        for 2012–2020 and another for 2024. A place is marked as flipped if a
+        different party won it four years earlier; a district is compared with
+        the district of the same number, even where its lines changed. Electoral
+        votes are counted as won in each place, whatever individual electors did
+        later.
+    </p>
+    <h3>Seat totals</h3>
+    <p>
+        Senate and governor totals include seats not up that year. Independents
+        who caucus with Democrats are counted with them; independent governors
+        are counted separately, in yellow.
+    </p>
+</section>
+
+<style>
+    .notes {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+    h3 {
+        font-weight: 700;
+        font-size: 16px;
+        margin: 16px 0 2px;
+    }
+    h3:first-of-type {
+        margin-top: 0;
+    }
+    p {
+        margin: 0;
+        color: var(--ink);
+    }
+    p.section-subtitle {
+        color: var(--muted);
+        margin: 4px 0 14px;
+    }
+</style>

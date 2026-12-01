@@ -1,0 +1,128 @@
+/* Page-wide styles. Component styles live in each component.
+   Data-journalism look: white page, grey chart panels, heavy black rules, grotesk headlines,
+   mono numbers. */
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+html,
+body {
+    margin: 0;
+}
+:root {
+    transition: --panel var(--theme-time);
+}
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    font-variation-settings: "wdth" 100;
+    transition:
+        background-color var(--theme-time),
+        color var(--theme-time);
+}
+button {
+    font: inherit;
+    color: inherit;
+}
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px 56px;
+}
+
+/* segmented buttons: years, map view */
+.segmented {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+}
+.segmented button {
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--ink);
+    padding: 6px 11px;
+    cursor: pointer;
+    font: 500 14px var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+.segmented button:first-child {
+    border-left: 0;
+}
+.segmented button:hover {
+    background: var(--hover);
+}
+.segmented button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--page);
+}
+
+/* sections */
+.section {
+    border-top: 2px solid var(--rule);
+    padding-top: 12px;
+    margin-top: 8px;
+}
+.section h2 {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 0;
+}
+.section .section-subtitle {
+    color: var(--muted);
+    margin: 4px 0 14px;
+    font-size: 15px;
+}
+
+/* map changes: colours morph in place; a redrawn map crossfades with a snapshot of the old one */
+.fading-map {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    animation: map-fade-out 0.45s ease forwards;
+}
+/* A lone copied SVG fills the snapshot; a whole copy keeps the map's own (scoped) styles. */
+.fading-map:not(.whole) > svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.map-fade-in {
+    animation: map-fade-in 0.45s ease;
+}
+@keyframes map-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+@keyframes map-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+@media (max-width: 560px) {
+    .page {
+        padding: 0 14px 40px;
+    }
+    .segmented button {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+}
