@@ -23,19 +23,25 @@ import type {
     StatewideResults,
 } from "./types.ts";
 
+/**
+ * The URL of public/data/, under the site's base path (`base` in astro.config.mjs), which may or
+ * may not end in a slash.
+ */
+const DATA_URL = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/data`;
+
 export function resultsUrl(year: ElectionYear, office: "house"): string;
 export function resultsUrl(year: ElectionYear, office: CountyOffice): string;
 export function resultsUrl(
     year: ElectionYear,
     office: "house" | CountyOffice,
 ): string {
-    return `/data/results/${year}/${office}.json`;
+    return `${DATA_URL}/results/${year}/${office}.json`;
 }
 
-export const US_MAP_URL = "/data/shapes/usmap.svg";
+export const US_MAP_URL = `${DATA_URL}/shapes/usmap.svg`;
 
 export function hexShapesUrl(year: ElectionYear): string {
-    return `/data/shapes/hex${year}.json`;
+    return `${DATA_URL}/shapes/hex${year}.json`;
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -88,14 +94,14 @@ function fetchOnce<T>(url: string): Promise<T> {
 }
 
 export function geoNationalShapesUrl(year: ElectionYear): string {
-    return `/data/shapes/geo${year}.json`;
+    return `${DATA_URL}/shapes/geo${year}.json`;
 }
 
 export function geoStateShapesUrl(
     year: ElectionYear,
     stateCode: StateCode,
 ): string {
-    return `/data/shapes/geo${year}/${stateCode}.json`;
+    return `${DATA_URL}/shapes/geo${year}/${stateCode}.json`;
 }
 
 /** The national geographic district map for a year. */
@@ -115,7 +121,7 @@ export function fetchGeoStateShapes(
 
 /** Which races have county results (avoids asking for files that do not exist). */
 export function fetchCountyResultsIndex(): Promise<CountyResultsIndex> {
-    return fetchOnce("/data/counties/index.json");
+    return fetchOnce(`${DATA_URL}/counties/index.json`);
 }
 
 /** The key of a race's county results in the index, and the file's name under its year. */
@@ -129,17 +135,17 @@ export function countyResultsKey(
 }
 
 export function fetchCountyResults(key: string): Promise<CountyResults> {
-    return fetchOnce(`/data/counties/${key}.json`);
+    return fetchOnce(`${DATA_URL}/counties/${key}.json`);
 }
 
 /** A county map by name (see CountyResults.shapes): a state code. */
 export function fetchCountyShapes(name: string): Promise<CountyShapes> {
-    return fetchOnce(`/data/shapes/counties/${name}.json`);
+    return fetchOnce(`${DATA_URL}/shapes/counties/${name}.json`);
 }
 
 /** A state's region hexmap (see RegionMap); only states in REGION_MAP_STATES have one. */
 export function fetchRegionMap(stateCode: StateCode): Promise<RegionMap> {
-    return fetchOnce(`/data/shapes/regions/${stateCode}.json`);
+    return fetchOnce(`${DATA_URL}/shapes/regions/${stateCode}.json`);
 }
 
 const presidentMapRequests = new Map<ElectionYear, Promise<string>>();
@@ -151,7 +157,7 @@ const presidentMapRequests = new Map<ElectionYear, Promise<string>>();
 export function fetchPresidentMap(mapYear: ElectionYear): Promise<string> {
     let request = presidentMapRequests.get(mapYear);
     if (!request) {
-        const url = `/data/shapes/president-${mapYear}.svg`;
+        const url = `${DATA_URL}/shapes/president-${mapYear}.svg`;
         request = fetch(url).then((response) => {
             if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
             return response.text();
