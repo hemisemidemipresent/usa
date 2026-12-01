@@ -95,45 +95,9 @@
     }
 
     let panel: HTMLDivElement;
-    let cycling = $state(false);
-    let cycleTimer: ReturnType<typeof setInterval> | undefined;
-    let pointerOverMap = false;
 
     function selectOffice(office: Office) {
         results.change({ office }).then(() => results.prefetchYears(office));
-    }
-
-    /** On page load: district → state → district, then the map holds still. */
-    const AUTO_SWITCHES = 2;
-
-    // On page load the House map shows the state view for 3 seconds and goes back to districts,
-    // holding still while the pointer is over the map or the pop-up is open. Any click, tap or
-    // key press stops it early.
-    function startCycling() {
-        if (cycleTimer || results.office !== "house") return;
-        cycling = true;
-        let switchesLeft = AUTO_SWITCHES;
-        cycleTimer = setInterval(() => {
-            if (
-                pointerOverMap ||
-                results.drawerOpen ||
-                results.office !== "house"
-            ) {
-                return;
-            }
-            results.change({
-                view: results.view === "state" ? "district" : "state",
-            });
-            switchesLeft--;
-            if (switchesLeft === 0) stopCycling();
-        }, 3000);
-    }
-
-    function stopCycling() {
-        if (!cycleTimer) return;
-        clearInterval(cycleTimer);
-        cycleTimer = undefined;
-        cycling = false;
     }
 
     /**
@@ -206,20 +170,14 @@
         addEventListener("pointermove", rememberPointer, { passive: true });
         document.addEventListener("mouseout", forgetPointer);
         addEventListener("scroll", hideTooltip, { passive: true });
-        addEventListener("pointerdown", stopCycling, true);
-        addEventListener("keydown", stopCycling, true);
         addEventListener("keydown", onKeyDown);
 
         results.prefetchYears(results.office);
-        startCycling();
 
         return () => {
-            stopCycling();
             removeEventListener("pointermove", rememberPointer);
             document.removeEventListener("mouseout", forgetPointer);
             removeEventListener("scroll", hideTooltip);
-            removeEventListener("pointerdown", stopCycling, true);
-            removeEventListener("keydown", stopCycling, true);
             removeEventListener("keydown", onKeyDown);
         };
     });
@@ -236,7 +194,7 @@
         <h1>{PAGE_TITLES[results.office]}</h1>
     </div>
 
-    <MapControls {cycling} onStopCycling={stopCycling} />
+    <MapControls />
 
     <SeatTally {tally} seatNoun={SEAT_NOUNS[results.office]} />
     {#if current.office === "president"}
@@ -267,13 +225,7 @@
                 awaitingResults,
             )}
         </p>
-        <div
-            class="map-panel"
-            role="presentation"
-            bind:this={panel}
-            onpointerenter={() => (pointerOverMap = true)}
-            onpointerleave={() => (pointerOverMap = false)}
-        >
+        <div class="map-panel" bind:this={panel}>
             <NationalMap />
             <PresidentialMap />
             <HexMap />
