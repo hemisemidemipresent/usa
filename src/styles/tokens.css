@@ -32,7 +32,7 @@
         "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
         monospace;
     /* Margins ("D+12.3"), in a narrower face than the rest of the mono text. */
-    --margin-mono: "Iosevka", var(--mono);
+    --thin-mono: "Iosevka", var(--mono);
     color-scheme: light;
 }
 :root[data-theme="dark"] {

@@ -14,6 +14,7 @@ import type {
     GeoNationalShapes,
     GeoStateShapes,
     HexMapShapes,
+    MapPlaces,
     PlaceCode,
     PresidentialResults,
     RegionMap,
@@ -143,6 +144,11 @@ export function fetchCountyShapes(name: string): Promise<CountyShapes> {
     return fetchOnce(`${DATA_URL}/shapes/counties/${name}.json`);
 }
 
+/** The roads and city labels drawn over a county map, by the map's name. */
+export function fetchMapPlaces(name: string): Promise<MapPlaces> {
+    return fetchOnce(`${DATA_URL}/shapes/places/${name}.json`);
+}
+
 /** A state's region hexmap (see RegionMap); only states in REGION_MAP_STATES have one. */
 export function fetchRegionMap(stateCode: StateCode): Promise<RegionMap> {
     return fetchOnce(`${DATA_URL}/shapes/regions/${stateCode}.json`);
@@ -159,7 +165,8 @@ export function fetchPresidentMap(mapYear: ElectionYear): Promise<string> {
     if (!request) {
         const url = `${DATA_URL}/shapes/president-${mapYear}.svg`;
         request = fetch(url).then((response) => {
-            if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+            if (!response.ok)
+                throw new Error(`${url}: HTTP ${response.status}`);
             return response.text();
         });
         request.catch(() => presidentMapRequests.delete(mapYear));

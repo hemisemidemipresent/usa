@@ -2,6 +2,7 @@
     The national House map of districts as they really are on the ground (Albers USA, Alaska and
     Hawaii as insets), with state borders drawn over them. Hover for a district's tooltip; click
     to open its state's pop-up. Shapes: The Downballot's districts clipped to the shoreline.
+    On narrow screens only its east or west half shows, drawn larger, with buttons to switch.
 -->
 <script lang="ts">
     import { onMount } from "svelte";
@@ -10,6 +11,7 @@
     import { STATE_CODES } from "../../lib/state-codes.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { districtKey, houseRaceFor } from "../../lib/summaries.ts";
+    import MapHalfToggle from "./MapHalfToggle.svelte";
 
     /** Room around the map, in map units, so border strokes are not clipped. */
     const padding = 6;
@@ -32,7 +34,8 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
-    class="geo-map"
+    class="geo-map half-map"
+    class:west={results.mapHalf === "west"}
     data-geomap
     role="img"
     aria-label="Geographic map of results by congressional district"
@@ -70,6 +73,7 @@
                 {/each}
             </g>
         </svg>
+        <MapHalfToggle />
     {/if}
 </div>
 

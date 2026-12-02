@@ -51,6 +51,10 @@ const fileTypes: { pattern: RegExp; typeName: string }[] = [
         typeName: "CountyShapes",
     },
     {
+        pattern: /^public\/data\/shapes\/places\/[A-Z]{2}(-[a-z0-9]+)?\.json$/,
+        typeName: "MapPlaces",
+    },
+    {
         pattern: /^public\/data\/shapes\/regions\/[A-Z]{2}\.json$/,
         typeName: "RegionMap",
     },

@@ -348,7 +348,7 @@
     }
     /* The margin, which fades as its label slides. */
     .us-map :global(text tspan:last-child) {
-        font-family: var(--margin-mono);
+        font-family: var(--thin-mono);
         transition: fill-opacity 0.3s ease;
     }
     .us-map :global(text) {

@@ -135,6 +135,14 @@
                 leadCircleRadius(votes, totalVotes, mapSize) * pixelsPerUnit,
         })),
     );
+    /** Roads and city names over the county map (not the region hexmap). */
+    const places = $derived(
+        office && countyRace
+            ? results.counties.places(results.year, office, countyRace)
+            : undefined,
+    );
+    /** Map units per screen pixel, for city names and dots that keep their size as the map scales. */
+    const pixel = $derived(pixelsPerUnit > 0 ? 1 / pixelsPerUnit : 0);
     const topTwo = $derived(race ? topTwoCandidates(race) : null);
     /** Whether this state also has a region hexmap, and whether it is the one drawn. */
     const hasRegions = $derived(open ? hasRegionMap(open.stateCode) : false);
@@ -492,24 +500,35 @@
                 >
                     <g data-county-shapes={showRegions ? undefined : ""}>
                         {#each Object.entries(shapes.counties) as [code, county] (code)}
+                            {@const fill = showLead
+                                ? NO_DATA_FILL
+                                : countyColors(countyResults, code).fill}
+                            <!-- Counties have no borders: each is outlined in its own fill, only
+                             to close the hairline gaps between neighbours. Regions keep theirs. -->
                             <path
                                 class="county"
                                 data-county={code}
                                 d={county.path}
-                                style:fill={showLead
-                                    ? NO_DATA_FILL
-                                    : countyColors(countyResults, code).fill}
+                                style:fill
+                                style:stroke={showRegions
+                                    ? "var(--panel)"
+                                    : fill}
                                 fill-rule="evenodd"
-                                stroke="var(--panel)"
-                                stroke-width={showRegions
-                                    ? 2
-                                    : showLead
-                                      ? 0.5
-                                      : 0.8}
+                                stroke-width={showRegions ? 2 : 0.6}
                                 stroke-linejoin="round"
                             />
                         {/each}
                     </g>
+                    {#if places}
+                        <g
+                            class="roads"
+                            class:on-grey={showLead}
+                            transition:fade={{ duration: 200 }}
+                        >
+                            <path class="minor-road" d={places.roads.minor} />
+                            <path class="major-road" d={places.roads.major} />
+                        </g>
+                    {/if}
                     {#each leadCircles as circle (circle.code)}
                         <circle
                             transition:fade={{ duration: 400 }}
@@ -578,6 +597,29 @@
                             {/if}
                         {/each}
                     {/if}
+                    {#if places && pixel}
+                        <g class="cities" transition:fade={{ duration: 200 }}>
+                            {#each places.cities as city (city.name)}
+                                <circle
+                                    class="city-dot"
+                                    cx={city.point[0]}
+                                    cy={city.point[1]}
+                                    r={2.5 * pixel}
+                                />
+                                <text
+                                    class="city-name"
+                                    class:main={city.rank === 1}
+                                    x={city.point[0] + city.offset[0] * pixel}
+                                    y={city.point[1] + city.offset[1] * pixel}
+                                    style:text-anchor={city.anchor}
+                                    style:font-size="{12 * pixel}px"
+                                    style:stroke-width="{3 * pixel}px"
+                                >
+                                    {city.name}
+                                </text>
+                            {/each}
+                        </g>
+                    {/if}
                 </svg>
                 {#if regionKey}
                     <RegionKey
@@ -642,13 +684,58 @@
     /* Margin ↔ Size of lead, and year to year: fills and label colours crossfade, labels slide, circles fade. */
     .county {
         cursor: pointer;
-        transition: fill min(0.4s, var(--map-time)) ease;
+        transition:
+            fill min(0.4s, var(--map-time)) ease,
+            stroke min(0.4s, var(--map-time)) ease;
     }
     .county:hover {
         filter: brightness(0.86);
     }
     .lead {
         pointer-events: none;
+    }
+    /* Roads and cities (from The New York Times' county maps) sit over the counties without
+       catching the pointer, so hovering still finds the county underneath. */
+    .roads,
+    .cities {
+        pointer-events: none;
+    }
+    /* Dark in both themes: the county fills under them are light in both. */
+    .roads path {
+        fill: none;
+        stroke: #000;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+    }
+    /* Over the grey counties of "Size of lead", which are dark in the dark theme. */
+    .roads.on-grey path {
+        stroke: var(--ink);
+    }
+    .minor-road {
+        stroke-width: 0.8px;
+        stroke-opacity: 0.16;
+    }
+    .major-road {
+        stroke-width: 1.3px;
+        stroke-opacity: 0.3;
+    }
+    .city-dot {
+        fill: var(--ink);
+        stroke: var(--panel);
+        stroke-width: 1.5px;
+        vector-effect: non-scaling-stroke;
+    }
+    .city-name {
+        font-family: var(--mono);
+        font-weight: 500;
+        fill: var(--ink);
+        stroke: var(--panel);
+        stroke-linejoin: round;
+        paint-order: stroke;
+    }
+    .city-name.main {
+        font-weight: 700;
     }
     /* With the region key: the hexmap on the left, the key in the bottom-right corner; on
        narrow screens, the key under the map, at the left. */

@@ -188,7 +188,7 @@
     }
     .ramp-tick {
         grid-row: 2;
-        font: 400 11px var(--margin-mono);
+        font: 400 11px var(--thin-mono);
         text-align: center;
         white-space: nowrap;
         transform: translateX(-50%);
@@ -215,7 +215,7 @@
         display: flex;
         justify-content: space-between;
         margin-top: 4px;
-        font: 400 11px var(--margin-mono);
+        font: 400 11px var(--thin-mono);
     }
     .continuous-ticks span {
         width: 0;

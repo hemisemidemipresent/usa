@@ -1,6 +1,7 @@
 <!--
     The national House hexmap: one hexagon per district. Hover for the district's tooltip; click
     to open its state's pop-up. The frame covers every year's shapes, so it stays put across years.
+    On narrow screens only its east or west half shows, drawn larger, with buttons to switch.
 -->
 <script lang="ts">
     import { onMount } from "svelte";
@@ -10,6 +11,7 @@
     import { STATE_CODES } from "../../lib/state-codes.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { districtKey, houseRaceFor } from "../../lib/summaries.ts";
+    import MapHalfToggle from "./MapHalfToggle.svelte";
 
     const results = getResultsState();
     const handlers = nationalDistrictHandlers(results);
@@ -32,7 +34,8 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
-    class="hexmap"
+    class="hexmap half-map"
+    class:west={results.mapHalf === "west"}
     data-hexmap
     role="img"
     aria-label="Map of results by congressional district"
@@ -64,6 +67,7 @@
                 </g>
             {/each}
         </svg>
+        <MapHalfToggle />
     {/if}
 </div>
 

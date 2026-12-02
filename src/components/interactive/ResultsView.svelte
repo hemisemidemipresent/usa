@@ -174,12 +174,47 @@
 
         results.prefetchYears(results.office);
 
+        // Back and forward return to the year and office each history entry was pushed for.
+        history.replaceState(historyKey, "");
+        const restoreSelection = (event: PopStateEvent) => {
+            const [year, office] =
+                typeof event.state === "string" ? event.state.split("/") : [];
+            const next = {
+                year: year ? Number(year) : init.year,
+                office: (office as Office | undefined) ?? init.office,
+            };
+            historyKey = selectionKey(next.year, next.office);
+            results
+                .change(next)
+                .then(() => results.prefetchYears(next.office));
+        };
+        addEventListener("popstate", restoreSelection);
+
         return () => {
+            removeEventListener("popstate", restoreSelection);
             removeEventListener("pointermove", rememberPointer);
             document.removeEventListener("mouseout", forgetPointer);
             removeEventListener("scroll", hideTooltip);
             removeEventListener("keydown", onKeyDown);
         };
+    });
+
+    const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+    function selectionKey(year: ElectionYear, office: Office): string {
+        return `${year}/${office}`;
+    }
+
+    /** The year/office the current history entry shows. */
+    // svelte-ignore state_referenced_locally
+    let historyKey = selectionKey(init.year, init.office);
+
+    // Each year and office has its own page (e.g. /2026/senate/): moving to another pushes its URL.
+    $effect(() => {
+        const key = selectionKey(results.year, results.office);
+        if (key === historyKey) return;
+        historyKey = key;
+        history.pushState(key, "", `${BASE}/${key}/`);
     });
 
     $effect(() => {

@@ -7,6 +7,7 @@ import {
     fetchCountyResults,
     fetchCountyResultsIndex,
     fetchCountyShapes,
+    fetchMapPlaces,
     fetchRegionMap,
 } from "./results-client.ts";
 import {
@@ -21,6 +22,7 @@ import type {
     CountyResults,
     CountyShapes,
     ElectionYear,
+    MapPlaces,
     PlaceCode,
     RegionMap,
     StateCode,
@@ -52,6 +54,8 @@ export class CountyPanel {
     }
     /** County maps by name (see CountyResults.shapes). */
     #shapes: Record<string, CountyShapes> = $state.raw({});
+    /** Roads and city labels by county map name; null where they failed to load. */
+    #places: Record<string, MapPlaces | null> = $state.raw({});
     #results: Record<string, CountyResults> = $state.raw({});
     #available: Set<string> | null = $state.raw(null);
 
@@ -102,6 +106,21 @@ export class CountyPanel {
         );
     }
 
+    /**
+     * The roads and city labels drawn over a race's county map, once loaded; none over the region
+     * hexmap, whose coordinates are its own.
+     */
+    places(
+        year: ElectionYear,
+        office: CountyOffice,
+        race: OpenCountyRace,
+    ): MapPlaces | undefined {
+        if (this.showsRegions(race.stateCode)) return undefined;
+        return (
+            this.#places[this.#countyMapName(year, office, race)] ?? undefined
+        );
+    }
+
     /** A state's region hexmap, once loaded (see REGION_MAP_STATES). */
     regionMap(stateCode: PlaceCode): RegionMap | undefined {
         return hasRegionMap(stateCode)
@@ -111,6 +130,12 @@ export class CountyPanel {
 
     async #loadShapes(name: string): Promise<void> {
         if (name in this.#shapes) return;
+        // Roads and cities are only decoration: the map is drawn without them if they fail.
+        fetchMapPlaces(name)
+            .catch(() => null)
+            .then((places) => {
+                this.#places = { ...this.#places, [name]: places };
+            });
         const shapes = await fetchCountyShapes(name);
         this.#shapes = { ...this.#shapes, [name]: shapes };
     }

@@ -24,11 +24,12 @@ also use `DC`.
 | `public/data/shapes/geo{year}.json`                      | National map of real House district boundaries               | `GeoNationalShapes`   |
 | `public/data/shapes/geo{year}/{ST}.json`                 | One state's House district boundaries, in more detail        | `GeoStateShapes`      |
 | `public/data/shapes/counties/{name}.json`                | A state's counties or equivalent areas                       | `CountyShapes`        |
+| `public/data/shapes/places/{name}.json`                  | Roads and city labels drawn over the county map of that name | `MapPlaces`           |
 | `public/data/shapes/regions/{ST}.json`                   | Region hexmap, for the six states listed above               | `RegionMap`           |
 | `public/data/shapes/usmap.svg`                           | National state map                                           | SVG                   |
 | `public/data/shapes/president-{2012,2024}.svg`           | Electoral vote maps (2012 is used until 2020)                | SVG                   |
 
-**[`src/lib/types.ts`](src/lib/types.ts) is the full reference for the JSON format.** 
+**[`src/lib/types.ts`](src/lib/types.ts) is the full reference for the JSON format.**
 It documents the fields in each type.
 
 ## Common conventions
@@ -163,6 +164,11 @@ exceptions are:
   `labelPoint` and `labelRoom`, which is used to check whether its label fits.
 - **`counties/{name}.json`:** `counties`, with a `name`, `path` and optional `labelPoint` for each
   area code.
+- **`places/{name}.json`:** `roads` (`major` and `minor`, each one SVG path of lines) and
+  `cities`, each with a `name`, `point`, `rank`, and the `anchor` and `offset` (in screen pixels)
+  of its label. They use the coordinates of the county map with the same name. They are made by
+  `node scripts/import-nyt-places.mjs` from The New York Times' 2024 county maps, which it fits to
+  our county maps.
 - **`regions/{ST}.json`:** `regions`, each with a `name`, `path`, `labelPoint` and list of county
   codes. Some also have label settings.
 - **SVG maps:** `usmap.svg` identifies states with lowercase codes in `data-st`. The presidential
@@ -198,7 +204,7 @@ in this repository.
 Results come from the Associated Press, Wikipedia, the MIT Election Data and Science Lab, Call the
 Map (with data from civicAPI), and state election offices. The Downballot provides House district
 maps and the presidential results by district used in House estimates. County maps come from the
-U.S. Census Bureau.
+U.S. Census Bureau; the roads and cities drawn on them come from The New York Times.
 
 Sources have different licences, including CC BY-SA 4.0, CC BY 4.0 and CC0 1.0. See the site's
 [credits](src/components/static/Credits.astro) for details. Each county results file also gives its

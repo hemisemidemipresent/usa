@@ -131,7 +131,7 @@
         min-width: 62px;
         text-align: center;
         padding: 2px 6px;
-        font: 500 13px var(--margin-mono);
+        font: 500 13px var(--mono);
         font-variant-numeric: tabular-nums;
     }
     .flip-badge {

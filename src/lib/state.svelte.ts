@@ -114,6 +114,8 @@ export class ResultsState {
     view: MapView = $state("district");
     /** Districts are drawn as hexagons unless the reader picks the geographic map. */
     districtShapes: DistrictShapeKind = $state("hex");
+    /** Which half of a national district map narrow screens show (wider screens show it all). */
+    mapHalf: "east" | "west" = $state("east");
     /** Whether the national map writes each state's margin under its abbreviation. */
     showMargins = $state(true);
     /** The state whose House district pop-up is open. */

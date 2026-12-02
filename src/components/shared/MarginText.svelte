@@ -17,6 +17,6 @@
 
 <style>
     .margin {
-        font-family: var(--margin-mono);
+        font-family: var(--mono);
     }
 </style>

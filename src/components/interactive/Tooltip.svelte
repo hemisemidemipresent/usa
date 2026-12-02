@@ -173,7 +173,7 @@
     .tooltip :global(.margin-line) {
         display: block;
         margin: 2px 0 6px;
-        font: 500 18px var(--margin-mono);
+        font: 500 18px var(--mono);
         font-variant-numeric: tabular-nums;
     }
     .tooltip :global(.margin-line small) {

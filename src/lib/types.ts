@@ -11,11 +11,56 @@
  * `Record<StateCode, …>` covers every state: `validate-data` checks that each one is there.
  */
 export type StateCode =
-    | "AK" | "AL" | "AR" | "AZ" | "CA" | "CO" | "CT" | "DE" | "FL" | "GA"
-    | "HI" | "IA" | "ID" | "IL" | "IN" | "KS" | "KY" | "LA" | "MA" | "MD"
-    | "ME" | "MI" | "MN" | "MO" | "MS" | "MT" | "NC" | "ND" | "NE" | "NH"
-    | "NJ" | "NM" | "NV" | "NY" | "OH" | "OK" | "OR" | "PA" | "RI" | "SC"
-    | "SD" | "TN" | "TX" | "UT" | "VA" | "VT" | "WA" | "WI" | "WV" | "WY";
+    | "AK"
+    | "AL"
+    | "AR"
+    | "AZ"
+    | "CA"
+    | "CO"
+    | "CT"
+    | "DE"
+    | "FL"
+    | "GA"
+    | "HI"
+    | "IA"
+    | "ID"
+    | "IL"
+    | "IN"
+    | "KS"
+    | "KY"
+    | "LA"
+    | "MA"
+    | "MD"
+    | "ME"
+    | "MI"
+    | "MN"
+    | "MO"
+    | "MS"
+    | "MT"
+    | "NC"
+    | "ND"
+    | "NE"
+    | "NH"
+    | "NJ"
+    | "NM"
+    | "NV"
+    | "NY"
+    | "OH"
+    | "OK"
+    | "OR"
+    | "PA"
+    | "RI"
+    | "SC"
+    | "SD"
+    | "TN"
+    | "TX"
+    | "UT"
+    | "VA"
+    | "VT"
+    | "WA"
+    | "WI"
+    | "WV"
+    | "WY";
 
 /**
  * A place with its own presidential result and county pop-up: a state or the District of
@@ -341,6 +386,25 @@ export interface CountyShapes {
             labelPoint?: [number, number];
         }
     >;
+}
+
+/**
+ * `public/data/shapes/places/{name}.json`: the roads and city labels drawn over the county map of
+ * the same name, in its coordinates. Taken from The New York Times' 2024 county maps by
+ * scripts/import-nyt-places.mjs.
+ */
+export interface MapPlaces {
+    /** SVG paths of lines (M x,y L x,y …): the main highways, and the other main roads. */
+    roads: { major: string; minor: string };
+    cities: {
+        name: string;
+        point: [number, number];
+        /** The Times' class, 1 to 4; 1 marks the most important cities (mostly capitals). */
+        rank: number;
+        /** Where the name goes from the point: its text-anchor and offset in screen pixels. */
+        anchor: "start" | "middle" | "end";
+        offset: [number, number];
+    }[];
 }
 
 /**
