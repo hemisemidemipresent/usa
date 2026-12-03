@@ -20,7 +20,8 @@
         </div>
         <div class="tally-caption">
             <div>{tally.caption}</div>
-            {#if tally.barNote}<div>{tally.barNote}</div>{/if}
+            <!-- barNote is trusted HTML built in summaries.ts, never from data -->
+            {#if tally.barNote}<div class="bar-note">{@html tally.barNote}</div>{/if}
             <div>{tally.threshold}</div>
         </div>
         <div class="party-count republican">
@@ -94,6 +95,21 @@
         text-align: center;
         text-wrap: balance;
         padding-bottom: 6px;
+    }
+    /* barNote is {@html}, so its elements need :global to be reached */
+    /* An empty inline-block's baseline is its bottom edge, so each box sits on the text's baseline.
+       The swatches are joined without whitespace in summaries.ts, so margin alone sets the gap. */
+    .bar-note :global(.swatch) {
+        display: inline-block;
+        /* cap height, so the boxes span baseline to top of capitals; 0.73em is JetBrains Mono's */
+        width: 0.73em;
+        height: 0.73em;
+        width: 1cap;
+        height: 1cap;
+        vertical-align: baseline;
+    }
+    .bar-note :global(.swatch + .swatch) {
+        margin-left: 2px;
     }
     .seat-bar {
         position: relative;

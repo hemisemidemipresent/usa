@@ -23,8 +23,15 @@ export const OFFICE_IN_SENTENCE: Record<Office, string> = {
     president: "presidential",
 };
 
-export function documentTitle(office: Office, year: ElectionYear): string {
-    return `${PAGE_TITLES[office]}, ${year}`;
+/** The page's title; with a pop-up open, led by its state, e.g. "Montana: U.S. Senate…". */
+export function documentTitle(
+    office: Office,
+    year: ElectionYear,
+    place?: { name: string; special: boolean } | null,
+): string {
+    const title = `${PAGE_TITLES[office]}, ${year}`;
+    if (!place) return title;
+    return `${place.name}${place.special ? " (special)" : ""}: ${title}`;
 }
 
 export function mapTitle(

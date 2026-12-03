@@ -4,6 +4,7 @@
     import { topTwoCandidates } from "../../../lib/margins.ts";
     import { getResultsState } from "../../../lib/state.svelte.ts";
     import type { CountyCode, PlaceCode } from "../../../lib/types.ts";
+    import CandidateBarChart from "../../shared/CandidateBarChart.svelte";
     import CandidateTable from "../../shared/CandidateTable.svelte";
     import MarginLine from "./MarginLine.svelte";
 
@@ -54,7 +55,7 @@
 <h3>{name}</h3>
 {#if candidates && topTwo}
     <MarginLine margin={topTwo.margin} side={topTwo.side} />
-    <CandidateTable {candidates} />
+    <CandidateBarChart {candidates} />
 {:else if !race}
     <div class="meta">No election in {results.year}.</div>
 {:else if race.status === "noResults"}

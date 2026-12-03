@@ -43,7 +43,7 @@ Click a state or district to open its pop-up.
   hexmap of regions, sized by votes cast (currently experimental). Results are added up from the counties.
 - Some places don't use counties:
     - Alaska uses state house districts.
-    - Connecticut uses towns for Senate and governor races, and counties for president.
+    - Connecticut uses towns.
     - DC is a single area.
 - If a state has both a regular and a special election, the pop-up can switch between them.
 

@@ -14,7 +14,6 @@ import { siteMarginScale } from "./site-margin-scale.ts";
 import type {
     Candidate,
     CountyCode,
-    CountyOffice,
     CountyResults,
     CountyShapes,
     RegionMap,
@@ -92,20 +91,15 @@ export const LEAD_CIRCLE_SCALE = 0.24;
 /**
  * The county map a state is drawn on when no county results name one (a year with no race, or a
  * race without county results): Alaska's house districts were redrawn for 2022, so from 2022 on
- * it is the 2022 plan's map. Connecticut's presidential results are by county, not by town.
+ * it is the 2022 plan's map.
  */
-export function defaultCountyMap(
-    stateCode: string,
-    year: number,
-    office?: CountyOffice,
-): string {
-    if (stateCode === "CT" && office === "president") return "CT-counties";
+export function defaultCountyMap(stateCode: string, year: number): string {
     return stateCode === "AK" && year >= 2022 ? "AK-2022" : stateCode;
 }
 
 /**
  * What a county map's areas are called, by the map's name (CountyResults.shapes, or a state code):
- * Alaska's state house districts (either plan), Connecticut's towns (but not on its county map, `CT-counties`), otherwise counties.
+ * Alaska's state house districts (either plan), Connecticut's towns, otherwise counties.
  */
 export function localUnitName(shapesName: string): {
     singular: string;

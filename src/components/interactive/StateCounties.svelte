@@ -43,6 +43,7 @@
     import PopUpShell from "./PopUpShell.svelte";
     import RegionKey from "./RegionKey.svelte";
     import type { ElectionYear } from "../../lib/types.ts";
+    import CandidateBarChart from "../shared/CandidateBarChart.svelte";
 
     const results = getResultsState();
 
@@ -297,7 +298,7 @@
         localUnitName(
             countyResults?.shapes ??
                 (open && office
-                    ? defaultCountyMap(open.stateCode, results.year, office)
+                    ? defaultCountyMap(open.stateCode, results.year)
                     : ""),
         ),
     );
@@ -379,7 +380,7 @@
         stepYears={raceYears}
     >
         {#snippet controls()}
-            {#if races.length > 1}
+            <!-- {#if races.length > 1}
                 <div class="segmented" role="group" aria-label="Election">
                     {#each races as option (option.special)}<button
                             type="button"
@@ -393,7 +394,7 @@
                             {option.special ? "Special" : "Regular"}
                         </button>{/each}
                 </div>
-            {/if}
+            {/if} -->
             {#if hasRegions}
                 <div class="segmented" role="group" aria-label="Map">
                     <button
@@ -431,29 +432,11 @@
         {#snippet stats()}
             {#if race && topTwo}
                 <div>
-                    <span>Winner</span><b>
-                        {topTwo.winner.name} ({partyAbbreviation(
-                            topTwo.winner.party,
-                        )})
-                    </b>
-                </div>
-                <div>
                     <span>
                         Margin{race.rankedChoice ? " (final round)" : ""}
-                    </span><b>
+                    </span>
+                    <b>
                         <MarginText margin={topTwo.margin} side={topTwo.side} />
-                    </b>
-                </div>
-                <div>
-                    <span>
-                        Votes{race.rankedChoice ? " (final round)" : ""}
-                    </span><b>
-                        {formatVotes(
-                            race.candidates.reduce(
-                                (sum, c) => sum + c.votes,
-                                0,
-                            ),
-                        )}
                     </b>
                 </div>
                 {#if electoralVotes.length}
@@ -469,6 +452,9 @@
                         </b>
                     </div>
                 {/if}
+                <div class='chart'>
+                    <CandidateBarChart candidates={race.candidates}/>
+                </div>
             {:else if race && awaitingResults}
                 <div>
                     <span>
@@ -675,6 +661,9 @@
 {/if}
 
 <style>
+    .chart {
+        flex-basis: 100%;
+    }
     svg {
         width: 100%;
         height: auto;

@@ -12,26 +12,37 @@ import {
     officeResults,
     stateNames,
 } from "../../lib/data.ts";
+import type { OpenPlace } from "../../lib/routes.ts";
 import type { ResultsInit } from "../../lib/state.svelte.ts";
 import type { ElectionYear, Office } from "../../lib/types.ts";
 
 interface Props {
     year: ElectionYear;
     office: Office;
+    /** The state pop-up the page opens with. */
+    place?: OpenPlace;
 }
 
-const { year, office } = Astro.props;
+const { year, office, place } = Astro.props;
+const names = stateNames();
 const init: ResultsInit = {
     officeYears: allOfficeYears(),
-    stateNames: stateNames(),
+    stateNames: names,
     year,
     office,
+    place: place ?? null,
     results: officeResults(year, office),
     hexBounds: hexMapBounds(),
 };
 ---
 
-<Base title={documentTitle(office, year)}>
+<Base
+    title={documentTitle(
+        office,
+        year,
+        place && { name: names[place.stateCode], special: place.special },
+    )}
+>
     <ResultsView client:load init={init}>
         <Notes slot="notes" />
         <Credits slot="credits" />

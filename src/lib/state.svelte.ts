@@ -8,6 +8,7 @@ import type { Bounds } from "./geometry.ts";
 import { CountyPanel, type OpenCountyRace } from "./counties.svelte.ts";
 import { fadeIn, leaveFadingSnapshot } from "./map-transitions.ts";
 import { targetAt } from "./tooltip-targets.ts";
+import type { OpenPlace } from "./routes.ts";
 import { DistrictShapes } from "./district-shapes.svelte.ts";
 import { contestRace, presidentMapYear, type PlaceRace } from "./president.ts";
 import { statewideRaces } from "./margins.ts";
@@ -58,6 +59,8 @@ export interface ResultsInit {
     stateNames: Record<PlaceCode, string>;
     year: ElectionYear;
     office: Office;
+    /** The state pop-up the page opens with, if any. */
+    place: OpenPlace | null;
     results: OfficeResults;
     hexBounds: { national: Bounds; states: Record<StateCode, Bounds> };
 }
@@ -459,6 +462,38 @@ export class ResultsState {
         await tick();
         if (redraw) fadeIn(this.elements.popUpMap);
         if (!wasOpen) this.elements.closeButton?.focus();
+    }
+
+    /**
+     * The open pop-up as its URL names it: the state and, for Senate and governor, whether the
+     * race shown is the special election. Null with no pop-up open.
+     */
+    get openPlace(): OpenPlace | null {
+        if (this.office === "house") {
+            return this.openState === null
+                ? null
+                : { stateCode: this.openState, special: false };
+        }
+        const open = this.counties.open;
+        if (!open) return null;
+        if (this.office === "president") {
+            return { stateCode: open.stateCode, special: false };
+        }
+        if (!this.isLoaded(this.year, this.office)) return open;
+        return this.shownCountyRace(this.office, open);
+    }
+
+    /** Opens the pop-up a URL names for the selected office, or closes any open one. */
+    async openPlaceFromUrl(place: OpenPlace | null): Promise<void> {
+        if (!place) {
+            this.closePopUps();
+        } else if (this.office === "house") {
+            if (place.stateCode !== "DC") {
+                await this.openDistricts(place.stateCode);
+            }
+        } else {
+            await this.openCounties(place);
+        }
     }
 
     /** Closes whichever pop-up is open. */

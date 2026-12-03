@@ -9,7 +9,7 @@
  * Albers, which agree to well under a unit across a state, so each map is fitted with a scale (the
  * y axis flipped) and a shift. The fit matches the centres of counties both maps share, dropping
  * those that differ (where one map clips a county to the shoreline and the other does not).
- * Connecticut (planning regions there, towns and old counties here) and DC (one area) are fitted
+ * Connecticut (planning regions there, towns here) and DC (one area) are fitted
  * by the state's bounding box instead; Alaska's older district map is drawn in the same frame as its
  * 2022 one.
  *

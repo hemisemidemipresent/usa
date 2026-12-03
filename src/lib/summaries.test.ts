@@ -348,13 +348,11 @@ describe("independents", () => {
             const yellow = colors.indexOf(MARGIN_PALETTE.I[2]);
             expect(tally.segments[yellow]?.seats).toBe(1);
             expect(colors[yellow - 1]).toBe(MARGIN_PALETTE.D[3]);
-            expect(tally.barNote).toContain("yellow (independent)");
         }
         const later = statewideSeatTally(
             statewideOf(resultsOf(2018), "governor"),
         );
         expect(later.independent).toBe(0);
-        expect(later.barNote).not.toContain("independent");
     });
 
     it("counts an independent winner separately for governor, with Democrats for Senate", () => {

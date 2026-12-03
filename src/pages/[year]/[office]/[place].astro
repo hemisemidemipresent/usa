@@ -1,0 +1,51 @@
+---
+// A results page with one state's pop-up open, e.g. /2024/senate/MT/ or /2020/senate/GA-special/:
+// the House district pop-up, or the Senate, governor or presidential county pop-up.
+import type { GetStaticPaths } from "astro";
+import ResultsPage from "../../../components/static/ResultsPage.astro";
+import { OFFICES, officeYears, statewideResults } from "../../../lib/data.ts";
+import { placeSlug, type OpenPlace } from "../../../lib/routes.ts";
+import { STATE_CODES } from "../../../lib/state-codes.ts";
+import type { ElectionYear, Office } from "../../../lib/types.ts";
+
+// getStaticPaths runs on its own, without the rest of this script: its helpers live inside it.
+export const getStaticPaths = (() => {
+    /** Every state's pop-up, DC's for president, and each special election's. */
+    function openPlaces(year: ElectionYear, office: Office): OpenPlace[] {
+        const places: OpenPlace[] = STATE_CODES.map((stateCode) => ({
+            stateCode,
+            special: false,
+        }));
+        if (office === "president") {
+            places.push({ stateCode: "DC", special: false });
+        }
+        if (office === "senate" || office === "governor") {
+            for (const race of statewideResults(year, office).races) {
+                if (race.special) {
+                    places.push({ stateCode: race.stateCode, special: true });
+                }
+            }
+        }
+        return places;
+    }
+
+    return OFFICES.flatMap((office) =>
+        officeYears(office).flatMap((year) =>
+            openPlaces(year, office).map((place) => ({
+                params: { year: String(year), office, place: placeSlug(place) },
+                props: { year, office, place },
+            })),
+        ),
+    );
+}) satisfies GetStaticPaths;
+
+interface Props {
+    year: ElectionYear;
+    office: Office;
+    place: OpenPlace;
+}
+
+const { year, office, place } = Astro.props;
+---
+
+<ResultsPage year={year} office={office} place={place} />

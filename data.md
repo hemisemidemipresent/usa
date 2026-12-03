@@ -151,8 +151,7 @@ exceptions are:
 | ------------- | ------------------------------------------ | ---------------------------- |
 | `AK`          | Alaska's state house districts before 2022 | District numbers             |
 | `AK-2022`     | Alaska's state house districts from 2022   | District numbers             |
-| `CT`          | Connecticut's towns (Senate and governor)  | Ten-digit Census town codes  |
-| `CT-counties` | Connecticut's eight counties (president)   | Five-digit county FIPS codes |
+| `CT`          | Connecticut's towns                        | Ten-digit Census town codes  |
 
 ## Map shapes
 

@@ -24,7 +24,7 @@
     );
     const units = $derived(
         localUnitName(
-            defaultCountyMap(contest.stateCode, results.year, "president"),
+            defaultCountyMap(contest.stateCode, results.year),
         ).plural,
     );
     const isDistrict = $derived(unit !== contest.stateCode);

@@ -23,7 +23,7 @@
         const caucus = CAUCUSES_WITH_DEMOCRATS.has(candidate.name)
             ? ", caucuses with D"
             : "";
-        return ` (${partyAbbreviation(candidate.party)}${caucus})`;
+        return ` (${partyAbbreviation(candidate.party)})`;
     }
 </script>
 
@@ -35,7 +35,8 @@
                     <span
                         class="swatch"
                         style:background={candidateSwatch(candidate)}
-                    ></span>{candidate.name === "Others"
+                    ></span>
+                    {candidate.name === "Others"
                         ? "Others / write-ins"
                         : candidate.name}{partySuffix(candidate)}{candidate.won
                         ? " ✓"

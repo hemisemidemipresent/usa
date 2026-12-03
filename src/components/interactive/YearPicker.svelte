@@ -4,6 +4,9 @@
     title and inside the state pop-up.
 -->
 <script lang="ts">
+    import ChevronDown from "@lucide/svelte/icons/chevron-down";
+    import ChevronLeft from "@lucide/svelte/icons/chevron-left";
+    import ChevronRight from "@lucide/svelte/icons/chevron-right";
     import type { ElectionYear } from "../../lib/types.ts";
 
     interface Props {
@@ -62,7 +65,7 @@
         disabled={previous === undefined}
         onclick={() => step(previous)}
     >
-        ‹
+        <ChevronLeft size={16} aria-hidden="true" />
     </button><span class="select">
         <select
             bind:this={select}
@@ -73,9 +76,7 @@
             {#each years as option (option)}
                 <option value={option}>{option}</option>
             {/each}
-        </select><svg class="caret" viewBox="0 0 10 6" aria-hidden="true">
-            <path d="M1 1l4 4 4-4" />
-        </svg>
+        </select><ChevronDown class="caret" size={14} aria-hidden="true" />
     </span><button
         type="button"
         class="step"
@@ -84,15 +85,20 @@
         disabled={next === undefined}
         onclick={() => step(next)}
     >
-        ›
+        <ChevronRight size={16} aria-hidden="true" />
     </button>
 </div>
 
 <style>
+    /* A fixed height, so the step buttons can be exact squares. */
+    .year-picker {
+        height: 32px;
+    }
     .step {
-        font-size: 18px;
-        line-height: 1;
-        padding-inline: 10px;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        padding: 0;
     }
     .step:disabled {
         color: var(--muted);
@@ -114,7 +120,8 @@
         border-radius: 0;
         color: inherit;
         margin: 0;
-        padding: 6px 28px 6px 12px;
+        height: 100%;
+        padding: 0 28px 0 12px;
         cursor: pointer;
         font: 600 14px var(--mono);
         font-variant-numeric: tabular-nums;
@@ -126,19 +133,12 @@
         background: var(--page);
         color: var(--ink);
     }
-    .caret {
+    /* The caret is Lucide's element, so the scoped class needs :global. */
+    .select :global(.caret) {
         position: absolute;
-        right: 10px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
-        width: 10px;
-        height: 6px;
         pointer-events: none;
-    }
-    /* Set on the path itself: the maps' stylesheet strokes every path. */
-    .caret path {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.6;
     }
 </style>

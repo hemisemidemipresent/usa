@@ -89,7 +89,7 @@ export const polygonsArea = (polygons: Point[][]) =>
     polygons.reduce((sum, polygon) => sum + Math.abs(signedArea(polygon)), 0);
 
 /** Clips a polygon to a convex one (Sutherland–Hodgman); the convex polygon winds positively. */
-function clipToConvex(subject: Point[], convex: Point[]): Point[] {
+export function clipToConvex(subject: Point[], convex: Point[]): Point[] {
     let output = subject;
     for (let i = 0; i < convex.length && output.length; i++) {
         const a = convex[i] as Point;
@@ -120,7 +120,7 @@ function clipToConvex(subject: Point[], convex: Point[]): Point[] {
 }
 
 /** Turns every polygon to the same winding, so merged neighbours share edges in opposite directions. */
-function positive(polygon: Point[]): Point[] {
+export function positive(polygon: Point[]): Point[] {
     return signedArea(polygon) < 0 ? [...polygon].reverse() : polygon;
 }
 

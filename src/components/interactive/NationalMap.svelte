@@ -108,9 +108,11 @@
     function prepareSvg(svg: SVGSVGElement) {
         svg.removeAttribute("width");
         svg.removeAttribute("height");
+        // A <style> in inline SVG applies to the whole page: scoped to the map, so it does not
+        // stroke the icons and other SVGs (in dark mode, it turned them as dark as the panel).
         svg.querySelectorAll("style").forEach((style) => {
             style.textContent =
-                "path, rect { stroke: var(--panel); stroke-width: 1; stroke-linejoin: round; }";
+                "[data-us-map] path, [data-us-map] rect { stroke: var(--panel); stroke-width: 1; stroke-linejoin: round; }";
         });
         const defs = document.createElementNS(svgNamespace, "defs");
         defs.innerHTML = flipPatternsMarkup(

@@ -8,6 +8,7 @@ import {
     NO_DATA_FILL,
     deeperShade,
     type Side,
+    UNCONTESTED_COLORS,
 } from "./colors.ts";
 import {
     candidateSide,
@@ -54,7 +55,10 @@ export interface SeatTally {
     threshold: string;
     /** Whether to draw the majority marker at the middle of the bar. */
     showsMajority: boolean;
-    /** Note about the bar, between the caption and the threshold, or null. */
+    /**
+     * Note about the bar, between the caption and the threshold, or null. Rendered as HTML, so it
+     * may hold inline elements (<b>, <span style="…">, …); never put unescaped data text in it.
+     */
     barNote: string | null;
 }
 
@@ -132,7 +136,8 @@ export function statewideSeatTally(results: StatewideResults): SeatTally {
                 color: deeperShade(MARGIN_PALETTE.D[3]),
             },
             { seats: democraticWon, color: MARGIN_PALETTE.D[3] },
-            { seats: independent, color: MARGIN_PALETTE.I[2] },
+            { seats: won.I, color: MARGIN_PALETTE.I[2] },
+            { seats: notUp.independent, color: MARGIN_PALETTE.I[3] },
             { seats: won.R, color: MARGIN_PALETTE.R[3] },
             {
                 seats: notUp.republican,
@@ -144,7 +149,15 @@ export function statewideSeatTally(results: StatewideResults): SeatTally {
             : "Governorships after the election",
         threshold: isSenate ? "51 seats for a majority" : "50 governorships",
         showsMajority: isSenate,
-        barNote: `Darker outer segments are seats not up for election in ${results.year}${notUp.independent ? ", as is yellow (independent)" : ""}.`,
+      barNote: `
+        <span class="swatches">${[
+            `<span class="swatch" style="background:${UNCONTESTED_COLORS.D}"></span>`,
+            `<span class="swatch" style="background:${UNCONTESTED_COLORS.R}"></span>`,
+            notUp.independent
+                ? `<span class="swatch" style="background:${MARGIN_PALETTE.I[3]}"></span> (Ind.)`
+                : "",
+        ].join("")}</span> - not up for election.
+        `,
     };
 }
 
@@ -272,7 +285,8 @@ export function statewideFill(race: StatewideRace): string {
 }
 
 /** Swatch colour for a candidate in tables: safe shade of their side, likely shade for independents. */
-export function candidateSwatch(candidate: Candidate): string {
-    const side = candidateSide(candidate);
-    return side === "I" ? MARGIN_PALETTE.I[2] : MARGIN_PALETTE[side][3];
+export function candidateSwatch(candidate: Candidate, fixedIndex?: 0 | 1 | 2 | 3): string {
+  const side = candidateSide(candidate);
+  if (fixedIndex) return MARGIN_PALETTE[side][fixedIndex];
+  return side === "I" ? MARGIN_PALETTE.I[2] : MARGIN_PALETTE[side][3];
 }

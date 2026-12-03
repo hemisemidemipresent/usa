@@ -90,12 +90,6 @@ describe("defaultCountyMap", () => {
         expect(defaultCountyMap("AK", 2025)).toBe("AK-2022");
         expect(defaultCountyMap("CT", 2025)).toBe("CT");
     });
-
-    it("draws Connecticut by county for president and by town otherwise", () => {
-        expect(defaultCountyMap("CT", 2024, "president")).toBe("CT-counties");
-        expect(defaultCountyMap("CT", 2024, "senate")).toBe("CT");
-        expect(defaultCountyMap("CT", 2022, "governor")).toBe("CT");
-    });
 });
 
 describe("localUnitName", () => {

@@ -1,0 +1,17 @@
+---
+// A tool for drawing a state's region hexmap (public/data/shapes/regions/{ST}.cells.json): pick
+// each region's counties, paint its core and buffer hexagons on a grid of a set number of
+// hexagons, and check that the regions can take every race's share of the votes. Not linked from
+// the site, kept out of the sitemap and search engines.
+import RegionEditor from "../../components/tools/RegionEditor.svelte";
+import Base from "../../layouts/Base.astro";
+import { stateNames } from "../../lib/data.ts";
+---
+
+<Base title="Region editor" noindex>
+    <RegionEditor
+        client:only="svelte"
+        stateNames={stateNames()}
+        defaultState="WI"
+    />
+</Base>

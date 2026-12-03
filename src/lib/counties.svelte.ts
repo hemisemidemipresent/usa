@@ -102,7 +102,7 @@ export class CountyPanel {
     ): string {
         return (
             this.#countyResults(year, office, race)?.shapes ??
-            defaultCountyMap(race.stateCode, year, office)
+            defaultCountyMap(race.stateCode, year)
         );
     }
 
@@ -208,7 +208,7 @@ export class CountyPanel {
         await Promise.all([
             this.#loadShapes(
                 this.#results[key]?.shapes ??
-                    defaultCountyMap(race.stateCode, year, office),
+                    defaultCountyMap(race.stateCode, year),
             ),
             this.#loadRegionMap(race.stateCode),
         ]);

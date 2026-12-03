@@ -16,6 +16,11 @@
         closestContests,
         electoralVoteTally,
     } from "../../lib/president.ts";
+    import {
+        pagePath,
+        parsePagePath,
+        type OpenPlace,
+    } from "../../lib/routes.ts";
     import { parseStateCode } from "../../lib/state-codes.ts";
     import {
         ResultsState,
@@ -174,21 +179,23 @@
 
         results.prefetchYears(results.office);
 
-        // Back and forward return to the year and office each history entry was pushed for.
+        // Back and forward return to the year, office and pop-up each history entry was pushed for.
         history.replaceState(historyKey, "");
         const restoreSelection = (event: PopStateEvent) => {
-            const [year, office] =
-                typeof event.state === "string" ? event.state.split("/") : [];
-            const next = {
-                year: year ? Number(year) : init.year,
-                office: (office as Office | undefined) ?? init.office,
-            };
-            historyKey = selectionKey(next.year, next.office);
-            results
-                .change(next)
-                .then(() => results.prefetchYears(next.office));
+            const page =
+                typeof event.state === "string"
+                    ? parsePagePath(event.state)
+                    : null;
+            restore(
+                page ?? {
+                    year: init.year,
+                    office: init.office,
+                    place: init.place,
+                },
+            ).then(() => results.prefetchYears(results.office));
         };
         addEventListener("popstate", restoreSelection);
+        if (init.place) restore(init);
 
         return () => {
             removeEventListener("popstate", restoreSelection);
@@ -201,24 +208,57 @@
 
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-    function selectionKey(year: ElectionYear, office: Office): string {
-        return `${year}/${office}`;
+    /** The year/office/pop-up the current history entry shows, as pagePath gives it. */
+    // svelte-ignore state_referenced_locally
+    let historyKey = pagePath(init.year, init.office, init.place);
+    /** Set while the page follows a URL, so the steps on the way push no history entries. */
+    let restoring = false;
+
+    /** Shows the year, office and pop-up a URL names, then makes the URL match what is shown. */
+    async function restore(page: {
+        year: ElectionYear;
+        office: Office;
+        place: OpenPlace | null;
+    }): Promise<void> {
+        restoring = true;
+        historyKey = pagePath(page.year, page.office, page.place);
+        try {
+            await results.change({ year: page.year, office: page.office });
+            await results.openPlaceFromUrl(page.place);
+        } finally {
+            restoring = false;
+            // A pop-up the year has no race for, say, may be shown under another URL.
+            const key = pagePath(
+                results.year,
+                results.office,
+                results.openPlace,
+            );
+            if (key !== historyKey) {
+                historyKey = key;
+                history.replaceState(key, "", `${BASE}/${key}/`);
+            }
+        }
     }
 
-    /** The year/office the current history entry shows. */
-    // svelte-ignore state_referenced_locally
-    let historyKey = selectionKey(init.year, init.office);
-
-    // Each year and office has its own page (e.g. /2026/senate/): moving to another pushes its URL.
+    // Each year and office has its own page (e.g. /2026/senate/), and each state's pop-up within
+    // it (e.g. /2026/senate/MT/): moving to another pushes its URL.
     $effect(() => {
-        const key = selectionKey(results.year, results.office);
-        if (key === historyKey) return;
+        const key = pagePath(results.year, results.office, results.openPlace);
+        if (restoring || key === historyKey) return;
         historyKey = key;
         history.pushState(key, "", `${BASE}/${key}/`);
     });
 
     $effect(() => {
-        document.title = documentTitle(results.office, results.year);
+        const place = results.openPlace;
+        document.title = documentTitle(
+            results.office,
+            results.year,
+            place && {
+                name: results.stateNames[place.stateCode],
+                special: place.special,
+            },
+        );
     });
 </script>
 

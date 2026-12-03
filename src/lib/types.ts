@@ -373,8 +373,7 @@ export type CountyCode = string;
 
 /**
  * `public/data/shapes/counties/{name}.json`: a state's counties, upright Albers, ~1000 units.
- * Named by state code. Connecticut's map is its 169 towns (`CT-counties`, for presidential
- * results, its eight counties); Alaska's, its state house districts.
+ * Named by state code. Connecticut's map is its 169 towns; Alaska's, its state house districts.
  */
 export interface CountyShapes {
     counties: Record<
@@ -478,4 +477,69 @@ export interface CountyResults {
  */
 export interface CountyResultsIndex {
     races: string[];
+}
+
+/**
+ * `public/data/shapes/regions/{ST}.cells.json`: a state's region hexmap as cells, made with the
+ * region editor (/tools/region-editor), in the coordinates of its county map. Each race's map is
+ * laid out from it in the browser (src/lib/region-cells.ts): a region's core cells are always its
+ * own, and each buffer cell goes to one of the regions listed on it, so that every region's area
+ * follows its share of the race's votes.
+ */
+export interface RegionCellMap {
+    /** The county map the counties and the cells' coordinates come from (`shapes/counties/{name}.json`). */
+    countyMap: string;
+    /** The whole map is this many hexagons' worth of area. */
+    hexagons: number;
+    regions: Record<
+        string,
+        {
+            name: string;
+            counties: CountyCode[];
+            /** Where the name goes; when left out, on the core cell nearest the region's middle. */
+            labelPoint?: [number, number];
+        }
+    >;
+    /** Each region's average share of the votes (0–1), used when a race's votes are not known. */
+    baseShares: Record<string, number>;
+    /**
+     * The map's pieces: whole or border-cut hexagons, or thirds of hexagons where buffer cells were
+     * split. A piece has either `region` (a core cell) or `buffer` (the regions that may take it).
+     */
+    cells: { path: string; region?: string; buffer?: string[] }[];
+    /** How the editor laid out its grid, so the file can be opened in it again. */
+    grid: RegionGridSettings;
+    /** How regions choose which buffer pieces to take; the layout's defaults when left out. */
+    priority?: RegionPriority;
+}
+
+/**
+ * How regions choose which buffer pieces to take: each piece is scored by these measures, each
+ * times its weight (0 leaves it out), and the lowest score is taken first. Which region takes a
+ * piece next, and so how close regions come to their targets, does not depend on them.
+ */
+export interface RegionPriority {
+    /** Distance from the edge of the region's core (to the nearest core piece). */
+    edge: number;
+    /** Distance from the centre of the region's core. */
+    centre: number;
+    /**
+     * How much the region's border grows (or, negative, shrinks) by taking the piece, counting only
+     * borders between cells, not the state's outline: low scores keep regions compact.
+     */
+    border: number;
+}
+
+/**
+ * The region editor's grid: its size comes from `RegionCellMap.hexagons`. Every cell touching the
+ * state is kept unless under 1% of it lies inside (MIN_SLIVER in src/lib/region-editor.ts).
+ */
+export interface RegionGridSettings {
+    orientation: "pointy" | "flat";
+    /** The grid moved right and down, as fractions (0–1) of the distance after which it repeats. */
+    shift: [number, number];
+    /** Whether border cells follow the state's border, or stay whole hexagons. */
+    clip: boolean;
+    /** Whether buffer cells were split into thirds, so borders move by a third of a hexagon. */
+    splitBuffers: boolean;
 }

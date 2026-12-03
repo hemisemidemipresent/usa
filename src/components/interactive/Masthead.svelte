@@ -45,8 +45,7 @@
             class="office-tabs"
             role="tablist"
             aria-label="Office"
-            bind:this={tabList}
-            onkeydown={moveBetweenTabs}
+
         >
             {#each offices as tab (tab)}
                 <button

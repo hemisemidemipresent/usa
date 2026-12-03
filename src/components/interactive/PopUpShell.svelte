@@ -8,6 +8,7 @@
     import type { Snippet } from "svelte";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import type { ElectionYear } from "../../lib/types.ts";
+    import X from "@lucide/svelte/icons/x";
     import YearPicker from "./YearPicker.svelte";
 
     interface Props {
@@ -71,8 +72,9 @@
                 type="button"
                 bind:this={closeButton}
                 onclick={() => results.closePopUps()}
+                aria-label="Close"
             >
-                x
+                <X size={18} aria-hidden="true" />
             </button>
         </div>
         <div class="head">
@@ -112,7 +114,9 @@
         z-index: 30;
         background: var(--scrim);
         display: flex;
-        align-items: center;
+        /* Pinned to the top, not centred: when the figures change height between years, the
+           title and controls stay put instead of the whole pop-up shifting by half the change. */
+        align-items: flex-start;
         justify-content: center;
         padding: 16px;
     }
@@ -173,15 +177,18 @@
         gap: 8px 12px;
         align-items: center;
     }
+    /* Square, the same height as the year picker. */
     .close-button {
         flex: none;
-    }
-    .close-button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
         background: none;
         border: 1px solid var(--ink);
-        padding: 6px 12px;
+        color: inherit;
         cursor: pointer;
-        font: 500 14px var(--mono);
     }
     .close-button:hover {
         background: var(--hover);
@@ -214,8 +221,15 @@
         overflow: hidden;
     }
     @media (max-width: 560px) {
+        .backdrop {
+            padding: 0;
+            box-shadow: none;
+        }
         .pop-up {
             padding: 14px;
+        }
+        .map-panel {
+            padding: 0;
         }
         /* The longest hint runs to three lines on a phone. */
         .hint {
