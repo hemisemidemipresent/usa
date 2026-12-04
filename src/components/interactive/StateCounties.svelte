@@ -33,6 +33,8 @@
         topTwoCandidates,
     } from "../../lib/margins.ts";
     import { OFFICE_IN_SENTENCE } from "../../lib/copy.ts";
+    import { comparePath } from "../../lib/compare.ts";
+    import GitCompareArrows from "@lucide/svelte/icons/git-compare-arrows";
     import { placeElectoralVotes } from "../../lib/president.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import LeadLegend from "../shared/LeadLegend.svelte";
@@ -285,6 +287,15 @@
             : null,
     );
     const stateName = $derived(open ? results.stateNames[open.stateCode] : "");
+    /** The comparison page, opened on this race; only for races with results by county. */
+    const compareHref = $derived(
+        open && office && race && countyResults && open.stateCode !== "DC"
+            ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${comparePath(
+                  open.stateCode,
+                  { year: results.year, office, special: race.special },
+              )}`
+            : null,
+    );
     const officeName = $derived(office ? OFFICE_IN_SENTENCE[office] : "");
     /** DC is a single area, so there is nothing to break its result down by. */
     const wholePlace = $derived(open?.stateCode === "DC");
@@ -452,8 +463,14 @@
                         </b>
                     </div>
                 {/if}
-                <div class='chart'>
-                    <CandidateBarChart candidates={race.candidates}/>
+                {#if compareHref}
+                    <a class="compare-button" href={compareHref}>
+                        <GitCompareArrows size={16} aria-hidden="true" />
+                        Compare
+                    </a>
+                {/if}
+                <div class="chart">
+                    <CandidateBarChart candidates={race.candidates} />
                 </div>
             {:else if race && awaitingResults}
                 <div>
@@ -782,5 +799,20 @@
     }
     .source a {
         color: inherit;
+    }
+    .compare-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        margin-left: auto;
+        padding: 6px 11px;
+        border: 1px solid var(--ink);
+        color: inherit;
+        text-decoration: none;
+        font: 500 14px var(--mono);
+    }
+    .compare-button:hover {
+        background: var(--hover);
     }
 </style>

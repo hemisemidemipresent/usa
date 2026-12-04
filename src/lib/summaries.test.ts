@@ -345,7 +345,7 @@ describe("independents", () => {
             );
             expect(tally.independent).toBe(1);
             const colors = tally.segments.map(({ color }) => color);
-            const yellow = colors.indexOf(MARGIN_PALETTE.I[2]);
+            const yellow = colors.indexOf(MARGIN_PALETTE.I[3]);
             expect(tally.segments[yellow]?.seats).toBe(1);
             expect(colors[yellow - 1]).toBe(MARGIN_PALETTE.D[3]);
         }

@@ -1,0 +1,39 @@
+---
+// A state's comparison page, e.g. /compare/PA/?current=2024-president&previous=2020-president:
+// two of its statewide races compared county by county. Opened from a race's county pop-up.
+import type { GetStaticPaths } from "astro";
+import StateCompare from "../../components/interactive/StateCompare.svelte";
+import Base from "../../layouts/Base.astro";
+import { compareRaces, stateNames } from "../../lib/data.ts";
+import { STATE_CODES } from "../../lib/state-codes.ts";
+import type { StateCode } from "../../lib/types.ts";
+
+export const getStaticPaths = (() =>
+    STATE_CODES.map((stateCode) => ({
+        params: { state: stateCode },
+        props: { stateCode },
+    }))) satisfies GetStaticPaths;
+
+interface Props {
+    stateCode: StateCode;
+}
+
+const { stateCode } = Astro.props;
+const stateName = stateNames()[stateCode];
+const races = compareRaces(stateCode);
+---
+
+<Base title={`${stateName}: comparing election results by county`}>
+    {races.length > 0 ? (
+        <StateCompare
+            client:load
+            stateCode={stateCode}
+            stateName={stateName}
+            races={races}
+        />
+    ) : (
+        <main class="page">
+            <p>{stateName} has no results by county.</p>
+        </main>
+    )}
+</Base>

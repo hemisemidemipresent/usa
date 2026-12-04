@@ -58,7 +58,7 @@
                     </span>
                     <span class="votes">{Intl.NumberFormat().format(bar.votes)}</span>
                 </span>
-                <span class="share" role="cell">
+                <span class="share" role="cell" style:color={bar.innerColor} style:font-weight={700}>
                     {formatShare(bar.votes, total)}%
                 </span>
             </div>

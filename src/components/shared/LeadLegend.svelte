@@ -11,9 +11,13 @@
         sides: Side[];
         /** Round vote counts and their circle radius on screen, in pixels. */
         sizes: { votes: number; radius: number }[];
+        /** Colour keys in place of one per side (the comparison page's gains and losses). */
+        keys?: { color: string; label: string }[];
+        /** What the size key's vote counts are. */
+        sizeLabel?: string;
     }
 
-    let { sides, sizes }: Props = $props();
+    let { sides, sizes, keys, sizeLabel = "votes ahead" }: Props = $props();
 
     const names: Record<Side, string> = {
         D: "Democratic lead",
@@ -23,19 +27,19 @@
 </script>
 
 <div class="legend">
-    {#each sides as side (side)}
+    {#each keys ?? sides.map( (side) => ({ color: MARGIN_PALETTE[side][2], label: names[side] }) ) as key (key.label)}
         <div class="key">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <circle
                     cx="8"
                     cy="8"
                     r="7"
-                    fill={MARGIN_PALETTE[side][2]}
+                    fill={key.color}
                     fill-opacity="0.28"
-                    stroke={MARGIN_PALETTE[side][2]}
+                    stroke={key.color}
                     stroke-width="1.5"
                 />
-            </svg>{names[side]}
+            </svg>{key.label}
         </div>
     {/each}
     {#if sizes.length}
@@ -72,7 +76,7 @@
                     </text>
                 {/each}
             </svg>
-            <span>votes ahead</span>
+            <span>{sizeLabel}</span>
         </div>
     {/if}
 </div>

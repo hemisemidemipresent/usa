@@ -31,6 +31,8 @@
          * the separate Independent key.
          */
         axis?: MarginAxis | null;
+        /** The margin the continuous bar's ends stand for, if not CONTINUOUS_MARGIN_MAX. */
+        maxMargin?: number;
     }
 
     let {
@@ -41,6 +43,7 @@
         continuous = false,
         opponent = "R",
         axis = null,
+        maxMargin = CONTINUOUS_MARGIN_MAX,
     }: Props = $props();
 
     const ends = $derived(axis ?? PARTY_AXIS);
@@ -79,13 +82,12 @@
     function independentGradient(theme: Theme): string {
         return `linear-gradient(to right, ${sideStops("I", theme).join(", ")})`;
     }
-    const half = CONTINUOUS_MARGIN_MAX / 2;
     const continuousTicks = $derived([
-        `${ends.left.letter}+${CONTINUOUS_MARGIN_MAX}`,
-        `${ends.left.letter}+${half}`,
+        `${ends.left.letter}+${maxMargin}`,
+        `${ends.left.letter}+${maxMargin / 2}`,
         "0",
-        `${ends.right.letter}+${half}`,
-        `${ends.right.letter}+${CONTINUOUS_MARGIN_MAX}`,
+        `${ends.right.letter}+${maxMargin / 2}`,
+        `${ends.right.letter}+${maxMargin}`,
     ]);
 </script>
 

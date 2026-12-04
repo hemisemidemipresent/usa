@@ -14,8 +14,12 @@ import {
     unionBounds,
     type Bounds,
 } from "./geometry.ts";
+import { raceLabel, raceSlug, type CompareRace } from "./compare.ts";
 import { byState, stateEntries } from "./state-codes.ts";
 import type {
+    CountyOffice,
+    CountyResults,
+    CountyResultsIndex,
     DistrictKey,
     ElectionYear,
     HexMapShapes,
@@ -195,4 +199,102 @@ export function houseRace(
     districtKey: DistrictKey,
 ): HouseRace | undefined {
     return houseResults(year).districts[districtKey];
+}
+
+function readPublicJson<T>(...pathParts: string[]): T {
+    return JSON.parse(
+        readFileSync(
+            join(process.cwd(), "public", "data", ...pathParts),
+            "utf8",
+        ),
+    ) as T;
+}
+
+const OFFICE_ORDER: Record<CountyOffice, number> = {
+    president: 0,
+    senate: 1,
+    governor: 2,
+};
+
+/**
+ * A place's statewide races with county results, newest first, for the comparison page: their
+ * candidates (by votes added up across the counties) and statewide winner.
+ */
+export function compareRaces(stateCode: PlaceCode): CompareRace[] {
+    const index = readPublicJson<CountyResultsIndex>("counties", "index.json");
+    const races: CompareRace[] = [];
+    for (const key of index.races) {
+        const match =
+            /^(\d{4})\/(president|senate|governor)-([A-Z]{2})(-special)?$/.exec(
+                key,
+            );
+        if (!match || match[3] !== stateCode) continue;
+        const year = Number(match[1]);
+        const office = match[2] as CountyOffice;
+        const special = Boolean(match[4]);
+        const results = readPublicJson<CountyResults>(
+            "counties",
+            `${key}.json`,
+        );
+        const candidates = results.candidates
+            .map((candidate, i) => ({
+                name: candidate.name,
+                party: candidate.party,
+                votes: Object.values(results.counties).reduce(
+                    (sum, row) => sum + (row.votes[i] ?? 0),
+                    0,
+                ),
+            }))
+            .sort((a, b) => b.votes - a.votes);
+        const leader = candidates[0];
+        if (!leader) continue;
+        races.push({
+            slug: raceSlug(year, office, special),
+            year,
+            office,
+            special,
+            label: raceLabel(year, office, special),
+            shapes: results.shapes,
+            candidates,
+            winner:
+                statewideWinner(year, office, stateCode, special, candidates) ??
+                leader.name,
+        });
+    }
+    return races.sort(
+        (a, b) =>
+            b.year - a.year ||
+            OFFICE_ORDER[a.office] - OFFICE_ORDER[b.office] ||
+            Number(a.special) - Number(b.special),
+    );
+}
+
+/** The statewide winner's name, when they are among the candidates with county results. */
+function statewideWinner(
+    year: ElectionYear,
+    office: CountyOffice,
+    stateCode: PlaceCode,
+    special: boolean,
+    candidates: { name: string }[],
+): string | undefined {
+    let statewide: { name: string; won: boolean }[] = [];
+    try {
+        if (office === "president") {
+            statewide =
+                presidentialResults(year).contests[stateCode]?.candidates ?? [];
+        } else {
+            statewide =
+                statewideResults(year, office).races.find(
+                    (race) =>
+                        race.stateCode === stateCode &&
+                        race.special === special,
+                )?.candidates ?? [];
+        }
+    } catch {
+        return undefined;
+    }
+    const winner = statewide.find((candidate) => candidate.won)?.name;
+    return candidates.some((candidate) => candidate.name === winner)
+        ? winner
+        : undefined;
 }
