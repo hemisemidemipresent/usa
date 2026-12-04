@@ -6,7 +6,7 @@
  *
  * One MapZoom per map: `use:zoom.action={{ … }}` on the element around the map's SVG, and
  * `<ZoomControls {zoom} />` beside it. Over a map the wheel never scrolls the page; one finger
- * scrolls it as usual until there is somewhere to pan to.
+ * scrolls it as usual until there is somewhere to pan to, and from then on pans the map.
  */
 import { MediaQuery } from "svelte/reactivity";
 import {
@@ -304,16 +304,14 @@ export class MapZoom {
             !!view &&
             view.x + view.width < base.x + base.width - EPSILON;
         if (this.#node) {
-            // Zoomed, one finger pans every way; with only sideways room, it pans sideways and
-            // scrolls the page up and down; otherwise it scrolls the page. On small screens the
-            // page may always scroll: one finger pans the map until it can go no further, and from
-            // there scrolls the page (see #onTouchMove). Two fingers zoom the map, never the page.
-            this.#node.style.touchAction =
-                narrowScreen.current || !this.#oneFingerPans()
-                    ? "pan-x pan-y"
-                    : scale > 1 + EPSILON
-                      ? "none"
-                      : "pan-y";
+            // Zoomed, one finger pans every way and never scrolls the page; with only sideways
+            // room, it pans sideways and scrolls the page up and down; otherwise it scrolls the
+            // page. Two fingers zoom the map, never the page.
+            this.#node.style.touchAction = !this.#oneFingerPans()
+                ? "pan-x pan-y"
+                : scale > 1 + EPSILON
+                  ? "none"
+                  : "pan-y";
         }
         this.#options.onZoom?.(scale);
     }
@@ -399,20 +397,8 @@ export class MapZoom {
             event.touches.length >= 2 && this.#last.distance > 0
                 ? now.distance / this.#last.distance
                 : 1;
-        const before = this.#view;
         this.#step(this.#last.mid, now.mid, factor);
-        const after = this.#view;
-        const moved =
-            !before ||
-            !after ||
-            Math.abs(after.x - before.x) > EPSILON ||
-            Math.abs(after.y - before.y) > EPSILON ||
-            Math.abs(after.width - before.width) > EPSILON;
-        // On small screens a finger that can move the map no further (at its edge, or with
-        // nowhere to pan that way) is left to scroll the page, which takes the gesture from there.
-        if (moved || event.touches.length >= 2 || !narrowScreen.current) {
-            event.preventDefault();
-        }
+        event.preventDefault();
         this.#last = now;
         const [startX, startY] = this.#start;
         if (Math.hypot(now.mid[0] - startX, now.mid[1] - startY) > TAP_SLOP) {
