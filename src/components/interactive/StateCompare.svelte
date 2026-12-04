@@ -53,6 +53,8 @@
     import Legend from "../shared/Legend.svelte";
     import MarginText from "../shared/MarginText.svelte";
     import ThemeToggle from "./ThemeToggle.svelte";
+    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import ZoomControls from "./ZoomControls.svelte";
     import ArrowLeft from "@lucide/svelte/icons/arrow-left";
     import ChevronDown from "@lucide/svelte/icons/chevron-down";
     import Expand from "@lucide/svelte/icons/expand";
@@ -426,8 +428,16 @@
             ? Math.min(mapWidth / width, mapHeight / height)
             : 0;
     });
-    /** Map units per screen pixel, for city names and dots that keep their size as the map scales. */
-    const pixel = $derived(pixelsPerUnit > 0 ? 1 / pixelsPerUnit : 0);
+    /** The map's zoom (see map-zoom.svelte.ts), and how far in it is. */
+    const mapZoom = new MapZoom();
+    let zoom = $state(1);
+    /**
+     * Map units per screen pixel, for city names and dots that keep their size as the map scales
+     * or is zoomed.
+     */
+    const pixel = $derived(
+        pixelsPerUnit > 0 ? 1 / (pixelsPerUnit * zoom) : 0,
+    );
     const sizeKey = $derived(
         leadKeyValues(largestChange).map((votes) => ({
             votes,
@@ -653,7 +663,14 @@
         </div>
     {/if}
 
-    <div class="map-panel">
+    <div
+        class="map-panel"
+        use:mapZoom.action={{
+            key: stateCode,
+            onGesture: () => (hovered = null),
+            onZoom: (scale) => (zoom = scale),
+        }}
+    >
         {#if shapes && frame}
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <svg
@@ -724,6 +741,7 @@
                     </g>
                 {/if}
             </svg>
+            <ZoomControls zoom={mapZoom} />
         {:else}
             <p class="loading">
                 {loadError ? "The results could not be loaded." : "Loading…"}
@@ -995,7 +1013,7 @@
         margin: 14px 0 0;
         font-size: 15px;
         line-height: 1.4;
-        max-width: 75ch;
+
     }
     .stats {
         display: flex;
@@ -1019,6 +1037,7 @@
         letter-spacing: -0.02em;
     }
     .map-panel {
+        position: relative;
         background: var(--panel);
         padding: 14px;
         margin-top: 14px;

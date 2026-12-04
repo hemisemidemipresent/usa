@@ -13,9 +13,12 @@
     import { contestFor, presidentMapYear } from "../../lib/president.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { presidentialMapTarget } from "../../lib/tooltip-targets.ts";
+    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import ZoomControls from "./ZoomControls.svelte";
     import type { ElectionYear, PresidentialResults } from "../../lib/types.ts";
 
     const results = getResultsState();
+    const zoom = new MapZoom();
     const svgNamespace = "http://www.w3.org/2000/svg";
 
     let container: HTMLDivElement;
@@ -114,10 +117,17 @@
     aria-label="Map of electoral votes by state"
     hidden={!shown}
     bind:this={container}
+    use:zoom.action={{
+        key: presidentMapYear(results.year),
+        onGesture: () => results.hideTooltip(),
+    }}
     onmousemove={onMouseMove}
     onmouseleave={() => results.hideTooltip()}
     onclick={onClick}
 ></div>
+{#if shown}
+    <ZoomControls {zoom} />
+{/if}
 {#if loadError && shown}
     <p class="load-error">The map could not be loaded ({loadError}).</p>
 {/if}

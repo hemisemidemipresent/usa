@@ -149,7 +149,7 @@ export function statewideSeatTally(results: StatewideResults): SeatTally {
             : "Governorships after the election",
         threshold: isSenate ? "51 seats for a majority" : "50 governorships",
         showsMajority: isSenate,
-      barNote: `
+        barNote: `
         <span class="swatches">${[
             `<span class="swatch" style="background:${UNCONTESTED_COLORS.D}"></span>`,
             `<span class="swatch" style="background:${UNCONTESTED_COLORS.R}"></span>`,
@@ -161,15 +161,21 @@ export function statewideSeatTally(results: StatewideResults): SeatTally {
     };
 }
 
-/** "PA-7", or "AK at-large" for a state with a single district. */
+/**
+ * "PA-7", or "AK at-large" for a state with a single district. Given the state's name, it is
+ * written out: "Pennsylvania-7". (The name is passed in: this module runs in the browser, where
+ * data.ts, which reads files, cannot.)
+ */
 export function districtLabel(
     stateCode: StateCode,
     districtNumber: number,
     districtCount: number,
+    stateName?: string,
 ): string {
+    const state = stateName ?? stateCode;
     return districtCount === 1
-        ? `${stateCode} at-large`
-        : `${stateCode}-${districtNumber}`;
+        ? `${state} at-large`
+        : `${state}-${districtNumber}`;
 }
 
 export function districtKey(
@@ -285,8 +291,11 @@ export function statewideFill(race: StatewideRace): string {
 }
 
 /** Swatch colour for a candidate in tables: safe shade of their side, likely shade for independents. */
-export function candidateSwatch(candidate: Candidate, fixedIndex?: 0 | 1 | 2 | 3): string {
-  const side = candidateSide(candidate);
-  if (fixedIndex) return MARGIN_PALETTE[side][fixedIndex];
-  return side === "I" ? MARGIN_PALETTE.I[2] : MARGIN_PALETTE[side][3];
+export function candidateSwatch(
+    candidate: Candidate,
+    fixedIndex?: 0 | 1 | 2 | 3,
+): string {
+    const side = candidateSide(candidate);
+    if (fixedIndex) return MARGIN_PALETTE[side][fixedIndex];
+    return side === "I" ? MARGIN_PALETTE.I[2] : MARGIN_PALETTE[side][3];
 }

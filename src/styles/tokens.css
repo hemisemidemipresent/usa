@@ -22,6 +22,8 @@
     /* An election held whose results are not in the data yet. */
     --awaiting: #b3b3b3;
     --hover: rgba(0, 0, 0, 0.06);
+    /* The zoom and pan buttons floating over a map: lighter than its panel, a little see-through. */
+    --map-button: rgba(255, 255, 255, 0.82);
     --democratic-text: #0b62a4;
     --republican-text: #c42a12;
     --independent-text: #9a6c12;
@@ -46,6 +48,7 @@
     --no-data-ink: #8f8f8f;
     --awaiting: #5a5a5a;
     --hover: rgba(255, 255, 255, 0.06);
+    --map-button: rgba(64, 64, 64, 0.82);
     --democratic-text: #66b5ef;
     --republican-text: #ff8069;
     --independent-text: #ecc15a;

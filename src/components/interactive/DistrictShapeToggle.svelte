@@ -13,7 +13,7 @@
 
     const options: { value: DistrictShapeKind; text: string }[] = [
         { value: "hex", text: "Hexagons" },
-        { value: "geo", text: "Geographic" },
+        { value: "geo", text: "Geographical" },
     ];
 </script>
 

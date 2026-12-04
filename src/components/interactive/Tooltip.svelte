@@ -18,7 +18,7 @@
     import { houseRaceFor } from "../../lib/summaries.ts";
     import { countyCandidates } from "../../lib/county-results.ts";
     import CountyTooltip from "./tooltips/CountyTooltip.svelte";
-    import DistrictTooltip from "./tooltips/DistrictTooltip.svelte";
+    import HouseDistrictTooltip from "./tooltips/HouseDistrictTooltip.svelte";
     import HouseStateTooltip from "./tooltips/HouseStateTooltip.svelte";
     import PresidentialTooltip from "./tooltips/PresidentialTooltip.svelte";
     import RaceTooltip from "./tooltips/RaceTooltip.svelte";
@@ -134,7 +134,7 @@
         {:else if target.kind === "statewide"}
             <RaceTooltip stateCode={target.stateCode} part={target.part} />
         {:else}
-            <DistrictTooltip
+            <HouseDistrictTooltip
                 stateCode={target.stateCode}
                 districtNumber={target.districtNumber}
             />

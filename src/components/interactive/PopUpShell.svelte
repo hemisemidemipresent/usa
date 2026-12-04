@@ -9,6 +9,8 @@
     import { getResultsState } from "../../lib/state.svelte.ts";
     import type { ElectionYear } from "../../lib/types.ts";
     import X from "@lucide/svelte/icons/x";
+    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import ZoomControls from "./ZoomControls.svelte";
     import YearPicker from "./YearPicker.svelte";
 
     interface Props {
@@ -26,6 +28,10 @@
         onMapClick: (event: MouseEvent) => void;
         /** The years ‹ and › step between, when not every year (see YearPicker). */
         stepYears?: ElectionYear[];
+        /** The map's pinch zoom resets when this changes (another state or kind of map). */
+        zoomKey?: unknown;
+        /** Called with the map's zoom scale, for labels that keep their size on screen. */
+        onZoom?: (scale: number) => void;
     }
 
     let {
@@ -38,9 +44,12 @@
         onMapPointerMove,
         onMapClick,
         stepYears,
+        zoomKey,
+        onZoom,
     }: Props = $props();
 
     const results = getResultsState();
+    const zoom = new MapZoom();
     let closeButton: HTMLButtonElement | undefined = $state();
     let mapPanel: HTMLDivElement | undefined = $state();
     let mapElement: HTMLDivElement | undefined = $state();
@@ -96,12 +105,18 @@
             <div
                 data-pop-up-map
                 bind:this={mapElement}
+                use:zoom.action={{
+                    key: zoomKey,
+                    onGesture: () => results.hideTooltip(),
+                    onZoom,
+                }}
                 onmousemove={onMapPointerMove}
                 onmouseleave={() => results.hideTooltip()}
                 onclick={onMapClick}
             >
                 {@render map()}
             </div>
+            <ZoomControls {zoom} />
         </div>
         {@render footer?.()}
     </div>

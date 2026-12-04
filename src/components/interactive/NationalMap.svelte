@@ -25,6 +25,8 @@
         topTwoCandidates,
     } from "../../lib/margins.ts";
     import { fetchUsMap } from "../../lib/results-client.ts";
+    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import ZoomControls from "./ZoomControls.svelte";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import {
         nationalMapTarget,
@@ -35,6 +37,7 @@
     import type { StateCode, StatewideRace } from "../../lib/types.ts";
 
     const results = getResultsState();
+    const zoom = new MapZoom();
     const svgNamespace = "http://www.w3.org/2000/svg";
     /** How far an abbreviation with no margin under it moves down, to the label's centre. */
     const CENTRED_LABEL_SHIFT = 7;
@@ -322,10 +325,17 @@
     aria-label="Map of results by state"
     hidden={!shown}
     bind:this={container}
+    use:zoom.action={{
+        key: results.office,
+        onGesture: () => results.hideTooltip(),
+    }}
     onmousemove={onMouseMove}
     onmouseleave={onMouseLeave}
     onclick={onClick}
 ></div>
+{#if shown}
+    <ZoomControls {zoom} />
+{/if}
 {#if loadError}
     <p class="load-error">
         The results data could not be loaded ({loadError}).

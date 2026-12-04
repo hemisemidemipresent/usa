@@ -29,13 +29,13 @@
                 aria-pressed={results.view === "state"}
                 onclick={() => results.change({ view: "state" })}
             >
-                By state
+                States
             </button><button
                 type="button"
                 aria-pressed={results.view === "district"}
                 onclick={() => results.change({ view: "district" })}
             >
-                By district
+                Districts
             </button>
         </div>
     </div>

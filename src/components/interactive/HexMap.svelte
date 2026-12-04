@@ -1,7 +1,8 @@
 <!--
     The national House hexmap: one hexagon per district. Hover for the district's tooltip; click
     to open its state's pop-up. The frame covers every year's shapes, so it stays put across years.
-    On narrow screens only its east or west half shows, drawn larger, with buttons to switch.
+    On narrow screens a little over half its width shows at once, drawn larger, and it pans
+    sideways across the rest.
 -->
 <script lang="ts">
     import { onMount } from "svelte";
@@ -11,11 +12,18 @@
     import { STATE_CODES } from "../../lib/state-codes.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { districtKey, houseRaceFor } from "../../lib/summaries.ts";
-    import MapHalfToggle from "./MapHalfToggle.svelte";
+    import { MapZoom, narrowScreen } from "../../lib/map-zoom.svelte.ts";
+    import {
+        NARROW_MAP_FRACTION,
+        narrowAspectRatio,
+        parseViewBox,
+    } from "../../lib/zoom-view.ts";
+    import ZoomControls from "./ZoomControls.svelte";
 
     const results = getResultsState();
     const handlers = nationalDistrictHandlers(results);
     let container: HTMLDivElement;
+    const zoom = new MapZoom();
 
     onMount(() => {
         results.elements.hexMap = container;
@@ -23,6 +31,7 @@
 
     const viewBox = viewBoxAround(results.hexBounds.national, HEXMAP_PADDING);
     const patterns = flipPatternsMarkup("hex", viewBox);
+    const frame = parseViewBox(viewBox)!;
     const showing = $derived(
         results.showingDistricts && results.districtShapes === "hex",
     );
@@ -34,19 +43,28 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
-    class="hexmap half-map"
-    class:west={results.mapHalf === "west"}
+    class="hexmap"
     data-hexmap
     role="img"
     aria-label="Map of results by congressional district"
     hidden={!showing}
     bind:this={container}
+    use:zoom.action={{
+        widthFraction: narrowScreen.current ? NARROW_MAP_FRACTION : 1,
+        onGesture: () => results.hideTooltip(),
+    }}
     {...handlers}
 >
     {#if showing}
         {@const house = results.houseResults()}
         <!-- Drawn empty at its final size while the shapes load (the server render has none). -->
-        <svg {viewBox} xmlns="http://www.w3.org/2000/svg">
+        <svg
+            {viewBox}
+            xmlns="http://www.w3.org/2000/svg"
+            style:aspect-ratio={narrowScreen.current
+                ? narrowAspectRatio(frame)
+                : undefined}
+        >
             <defs>{@html patterns}</defs>
             {#each states as stateCode (stateCode)}
                 <g data-hex-state={stateCode}>
@@ -67,9 +85,11 @@
                 </g>
             {/each}
         </svg>
-        <MapHalfToggle />
     {/if}
 </div>
+{#if showing}
+    <ZoomControls {zoom} pan />
+{/if}
 
 <style>
     .hexmap svg {

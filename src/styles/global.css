@@ -117,21 +117,11 @@ button {
         animation: none !important;
     }
 }
-/* National district maps on narrow screens: the map is drawn at 1/0.55 of its frame's width so
-   55% of it (a little over half) shows at a time; shifting it by 45% of its own width moves from
-   the west edge to the east. Global so the fading snapshot of a redrawn map is cropped the same. */
-@media (max-width: 560px) {
-    .half-map {
-        overflow: hidden;
-    }
-    .half-map > svg {
-        width: calc(100% / 0.55) !important;
-        transform: translateX(-45%);
-        transition: transform 0.35s ease;
-    }
-    .half-map.west > svg {
-        transform: none;
-    }
+/* A map being dragged with the mouse (see map-zoom.svelte.ts). */
+.zoom-dragging,
+.zoom-dragging * {
+    cursor: grabbing !important;
+    user-select: none;
 }
 @media (max-width: 560px) {
     .page {

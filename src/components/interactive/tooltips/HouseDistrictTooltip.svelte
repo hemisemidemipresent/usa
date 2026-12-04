@@ -15,6 +15,7 @@
     import RoundLabel from "./RoundLabel.svelte";
     import StatusNote from "./StatusNote.svelte";
 
+
     interface Props {
         stateCode: StateCode;
         districtNumber: number;
@@ -31,6 +32,7 @@
             stateCode,
             districtNumber,
             house.states[stateCode].districtCount,
+            results.stateNames[stateCode],
         ),
     );
 </script>

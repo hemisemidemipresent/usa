@@ -144,8 +144,15 @@
             ? results.counties.places(results.year, office, countyRace)
             : undefined,
     );
-    /** Map units per screen pixel, for city names and dots that keep their size as the map scales. */
-    const pixel = $derived(pixelsPerUnit > 0 ? 1 / pixelsPerUnit : 0);
+    /** How far in the map is zoomed (see map-zoom.svelte.ts). */
+    let zoom = $state(1);
+    /**
+     * Map units per screen pixel, for city names and dots that keep their size as the map scales
+     * or is zoomed.
+     */
+    const pixel = $derived(
+        pixelsPerUnit > 0 ? 1 / (pixelsPerUnit * zoom) : 0,
+    );
     const topTwo = $derived(race ? topTwoCandidates(race) : null);
     /** Whether this state also has a region hexmap, and whether it is the one drawn. */
     const hasRegions = $derived(open ? hasRegionMap(open.stateCode) : false);
@@ -389,6 +396,8 @@
         onMapPointerMove={showCounty}
         onMapClick={showCounty}
         stepYears={raceYears}
+        zoomKey="{open.stateCode}-{results.counties.layout}"
+        onZoom={(scale) => (zoom = scale)}
     >
         {#snippet controls()}
             <!-- {#if races.length > 1}

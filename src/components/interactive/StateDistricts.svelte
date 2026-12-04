@@ -101,6 +101,7 @@
         hint={DISTRICT_MAP_HINT}
         onMapPointerMove={showDistrict}
         onMapClick={showClickedDistrict}
+        zoomKey="{stateCode}-{results.districtShapes}"
     >
         {#snippet controls()}
             <DistrictShapeToggle
