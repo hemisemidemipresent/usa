@@ -25,9 +25,10 @@
         topTwoCandidates,
     } from "../../lib/margins.ts";
     import { fetchUsMap } from "../../lib/results-client.ts";
-    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import { MapZoom, wideScreen } from "../../lib/map-zoom.svelte.ts";
     import ZoomControls from "./ZoomControls.svelte";
     import { getResultsState } from "../../lib/state.svelte.ts";
+    import { settings } from "../../lib/settings.svelte.ts";
     import {
         nationalMapTarget,
         stateCodeOf,
@@ -140,7 +141,7 @@
             if (!text) return;
             const result = stateResult(parseStateCode(owner.dataset.lab));
             const margin = text.querySelectorAll("tspan")[1];
-            const label = results.showMargins ? (result?.label ?? null) : null;
+            const label = settings.showMargins ? (result?.label ?? null) : null;
             if (margin) {
                 // Keeps its text while it fades out. (Opacity doesn't apply to tspans.)
                 if (label !== null) margin.textContent = label;
@@ -327,13 +328,14 @@
     bind:this={container}
     use:zoom.action={{
         key: results.office,
+        enabled: !wideScreen.current,
         onGesture: () => results.hideTooltip(),
     }}
     onmousemove={onMouseMove}
     onmouseleave={onMouseLeave}
     onclick={onClick}
 ></div>
-{#if shown}
+{#if shown && !wideScreen.current}
     <ZoomControls {zoom} />
 {/if}
 {#if loadError}

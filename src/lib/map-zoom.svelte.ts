@@ -27,6 +27,8 @@ import {
 export interface MapZoomOptions {
     /** The view resets when this changes (a different map in the same place). */
     key?: unknown;
+    /** False turns zooming and panning off and resets the view. Default true. */
+    enabled?: boolean;
     /** How far in the map can be zoomed. Default 10×. */
     maxScale?: number;
     /** The share of the map's width that shows unzoomed (see NARROW_MAP_FRACTION). Default 1. */
@@ -42,6 +44,9 @@ export interface MapZoomOptions {
  * time (see NARROW_MAP_FRACTION).
  */
 export const narrowScreen = new MediaQuery("max-width: 560px");
+
+/** Screens wide enough that the national map is big enough not to need zooming. */
+export const wideScreen = new MediaQuery("min-width: 821px");
 
 /** The map's SVG, not the icons in its buttons. */
 const MAP_SVG = "svg:not(.zoom-controls svg)";
@@ -122,6 +127,9 @@ export class MapZoom {
     get maxScale(): number {
         return this.#options.maxScale ?? 10;
     }
+    get enabled(): boolean {
+        return this.#options.enabled ?? true;
+    }
     get canZoomIn(): boolean {
         return this.scale < this.maxScale - EPSILON;
     }
@@ -188,6 +196,7 @@ export class MapZoom {
             update: (next: MapZoomOptions) => {
                 const changed =
                     next.key !== this.#options.key ||
+                    (next.enabled ?? true) !== this.enabled ||
                     (next.widthFraction ?? 1) !==
                         (this.#options.widthFraction ?? 1);
                 this.#options = next;
@@ -237,11 +246,14 @@ export class MapZoom {
         this.#touching = false;
         this.#mouse = null;
         const svg = this.#node?.querySelector<SVGSVGElement>(MAP_SVG) ?? null;
-        // A different map in the same SVG starts from the frame its own code gave it.
+        // A different map in the same SVG starts from the frame its own code gave it. The same
+        // SVG keeps its frame only while its viewBox is still the one written here: if the map's
+        // code has since set a new one (hexagons → geographic in the pop-up), that is the frame.
+        const current = svg?.getAttribute("viewBox") ?? null;
         const base =
-            svg === this.#svg && this.#base
+            svg === this.#svg && this.#base && current === this.#written
                 ? this.#base
-                : parseViewBox(svg?.getAttribute("viewBox") ?? null);
+                : parseViewBox(current);
         this.#svg = svg;
         this.#written = null;
         if (!svg || !base) {
@@ -303,7 +315,9 @@ export class MapZoom {
             !!base &&
             !!view &&
             view.x + view.width < base.x + base.width - EPSILON;
-        if (this.#node) {
+        if (this.#node && !this.enabled) {
+            this.#node.style.touchAction = "";
+        } else if (this.#node) {
             // Zoomed, one finger pans every way and never scrolls the page; with only sideways
             // room, it pans sideways and scrolls the page up and down; otherwise it scrolls the
             // page. Two fingers zoom the map, never the page.
@@ -375,7 +389,7 @@ export class MapZoom {
     }
 
     #onTouchStart = (event: TouchEvent) => {
-        if (onControls(event)) return;
+        if (!this.enabled || onControls(event)) return;
         if (event.touches.length >= 2) {
             this.#dragged = true;
             this.#begin(event.touches);
@@ -437,7 +451,7 @@ export class MapZoom {
     // Mouse and pen: the wheel zooms about the pointer; click and drag pans.
 
     #onWheel = (event: WheelEvent) => {
-        if (!this.#svg) return;
+        if (!this.#svg || !this.enabled) return;
         // Over a map the wheel never scrolls the page, even past the zoom's limits.
         event.preventDefault();
         if (onControls(event) || this.#touching || this.#mouse) return;
@@ -456,6 +470,7 @@ export class MapZoom {
     };
 
     #onPointerDown = (event: PointerEvent) => {
+        if (!this.enabled) return;
         if (event.pointerType === "touch" || event.button !== 0) return;
         if (onControls(event) || this.#touching) return;
         if (!this.#zoomed() && !this.#canPanSideways()) return;

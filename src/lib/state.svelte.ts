@@ -117,8 +117,6 @@ export class ResultsState {
     view: MapView = $state("district");
     /** Districts are drawn as hexagons unless the reader picks the geographic map. */
     districtShapes: DistrictShapeKind = $state("hex");
-    /** Whether the national map writes each state's margin under its abbreviation. */
-    showMargins = $state(true);
     /** The state whose House district pop-up is open. */
     openState: StateCode | null = $state(null);
     /** The Senate, governor or presidential county pop-up. */

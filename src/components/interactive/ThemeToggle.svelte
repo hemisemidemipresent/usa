@@ -1,7 +1,8 @@
-<!-- Dark-mode switch. The theme itself is set before first paint by the inline script in Base.astro. -->
+<!-- Dark-mode button. The theme itself is set before first paint by the inline script in Base.astro. -->
 <script lang="ts">
     import { onMount } from "svelte";
-    import SwitchButton from "./SwitchButton.svelte";
+    import Moon from "@lucide/svelte/icons/moon";
+    import Sun from "@lucide/svelte/icons/sun";
 
     const storageKey = "results-theme";
     /** Longer than --theme-time, so the maps' fades have started and finished. */
@@ -30,6 +31,38 @@
         }
         dark = !dark;
     }
+
+    const label = $derived(dark ? "Switch to light mode" : "Switch to dark mode");
 </script>
 
-<SwitchButton label="Dark mode" on={dark} onToggle={toggle} />
+<button
+    class="theme-button"
+    type="button"
+    aria-label={label}
+    title={label}
+    onclick={toggle}
+>
+    {#if dark}
+        <Sun size={20} aria-hidden="true" />
+    {:else}
+        <Moon size={20} aria-hidden="true" />
+    {/if}
+</button>
+
+<style>
+    .theme-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: var(--muted);
+    }
+    .theme-button:hover {
+        color: var(--ink);
+    }
+</style>

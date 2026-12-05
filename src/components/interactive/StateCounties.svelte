@@ -15,6 +15,7 @@
         countyColors,
         countyLead,
         defaultCountyMap,
+        hasIndependentCounty,
         hasRegionMap,
         independentOpponent,
         leadCircleRadius,
@@ -40,10 +41,14 @@
     import LeadLegend from "../shared/LeadLegend.svelte";
     import Legend from "../shared/Legend.svelte";
     import MarginText from "../shared/MarginText.svelte";
-    import { tick } from "svelte";
+    import { tick, untrack } from "svelte";
     import { fade } from "svelte/transition";
+    import { cubicOut } from "svelte/easing";
+    import { Tween } from "svelte/motion";
+    import { MediaQuery } from "svelte/reactivity";
     import PopUpShell from "./PopUpShell.svelte";
     import RegionKey from "./RegionKey.svelte";
+    import { settings } from "../../lib/settings.svelte.ts";
     import type { ElectionYear } from "../../lib/types.ts";
     import CandidateBarChart from "../shared/CandidateBarChart.svelte";
 
@@ -115,6 +120,36 @@
         }
         return circles.sort((a, b) => b.r - a.r);
     });
+    /*
+     * Year to year, each circle eases from the size it was drawn at to its new one. Eased here
+     * rather than by a CSS transition on r: re-sorting the circles moves their nodes, and a moved
+     * node drops its transition. A circle with no old size (coming in) starts at its new one.
+     */
+    const reducedMotion = new MediaQuery("prefers-reduced-motion: reduce");
+    const growth = new Tween(1, { easing: cubicOut });
+    let radiusFrom: Record<string, number> = {};
+    let radiusTo: Record<string, number> = {};
+    $effect.pre(() => {
+        const next = Object.fromEntries(
+            leadCircles.map((circle) => [circle.code, circle.r]),
+        );
+        untrack(() => {
+            radiusFrom = Object.fromEntries(
+                Object.keys(next).map((code) => [
+                    code,
+                    drawnRadius(code, next[code]!),
+                ]),
+            );
+            radiusTo = next;
+            growth.set(0, { duration: 0 });
+            growth.set(1, { duration: reducedMotion.current ? 0 : 500 });
+        });
+    });
+    function drawnRadius(code: string, fallback: number): number {
+        const to = radiusTo[code] ?? fallback;
+        const from = radiusFrom[code] ?? to;
+        return from + (to - from) * growth.current;
+    }
     const leadSides = $derived(
         (["D", "R", "I"] as const).filter((side) =>
             leadCircles.some((circle) => circle.side === side),
@@ -515,23 +550,29 @@
                             {@const fill = showLead
                                 ? NO_DATA_FILL
                                 : countyColors(countyResults, code).fill}
-                            <!-- Counties have no borders: each is outlined in its own fill, only
-                             to close the hairline gaps between neighbours. Regions keep theirs. -->
+                            <!-- Without the county-borders setting, each county is outlined in its
+                             own fill, only to close the hairline gaps between neighbours. Regions
+                             keep their borders. -->
                             <path
                                 class="county"
                                 data-county={code}
                                 d={county.path}
                                 style:fill
-                                style:stroke={showRegions
+                                style:stroke={showRegions ||
+                                settings.countyBorders
                                     ? "var(--panel)"
                                     : fill}
                                 fill-rule="evenodd"
-                                stroke-width={showRegions ? 2 : 0.6}
+                                stroke-width={showRegions
+                                    ? 2
+                                    : settings.countyBorders
+                                      ? 0.8
+                                      : 0.6}
                                 stroke-linejoin="round"
                             />
                         {/each}
                     </g>
-                    {#if places}
+                    {#if places && settings.showPlaces}
                         <g
                             class="roads"
                             class:on-grey={showLead}
@@ -547,7 +588,7 @@
                             class="lead"
                             cx={circle.x}
                             cy={circle.y}
-                            r={circle.r}
+                            r={drawnRadius(circle.code, circle.r)}
                             fill={MARGIN_PALETTE[circle.side][2]}
                             fill-opacity="0.28"
                             stroke={MARGIN_PALETTE[circle.side][2]}
@@ -609,7 +650,7 @@
                             {/if}
                         {/each}
                     {/if}
-                    {#if places && pixel}
+                    {#if places && pixel && settings.showPlaces}
                         <g class="cities" transition:fade={{ duration: 200 }}>
                             {#each places.cities as city (city.name)}
                                 <circle
@@ -652,7 +693,9 @@
                 <LeadLegend sides={leadSides} sizes={leadSizes} />
             {:else}
                 <Legend
-                    showIndependent={office !== "president"}
+                    showIndependent={office !== "president" &&
+                        !!countyResults &&
+                        hasIndependentCounty(countyResults)}
                     continuous
                     opponent={countyResults
                         ? independentOpponent(countyResults)
@@ -706,8 +749,17 @@
     .county:hover {
         filter: brightness(0.86);
     }
+    /* Year to year, each circle recolours in place (its size eases in script; see growth). */
     .lead {
         pointer-events: none;
+        transition:
+            fill min(0.4s, var(--map-time)) ease,
+            stroke min(0.4s, var(--map-time)) ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .lead {
+            transition: none;
+        }
     }
     /* Roads and cities (from The New York Times' county maps) sit over the counties without
        catching the pointer, so hovering still finds the county underneath. */

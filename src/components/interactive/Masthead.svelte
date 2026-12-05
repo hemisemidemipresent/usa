@@ -2,11 +2,12 @@
 <script lang="ts">
     import { OFFICE_TAB_LABELS } from "../../lib/copy.ts";
     import type { Office } from "../../lib/types.ts";
-    import MarginToggle from "./MarginToggle.svelte";
+    import SettingsMenu from "./SettingsMenu.svelte";
     import ThemeToggle from "./ThemeToggle.svelte";
 
     interface Props {
-        office: Office;
+        /** The selected tab; none is selected when absent. */
+        office?: Office | null;
         onSelectOffice: (office: Office) => void;
     }
 
@@ -58,7 +59,7 @@
                 </button>
             {/each}
         </nav>
-        <div class="settings"><MarginToggle /><ThemeToggle /></div>
+        <div class="settings"><ThemeToggle /><SettingsMenu /></div>
     </div>
 </header>
 
@@ -82,7 +83,8 @@
         margin-left: auto;
         display: flex;
         flex: none;
-        gap: 20px;
+        align-items: center;
+        gap: 4px;
     }
     .wordmark {
         font-weight: 800;
@@ -133,9 +135,8 @@
         .wordmark {
             padding-top: 10px;
         }
-        /* with the button's own 6px, 10px above the switch as in the original */
         .settings {
-            padding-top: 4px;
+            padding-top: 6px;
         }
         .office-tabs {
             order: 3;
@@ -147,14 +148,9 @@
             font-size: 16px;
         }
     }
-    /* On phones the settings have their own row too. */
     @media (max-width: 560px) {
         .masthead-inner {
             padding: 0 14px;
-        }
-        .settings {
-            width: 100%;
-            margin-left: 0;
         }
     }
 </style>

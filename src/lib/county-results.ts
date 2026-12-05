@@ -265,6 +265,23 @@ export function countyCandidateSide(
 }
 
 /**
+ * Whether any county is coloured Independent: its leader is neither a Democrat nor a Republican,
+ * or is a same-party runner-up (see `sameSideRunnerUp`).
+ */
+export function hasIndependentCounty(results: CountyResults): boolean {
+    return Object.keys(results.counties).some((county) => {
+        const candidates = countyCandidates(results, county);
+        const topTwo = candidates
+            ? topTwoCandidates({ candidates, called: true })
+            : null;
+        return (
+            topTwo !== null &&
+            countyCandidateSide(results, topTwo.winner) === "I"
+        );
+    });
+}
+
+/**
  * A county's lead in votes: how many more votes its leader got than the runner-up, and the
  * leader's side. Null with no votes or a tie.
  */

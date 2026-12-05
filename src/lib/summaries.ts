@@ -114,6 +114,20 @@ export function hasWinner(race: {
  * middle of the bar. Duplicate listings of a seat count once; races
  * without a winner yet count for neither party.
  */
+/**
+ * Whether any state on a year's Senate or governor map is coloured Independent: a race with results
+ * whose winner (or leader) is neither a Democrat nor a Republican.
+ */
+export function hasIndependentState(results: StatewideResults): boolean {
+    return results.races.some(
+        (race) =>
+            race.status !== "noResults" &&
+            race.status !== "pendingRunoff" &&
+            race.status !== "vacant" &&
+            topTwoCandidates(race)?.side === "I",
+    );
+}
+
 export function statewideSeatTally(results: StatewideResults): SeatTally {
     const won: Record<Side, number> = { D: 0, R: 0, I: 0 };
     for (const race of results.races) {

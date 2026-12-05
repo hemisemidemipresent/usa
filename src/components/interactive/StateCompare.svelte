@@ -52,7 +52,8 @@
     import LeadLegend from "../shared/LeadLegend.svelte";
     import Legend from "../shared/Legend.svelte";
     import MarginText from "../shared/MarginText.svelte";
-    import ThemeToggle from "./ThemeToggle.svelte";
+    import Masthead from "./Masthead.svelte";
+    import { settings } from "../../lib/settings.svelte.ts";
     import { MapZoom } from "../../lib/map-zoom.svelte.ts";
     import ZoomControls from "./ZoomControls.svelte";
     import ArrowLeft from "@lucide/svelte/icons/arrow-left";
@@ -511,23 +512,12 @@
     {/if}
 {/snippet}
 
-<header class="masthead">
-    <div class="masthead-inner">
-        <a class="wordmark" href={`${BASE}/`}>
-            <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
-                <rect width="10" height="14" fill="var(--democratic-text)" />
-                <rect
-                    x="12"
-                    width="10"
-                    height="14"
-                    fill="var(--republican-text)"
-                />
-            </svg>
-            Yet another results website
-        </a>
-        <div class="settings"><ThemeToggle /></div>
-    </div>
-</header>
+<Masthead
+    onSelectOffice={(office) =>
+        location.assign(
+            `${BASE}/${pagePath(choice.current.year, office)}/`,
+        )}
+/>
 
 <main class="page">
     <div class="headline-block">
@@ -690,15 +680,19 @@
                         data-county={code}
                         d={county.path}
                         style:fill
-                        style:stroke={choice.view === "votes"
+                        style:stroke={choice.view === "votes" ||
+                        settings.countyBorders
                             ? "var(--panel)"
                             : fill}
-                        stroke-width={choice.view === "votes" ? 0.8 : 0.6}
+                        stroke-width={choice.view === "votes" ||
+                        settings.countyBorders
+                            ? 0.8
+                            : 0.6}
                         fill-rule="evenodd"
                         stroke-linejoin="round"
                     />
                 {/each}
-                {#if places}
+                {#if places && settings.showPlaces}
                     <g class="roads" class:on-grey={choice.view === "votes"}>
                         <path class="minor-road" d={places.roads.minor} />
                         <path class="major-road" d={places.roads.major} />
@@ -717,7 +711,7 @@
                         vector-effect="non-scaling-stroke"
                     />
                 {/each}
-                {#if places && pixel}
+                {#if places && pixel && settings.showPlaces}
                     <g class="cities">
                         {#each places.cities as city (city.name)}
                             <circle
@@ -857,28 +851,6 @@
 </div>
 
 <style>
-    .masthead {
-        border-bottom: 1px solid var(--hairline);
-    }
-    .masthead-inner {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 12px 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 24px;
-    }
-    .wordmark {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 800;
-        font-size: 17px;
-        letter-spacing: -0.01em;
-        color: inherit;
-        text-decoration: none;
-    }
     .headline-block {
         padding: 22px 0 16px;
         border-bottom: 4px solid var(--rule);

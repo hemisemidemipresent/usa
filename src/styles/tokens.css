@@ -24,8 +24,10 @@
     --hover: rgba(0, 0, 0, 0.06);
     /* The zoom and pan buttons floating over a map: lighter than its panel, a little see-through. */
     --map-button: rgba(255, 255, 255, 0.82);
-    --democratic-text: #0b62a4;
-    --republican-text: #c42a12;
+    /*--democratic-text: #0b62a4;*/
+    /*--republican-text: #c42a12;*/
+    --democratic-text: #2775b9;
+    --republican-text: #c93019;
     --independent-text: #9a6c12;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
     --scrim: rgba(20, 20, 20, 0.5);

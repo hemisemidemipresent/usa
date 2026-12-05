@@ -30,6 +30,7 @@
     import {
         closestHouseRaces,
         closestStatewideRaces,
+        hasIndependentState,
         houseSeatTally,
         statewideSeatTally,
         type CloseRace,
@@ -307,8 +308,9 @@
             <GeoDistrictMap />
         </div>
         <Legend
-            showIndependent={results.office === "senate" ||
-                results.office === "governor"}
+            showIndependent={(current.office === "senate" ||
+                current.office === "governor") &&
+                hasIndependentState(current)}
             showUncontested={results.showingDistricts}
             showFlipped={results.office !== "house" || results.showingDistricts}
             flippedLabel={results.office === "president"

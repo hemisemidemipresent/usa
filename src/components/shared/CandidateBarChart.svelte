@@ -53,12 +53,11 @@
                         style:width="{(100 * bar.votes) / total}%"
                         style:background-color={bar.innerColor}
                     >
-                        <!--  -->
                         {bar.name}
                     </span>
                     <span class="votes">{Intl.NumberFormat().format(bar.votes)}</span>
                 </span>
-                <span class="share" role="cell" style:color={bar.innerColor} style:font-weight={700}>
+                <span class="share" role="cell" style:color={bar.innerColor}>
                     {formatShare(bar.votes, total)}%
                 </span>
             </div>
@@ -112,12 +111,14 @@
     .bar,
     .votes,
     .share {
-        font: 500 12.5px var(--mono);
+        font: 500 14px var(--mono);
         font-variant-numeric: tabular-nums;
     }
     .share {
         text-align: right;
         white-space: nowrap;
+        font-size: 16px;
+        font-weight: 700;
     }
     .track {
         display: flex;
@@ -135,6 +136,12 @@
         border-radius: 5px;
         padding: 0 0.25em;
         white-space: nowrap;
+    }
+    /* In light mode the name gets a white outline, drawn under the fill so the letters keep
+       their weight. */
+    :global(:root:not([data-theme="dark"])) .bar {
+        -webkit-text-stroke: 3px #fff;
+        paint-order: stroke fill;
     }
     .votes {
         margin-left: auto;
