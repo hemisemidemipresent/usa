@@ -9,7 +9,8 @@
  * Albers, which agree to well under a unit across a state, so each map is fitted with a scale (the
  * y axis flipped) and a shift. The fit matches the centres of counties both maps share, dropping
  * those that differ (where one map clips a county to the shoreline and the other does not).
- * Connecticut (planning regions there, towns here) and DC (one area) are fitted
+ * Connecticut (planning regions there, towns here), Rhode Island (counties there, towns here) and
+ * DC (one area) are fitted
  * by the state's bounding box instead; Alaska's older district map is drawn in the same frame as its
  * 2022 one.
  *
@@ -20,6 +21,15 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+    bounds,
+    centroid,
+    flippedSimilarity,
+    outerPoints,
+    pathRings,
+    refineByOutline,
+    robustFit,
+} from "./lib/fit.mjs";
 
 const SOURCE_URL = "https://static01.nyt.com/elections-assets/maps/v17/2024a";
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -82,109 +92,8 @@ function lines(arcs, geometry) {
     return [];
 }
 
-/** Area centroid of the largest ring. */
-function centroid(ringList) {
-    let best = null;
-    let bestArea = 0;
-    for (const points of ringList) {
-        let area = 0;
-        let x = 0;
-        let y = 0;
-        points.forEach(([x0, y0], i) => {
-            const [x1, y1] = points[(i + 1) % points.length];
-            const cross = x0 * y1 - x1 * y0;
-            area += cross;
-            x += (x0 + x1) * cross;
-            y += (y0 + y1) * cross;
-        });
-        if (Math.abs(area) > bestArea) {
-            bestArea = Math.abs(area);
-            best = [x / (3 * area), y / (3 * area)];
-        }
-    }
-    return best;
-}
-
-function pathRings(path) {
-    return path
-        .split(/M/)
-        .filter(Boolean)
-        .map((ring) => {
-            const numbers = ring.match(/-?\d+(?:\.\d+)?/g).map(Number);
-            const points = [];
-            for (let i = 0; i + 1 < numbers.length; i += 2)
-                points.push([numbers[i], numbers[i + 1]]);
-            return points;
-        });
-}
-
-function bounds(pointLists) {
-    let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const points of pointLists) {
-        for (const [x, y] of points) {
-            minX = Math.min(minX, x);
-            minY = Math.min(minY, y);
-            maxX = Math.max(maxX, x);
-            maxY = Math.max(maxY, y);
-        }
-    }
-    return [minX, minY, maxX, maxY];
-}
-
-/**
- * u = a·x + b·y + c, v = b·x − a·y + d (a scale and rotation, with the y axis flipped), by least
- * squares over [[x, y], [u, v]] pairs.
- */
-function fitPairs(pairs) {
-    const n = pairs.length;
-    const mean = (f) => pairs.reduce((sum, p) => sum + f(p), 0) / n;
-    const mx = mean(([[x]]) => x);
-    const my = mean(([[, y]]) => y);
-    const mu = mean(([, [u]]) => u);
-    const mv = mean(([, [, v]]) => v);
-    let ta = 0;
-    let tb = 0;
-    let bottom = 0;
-    for (const [[x, y], [u, v]] of pairs) {
-        const [dx, dy, du, dv] = [x - mx, y - my, u - mu, v - mv];
-        ta += dx * du - dy * dv;
-        tb += dy * du + dx * dv;
-        bottom += dx * dx + dy * dy;
-    }
-    const a = ta / bottom;
-    const b = tb / bottom;
-    return { a, b, c: mu - a * mx - b * my, d: mv - b * mx + a * my };
-}
-
-const apply = ({ a, b, c, d }, [x, y]) => [
-    a * x + b * y + c,
-    b * x - a * y + d,
-];
-const miss = (fit, [from, to]) => {
-    const [u, v] = apply(fit, from);
-    return Math.hypot(u - to[0], v - to[1]);
-};
-
-/** Fits matched county centres, then refits without those far off the fit. */
-function robustFit(pairs) {
-    let kept = pairs;
-    let fit = fitPairs(kept);
-    for (let round = 0; round < 4; round++) {
-        const misses = kept.map((p) => miss(fit, p)).sort((x, y) => x - y);
-        const limit = Math.max(0.5, 3 * misses[Math.floor(misses.length / 2)]);
-        const next = kept.filter((p) => miss(fit, p) <= limit);
-        if (next.length === kept.length || next.length < 3) break;
-        kept = next;
-        fit = fitPairs(kept);
-    }
-    const misses = kept.map((p) => miss(fit, p));
-    return {
-        fit,
-        used: kept.length,
-        of: pairs.length,
-        meanMiss: misses.reduce((x, y) => x + y, 0) / misses.length,
-    };
-}
+const model = flippedSimilarity;
+const apply = model.apply;
 
 /** The Times' area code (GEOID) for one of our area codes. */
 function theirCode(name, code) {
@@ -214,101 +123,6 @@ function cornerPairs([x0, y0, x1, y1], [u0, v0, u1, v1]) {
     ];
 }
 
-/** The points on the outside edge of our map: ends of edges that only one area has. */
-function outerPoints(ringList) {
-    const edges = new Map();
-    for (const points of ringList) {
-        points.forEach((point, i) => {
-            const next = points[(i + 1) % points.length];
-            const a = point.join();
-            const b = next.join();
-            if (a === b) return;
-            const key = a < b ? `${a} ${b}` : `${b} ${a}`;
-            const edge = edges.get(key);
-            if (edge) edge.count++;
-            else edges.set(key, { count: 1, ends: [point, next] });
-        });
-    }
-    const points = new Map();
-    for (const { count, ends } of edges.values())
-        if (count === 1) for (const end of ends) points.set(end.join(), end);
-    return [...points.values()];
-}
-
-const CELL = 8;
-
-/** Finds the nearest of the points within about a cell of a place. */
-function nearestFinder(points) {
-    const grid = new Map();
-    for (const point of points) {
-        const key = `${Math.floor(point[0] / CELL)} ${Math.floor(point[1] / CELL)}`;
-        if (!grid.has(key)) grid.set(key, []);
-        grid.get(key).push(point);
-    }
-    return ([x, y]) => {
-        const cx = Math.floor(x / CELL);
-        const cy = Math.floor(y / CELL);
-        let best = null;
-        let bestDistance = Infinity;
-        for (let i = -1; i <= 1; i++) {
-            for (let j = -1; j <= 1; j++) {
-                for (const point of grid.get(`${cx + i} ${cy + j}`) ?? []) {
-                    const distance = Math.hypot(point[0] - x, point[1] - y);
-                    if (distance < bestDistance) {
-                        bestDistance = distance;
-                        best = point;
-                    }
-                }
-            }
-        }
-        return best;
-    };
-}
-
-/**
- * Improves a fit by matching their state outline to our map's outside edge, over and over
- * (iterative closest point), leaving out the stretches that differ (often coastline drawn
- * differently).
- */
-function refineByOutline(fit, theirOutline, ourOutline) {
-    const nearest = nearestFinder(ourOutline);
-    const step = Math.max(1, Math.floor(theirOutline.length / 4000));
-    const source = theirOutline.filter((_, i) => i % step === 0);
-    let pairs = [];
-    for (let round = 0; round < 40; round++) {
-        pairs = [];
-        for (const point of source) {
-            const match = nearest(apply(fit, point));
-            if (match) pairs.push([point, match]);
-        }
-        if (pairs.length < 10) break;
-        const misses = pairs.map((p) => miss(fit, p)).sort((x, y) => x - y);
-        const limit = Math.max(0.5, 2 * misses[Math.floor(misses.length / 2)]);
-        pairs = pairs.filter((p) => miss(fit, p) <= limit);
-        const next = fitPairs(pairs);
-        const moved = Math.max(
-            ...[apply(next, source[0]), apply(next, source.at(-1))].map(
-                (q, i) =>
-                    Math.hypot(
-                        ...q.map(
-                            (v, k) =>
-                                v -
-                                apply(fit, [source[0], source.at(-1)][i])[k],
-                        ),
-                    ),
-            ),
-        );
-        fit = next;
-        if (moved < 0.01) break;
-    }
-    const misses = pairs.map((p) => miss(fit, p));
-    return {
-        fit,
-        share: pairs.length / source.length,
-        meanMiss: misses.reduce((x, y) => x + y, 0) / misses.length,
-    };
-}
-
 function fitMap(name, topology, arcs) {
     const fitName = FIT_FROM[name] ?? name;
     const ours = JSON.parse(
@@ -332,9 +146,13 @@ function fitMap(name, topology, arcs) {
     // Too few shared areas to fit by: start from the bounds.
     const start =
         pairs.length >= MIN_AREAS
-            ? robustFit(pairs)
-            : robustFit(cornerPairs(bounds(theirRings), bounds(ourRings)));
+            ? robustFit(model, pairs)
+            : robustFit(
+                  model,
+                  cornerPairs(bounds(theirRings), bounds(ourRings)),
+              );
     const refined = refineByOutline(
+        model,
         start.fit,
         theirRings.flat(),
         outerPoints(ourRings),

@@ -1,0 +1,90 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2006 Governor general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/103149/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Deval Patrick",
+            "party": "Dem"
+        },
+        {
+            "name": "Kerry Healey",
+            "party": "GOP"
+        },
+        {
+            "name": "Christy Mihos",
+            "party": "Ind"
+        },
+        {
+            "name": "Grace Ross",
+            "party": "Grn"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [47713, 44986, 9029, 2506],
+            "total": 104295
+        },
+        "25003": {
+            "votes": [35035, 9339, 1218, 504],
+            "total": 46119
+        },
+        "25005": {
+            "votes": [95623, 57233, 11379, 2436],
+            "total": 166781
+        },
+        "25007": {
+            "votes": [4817, 2143, 420, 239],
+            "total": 7620
+        },
+        "25009": {
+            "votes": [131376, 102584, 17686, 5054],
+            "total": 257028
+        },
+        "25011": {
+            "votes": [20204, 6212, 1446, 631],
+            "total": 28553
+        },
+        "25013": {
+            "votes": [74899, 48511, 9664, 2105],
+            "total": 135339
+        },
+        "25015": {
+            "votes": [38025, 14232, 2999, 1162],
+            "total": 56460
+        },
+        "25017": {
+            "votes": [299749, 185738, 35267, 11702],
+            "total": 533239
+        },
+        "25019": {
+            "votes": [2244, 1402, 270, 74],
+            "total": 3994
+        },
+        "25021": {
+            "votes": [134916, 99995, 18879, 4873],
+            "total": 259050
+        },
+        "25023": {
+            "votes": [84296, 74933, 19063, 3189],
+            "total": 181658
+        },
+        "25025": {
+            "votes": [126242, 41316, 7841, 3606],
+            "total": 179233
+        },
+        "25027": {
+            "votes": [139845, 95718, 19467, 5112],
+            "total": 260410
+        }
+    }
+}

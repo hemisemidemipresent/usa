@@ -1,0 +1,86 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "1998 Governor general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/98067/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Paul Cellucci",
+            "party": "GOP"
+        },
+        {
+            "name": "Scott Harshbarger",
+            "party": "Dem"
+        },
+        {
+            "name": "Dean Cook",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [50690, 40259, 1628],
+            "total": 92667
+        },
+        "25003": {
+            "votes": [20679, 19593, 616],
+            "total": 40900
+        },
+        "25005": {
+            "votes": [69209, 69190, 2196],
+            "total": 140708
+        },
+        "25007": {
+            "votes": [2639, 3550, 143],
+            "total": 6336
+        },
+        "25009": {
+            "votes": [118540, 99452, 3890],
+            "total": 222139
+        },
+        "25011": {
+            "votes": [9882, 12866, 456],
+            "total": 23232
+        },
+        "25013": {
+            "votes": [58517, 55709, 2030],
+            "total": 116364
+        },
+        "25015": {
+            "votes": [19239, 26836, 916],
+            "total": 47032
+        },
+        "25017": {
+            "votes": [230004, 232302, 7783],
+            "total": 470691
+        },
+        "25019": {
+            "votes": [1755, 1681, 84],
+            "total": 3525
+        },
+        "25021": {
+            "votes": [120729, 106999, 3613],
+            "total": 231686
+        },
+        "25023": {
+            "votes": [81047, 59525, 2766],
+            "total": 143569
+        },
+        "25025": {
+            "votes": [58384, 83048, 2376],
+            "total": 143830
+        },
+        "25027": {
+            "votes": [125846, 90833, 3687],
+            "total": 220657
+        }
+    }
+}

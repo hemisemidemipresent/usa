@@ -12,7 +12,8 @@
     import { STATE_CODES } from "../../lib/state-codes.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { districtKey, houseRaceFor } from "../../lib/summaries.ts";
-    import { MapZoom, narrowScreen } from "../../lib/map-zoom.svelte.ts";
+    import { MapZoom } from "../../lib/map-zoom.svelte.ts";
+    import { mapFullscreen } from "../../lib/map-fullscreen.svelte.ts";
     import {
         NARROW_MAP_FRACTION,
         narrowAspectRatio,
@@ -50,7 +51,7 @@
     hidden={!showing}
     bind:this={container}
     use:zoom.action={{
-        widthFraction: narrowScreen.current ? NARROW_MAP_FRACTION : 1,
+        widthFraction: mapFullscreen.narrowMap ? NARROW_MAP_FRACTION : 1,
         onGesture: () => results.hideTooltip(),
     }}
     {...handlers}
@@ -61,7 +62,7 @@
         <svg
             {viewBox}
             xmlns="http://www.w3.org/2000/svg"
-            style:aspect-ratio={narrowScreen.current
+            style:aspect-ratio={mapFullscreen.narrowMap
                 ? narrowAspectRatio(frame)
                 : undefined}
         >
@@ -88,7 +89,7 @@
     {/if}
 </div>
 {#if showing}
-    <ZoomControls {zoom} pan />
+    <ZoomControls {zoom} pan={!mapFullscreen.active} />
 {/if}
 
 <style>

@@ -1,0 +1,182 @@
+{
+    "source": {
+        "name": "Rhode Island Board of Elections",
+        "title": "2014 General Election, results by precinct",
+        "url": "https://www.ri.gov/election/results/2014/general_election/data/",
+        "license": "public record",
+        "licenseUrl": "https://www.ri.gov/election/results/2014/general_election/data/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "RI",
+    "note": "Votes cast in Rhode Island's Federal Precincts, which the state reports only statewide, are not in the town figures (Jack Reed 21, Mark Zaccaria 1).",
+    "candidates": [
+        {
+            "name": "Jack Reed",
+            "party": "Dem"
+        },
+        {
+            "name": "Mark Zaccaria",
+            "party": "GOP"
+        }
+    ],
+    "counties": {
+        "4400105140": {
+            "votes": [5047, 2012],
+            "total": 7068
+        },
+        "4400109280": {
+            "votes": [5183, 1947],
+            "total": 7145
+        },
+        "4400173760": {
+            "votes": [2626, 981],
+            "total": 3612
+        },
+        "4400318640": {
+            "votes": [7861, 4563],
+            "total": 12436
+        },
+        "4400322240": {
+            "votes": [3326, 2152],
+            "total": 5483
+        },
+        "4400374300": {
+            "votes": [20395, 9249],
+            "total": 29695
+        },
+        "4400377720": {
+            "votes": [1291, 1081],
+            "total": 2375
+        },
+        "4400378440": {
+            "votes": [5447, 2618],
+            "total": 8074
+        },
+        "4400536820": {
+            "votes": [2070, 750],
+            "total": 2820
+        },
+        "4400542400": {
+            "votes": [1020, 590],
+            "total": 1614
+        },
+        "4400545460": {
+            "votes": [3806, 1474],
+            "total": 5288
+        },
+        "4400549960": {
+            "votes": [5716, 1676],
+            "total": 7402
+        },
+        "4400557880": {
+            "votes": [4517, 2255],
+            "total": 6780
+        },
+        "4400570880": {
+            "votes": [3403, 1727],
+            "total": 5133
+        },
+        "4400711800": {
+            "votes": [2924, 1672],
+            "total": 4602
+        },
+        "4400714140": {
+            "votes": [1725, 257],
+            "total": 1987
+        },
+        "4400719180": {
+            "votes": [17895, 8360],
+            "total": 26296
+        },
+        "4400720080": {
+            "votes": [7799, 3605],
+            "total": 11422
+        },
+        "4400722960": {
+            "votes": [10095, 3259],
+            "total": 13382
+        },
+        "4400727460": {
+            "votes": [1099, 780],
+            "total": 1882
+        },
+        "4400730340": {
+            "votes": [2087, 1386],
+            "total": 3478
+        },
+        "4400737720": {
+            "votes": [6572, 3172],
+            "total": 9764
+        },
+        "4400741500": {
+            "votes": [5404, 2662],
+            "total": 8077
+        },
+        "4400751760": {
+            "votes": [7760, 3066],
+            "total": 10844
+        },
+        "4400752480": {
+            "votes": [2753, 1529],
+            "total": 4284
+        },
+        "4400754640": {
+            "votes": [10728, 2710],
+            "total": 13466
+        },
+        "4400759000": {
+            "votes": [31593, 4848],
+            "total": 36558
+        },
+        "4400764220": {
+            "votes": [2544, 1901],
+            "total": 4454
+        },
+        "4400766200": {
+            "votes": [4883, 2660],
+            "total": 7546
+        },
+        "4400780780": {
+            "votes": [5236, 1999],
+            "total": 7252
+        },
+        "4400914500": {
+            "votes": [2002, 1044],
+            "total": 3047
+        },
+        "4400925300": {
+            "votes": [1535, 1124],
+            "total": 2662
+        },
+        "4400935380": {
+            "votes": [1654, 1000],
+            "total": 2659
+        },
+        "4400948340": {
+            "votes": [4041, 1935],
+            "total": 5988
+        },
+        "4400950500": {
+            "votes": [578, 138],
+            "total": 717
+        },
+        "4400951580": {
+            "votes": [6843, 4047],
+            "total": 10907
+        },
+        "4400961160": {
+            "votes": [1704, 1127],
+            "total": 2840
+        },
+        "4400967460": {
+            "votes": [7454, 3037],
+            "total": 10503
+        },
+        "4400977000": {
+            "votes": [5038, 2290],
+            "total": 7334
+        }
+    }
+}

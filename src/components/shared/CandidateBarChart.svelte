@@ -54,8 +54,9 @@
                         style:background-color={bar.innerColor}
                     >
                         {bar.name}
+                        <span class="votes">{Intl.NumberFormat().format(bar.votes)}</span>
+
                     </span>
-                    <span class="votes">{Intl.NumberFormat().format(bar.votes)}</span>
                 </span>
                 <span class="share" role="cell" style:color={bar.innerColor}>
                     {formatShare(bar.votes, total)}%
@@ -140,7 +141,7 @@
     /* In light mode the name gets a white outline, drawn under the fill so the letters keep
        their weight. */
     :global(:root:not([data-theme="dark"])) .bar {
-        -webkit-text-stroke: 3px #fff;
+        -webkit-text-stroke: 3px rgba(255, 255, 255, 0.75);
         paint-order: stroke fill;
     }
     .votes {

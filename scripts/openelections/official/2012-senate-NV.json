@@ -1,0 +1,102 @@
+{
+    "source": {
+        "name": "Nevada Secretary of State",
+        "title": "2012 Official Statewide General Election Results, U.S. Senator",
+        "url": "https://www.nvsos.gov/SOSelectionPages/results/2012StateWideGeneral/ElectionSummary.aspx",
+        "license": "public record",
+        "licenseUrl": "https://www.nvsos.gov/SOSelectionPages/results/2012StateWideGeneral/ElectionSummary.aspx",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "NV",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Dean Heller",
+            "party": "GOP"
+        },
+        {
+            "name": "Shelley Berkley",
+            "party": "Dem"
+        },
+        {
+            "name": "David Lory VanDerBeek",
+            "party": "Ind"
+        },
+        {
+            "name": "None of these candidates",
+            "party": "NPD"
+        }
+    ],
+    "counties": {
+        "32001": {
+            "votes": [7069, 2013, 665, 416],
+            "total": 10163
+        },
+        "32003": {
+            "votes": [277459, 338629, 30929, 30675],
+            "total": 677692
+        },
+        "32005": {
+            "votes": [16644, 6952, 1137, 1057],
+            "total": 25790
+        },
+        "32007": {
+            "votes": [11840, 2653, 882, 462],
+            "total": 15837
+        },
+        "32009": {
+            "votes": [308, 62, 38, 26],
+            "total": 434
+        },
+        "32011": {
+            "votes": [636, 87, 48, 33],
+            "total": 804
+        },
+        "32013": {
+            "votes": [3876, 1124, 412, 279],
+            "total": 5691
+        },
+        "32015": {
+            "votes": [1567, 361, 136, 85],
+            "total": 2149
+        },
+        "32017": {
+            "votes": [1532, 347, 162, 89],
+            "total": 2130
+        },
+        "32019": {
+            "votes": [13703, 5404, 1406, 760],
+            "total": 21273
+        },
+        "32021": {
+            "votes": [1059, 612, 193, 156],
+            "total": 2020
+        },
+        "32023": {
+            "votes": [9561, 5267, 1634, 804],
+            "total": 17266
+        },
+        "32027": {
+            "votes": [1194, 396, 161, 107],
+            "total": 1858
+        },
+        "32029": {
+            "votes": [1375, 673, 165, 97],
+            "total": 2310
+        },
+        "32031": {
+            "votes": [93778, 73164, 9486, 9139],
+            "total": 185567
+        },
+        "32033": {
+            "votes": [2567, 826, 185, 110],
+            "total": 3688
+        },
+        "32510": {
+            "votes": [13488, 7510, 1153, 982],
+            "total": 23133
+        }
+    }
+}

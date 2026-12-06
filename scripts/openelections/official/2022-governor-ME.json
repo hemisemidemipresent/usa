@@ -1,0 +1,94 @@
+{
+    "source": {
+        "name": "Maine Secretary of State",
+        "title": "2022 General Election, Governor, by municipality",
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/Governor.xlsx",
+        "license": "public record",
+        "licenseUrl": "https://www.maine.gov/sos/elections-voting/election-results-data/previous-election-results",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "ME",
+    "note": "Overseas and military (UOCAVA) ballots, which Maine reports only statewide, are not in the county figures (Janet Mills 1,602, Paul LePage 217, Sam Hunkler 19).",
+    "candidates": [
+        {
+            "name": "Janet Mills",
+            "party": "Dem"
+        },
+        {
+            "name": "Paul LePage",
+            "party": "GOP"
+        },
+        {
+            "name": "Sam Hunkler",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "23001": {
+            "votes": [22915, 23220, 884],
+            "total": 47019
+        },
+        "23003": {
+            "votes": [11587, 16530, 515],
+            "total": 28632
+        },
+        "23005": {
+            "votes": [112188, 47201, 2462],
+            "total": 161851
+        },
+        "23007": {
+            "votes": [7406, 7179, 343],
+            "total": 14928
+        },
+        "23009": {
+            "votes": [17445, 12524, 566],
+            "total": 30535
+        },
+        "23011": {
+            "votes": [30838, 28368, 1140],
+            "total": 60346
+        },
+        "23013": {
+            "votes": [13441, 8430, 385],
+            "total": 22256
+        },
+        "23015": {
+            "votes": [11853, 8744, 349],
+            "total": 20946
+        },
+        "23017": {
+            "votes": [12875, 14229, 631],
+            "total": 27735
+        },
+        "23019": {
+            "votes": [31845, 35499, 1303],
+            "total": 68647
+        },
+        "23021": {
+            "votes": [3098, 4960, 158],
+            "total": 8216
+        },
+        "23023": {
+            "votes": [12414, 8049, 379],
+            "total": 20842
+        },
+        "23025": {
+            "votes": [9083, 13233, 500],
+            "total": 22816
+        },
+        "23027": {
+            "votes": [11508, 9099, 400],
+            "total": 21007
+        },
+        "23029": {
+            "votes": [6064, 8160, 553],
+            "total": 14777
+        },
+        "23031": {
+            "votes": [60772, 41662, 1994],
+            "total": 104428
+        }
+    }
+}

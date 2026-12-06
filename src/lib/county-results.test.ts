@@ -97,6 +97,7 @@ describe("localUnitName", () => {
         expect(localUnitName("AK").singular).toBe("state house district");
         expect(localUnitName("AK-2022").plural).toBe("state house districts");
         expect(localUnitName("CT").plural).toBe("towns");
+        expect(localUnitName("RI").singular).toBe("town");
         expect(localUnitName("TX").plural).toBe("counties");
     });
 });

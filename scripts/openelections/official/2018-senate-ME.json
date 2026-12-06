@@ -1,0 +1,94 @@
+{
+    "source": {
+        "name": "Maine Secretary of State",
+        "title": "2018 General Election, U.S. Senator, by municipality",
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/us-senate11-6.xlsx",
+        "license": "public record",
+        "licenseUrl": "https://www.maine.gov/sos/elections-voting/election-results-data/previous-election-results",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "ME",
+    "note": "Overseas and military (UOCAVA) ballots, which Maine reports only statewide, are not in the county figures (Angus King 1,475, Eric Brakey 249, Zak Ringelstein 698).",
+    "candidates": [
+        {
+            "name": "Angus King",
+            "party": "Ind"
+        },
+        {
+            "name": "Eric Brakey",
+            "party": "GOP"
+        },
+        {
+            "name": "Zak Ringelstein",
+            "party": "Dem"
+        }
+    ],
+    "counties": {
+        "23001": {
+            "votes": [22150, 18931, 4316],
+            "total": 45397
+        },
+        "23003": {
+            "votes": [14742, 10767, 1822],
+            "total": 27331
+        },
+        "23005": {
+            "votes": [93860, 40053, 20262],
+            "total": 154175
+        },
+        "23007": {
+            "votes": [7546, 5194, 1383],
+            "total": 14123
+        },
+        "23009": {
+            "votes": [15463, 9837, 2969],
+            "total": 28269
+        },
+        "23011": {
+            "votes": [29640, 21608, 4837],
+            "total": 56085
+        },
+        "23013": {
+            "votes": [12009, 6270, 2234],
+            "total": 20513
+        },
+        "23015": {
+            "votes": [10763, 6814, 1592],
+            "total": 19169
+        },
+        "23017": {
+            "votes": [12954, 10510, 2141],
+            "total": 25605
+        },
+        "23019": {
+            "votes": [31290, 27692, 5856],
+            "total": 64838
+        },
+        "23021": {
+            "votes": [3379, 3578, 534],
+            "total": 7491
+        },
+        "23023": {
+            "votes": [11473, 6284, 1507],
+            "total": 19264
+        },
+        "23025": {
+            "votes": [9631, 9831, 1493],
+            "total": 20955
+        },
+        "23027": {
+            "votes": [10503, 7265, 1976],
+            "total": 19744
+        },
+        "23029": {
+            "votes": [6310, 5770, 1097],
+            "total": 13177
+        },
+        "23031": {
+            "votes": [51387, 32849, 11551],
+            "total": 95787
+        }
+    }
+}

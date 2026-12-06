@@ -1,0 +1,42 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2022 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "Josh Green",
+            "party": "Dem"
+        },
+        {
+            "name": "Duke Aiona",
+            "party": "GOP"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [42152, 21870],
+            "total": 64022
+        },
+        "15003": {
+            "votes": [170575, 102968],
+            "total": 273543
+        },
+        "15007": {
+            "votes": [14296, 9722],
+            "total": 24018
+        },
+        "15009": {
+            "votes": [34002, 17677],
+            "total": 51679
+        }
+    }
+}

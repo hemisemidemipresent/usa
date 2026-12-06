@@ -346,7 +346,7 @@
             ? placeElectoralVotes(results.presidentialResults(), open.stateCode)
             : [],
     );
-    /** What this map's areas are called: counties, towns (Connecticut), house districts (Alaska). */
+    /** What this map's areas are called: counties, towns (Connecticut and Rhode Island), house districts (Alaska). */
     const units = $derived(
         localUnitName(
             countyResults?.shapes ??
@@ -709,9 +709,7 @@
                     votes above are from the ranked-choice final round.
                 </p>
             {/if}
-            {#if countyResults?.note}
-                <p class="source-note">{countyResults.note}</p>
-            {/if}
+
             {#if countyResults}
                 <p class="source">
                     Results by {units.singular}:
@@ -724,6 +722,9 @@
                     </a>){#if countyResults.source.credit}, with data from {countyResults
                             .source.credit}{/if}.
                 </p>
+            {/if}
+            {#if countyResults?.note}
+                <p class="source">{countyResults.note}</p>
             {/if}
         {/snippet}
     </PopUpShell>
@@ -843,7 +844,7 @@
         right: 14px;
         bottom: 14px;
         margin: 0;
-        padding: 8px 10px;
+        padding: 8px 10px 8px 40px;
         background: var(--page);
         font-size: 14px;
     }
@@ -856,7 +857,7 @@
         font-size: 13px;
         color: var(--muted);
         margin: 8px 0 0;
-        max-width: 75ch;
+        /*max-width: 75ch;*/
     }
     .source a {
         color: inherit;

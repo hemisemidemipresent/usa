@@ -1,0 +1,50 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2014 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "David Ige",
+            "party": "Dem"
+        },
+        {
+            "name": "Duke Aiona",
+            "party": "GOP"
+        },
+        {
+            "name": "Mufi Hannemann",
+            "party": "Ind"
+        },
+        {
+            "name": "Jeff Davis",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [25674, 15387, 7308, 1443],
+            "total": 49812
+        },
+        "15003": {
+            "votes": [119312, 100279, 25085, 3296],
+            "total": 247972
+        },
+        "15007": {
+            "votes": [12451, 7495, 2900, 583],
+            "total": 23429
+        },
+        "15009": {
+            "votes": [23669, 12614, 7641, 1073],
+            "total": 44997
+        }
+    }
+}

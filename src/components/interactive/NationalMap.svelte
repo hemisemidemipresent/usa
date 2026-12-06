@@ -15,6 +15,7 @@
     import { flipPatternsMarkup } from "../../lib/flip-patterns.ts";
     import { paintStripes } from "../../lib/flip-stripes.ts";
     import {
+        SPECIAL_CIRCLE_OFFSETS,
         SPECIAL_CIRCLE_RADIUS,
         specialCirclePosition,
     } from "../../lib/geometry.ts";
@@ -26,6 +27,7 @@
     } from "../../lib/margins.ts";
     import { fetchUsMap } from "../../lib/results-client.ts";
     import { MapZoom, wideScreen } from "../../lib/map-zoom.svelte.ts";
+    import { mapFullscreen } from "../../lib/map-fullscreen.svelte.ts";
     import ZoomControls from "./ZoomControls.svelte";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import { settings } from "../../lib/settings.svelte.ts";
@@ -169,12 +171,14 @@
                   );
         if (!shape) return [0, 0];
         const box = shape.getBBox();
-        const position = specialCirclePosition(
+        const [x, y] = specialCirclePosition(
             box,
             shape.isPointInFill
                 ? (x, y) => shape.isPointInFill(new DOMPoint(x, y))
                 : undefined,
         );
+        const [dx, dy] = SPECIAL_CIRCLE_OFFSETS[stateCode] ?? [0, 0];
+        const position: [number, number] = [x + dx, y + dy];
         circlePositions.set(stateCode, position);
         return position;
     }
@@ -328,14 +332,14 @@
     bind:this={container}
     use:zoom.action={{
         key: results.office,
-        enabled: !wideScreen.current,
+        enabled: !wideScreen.current || mapFullscreen.active,
         onGesture: () => results.hideTooltip(),
     }}
     onmousemove={onMouseMove}
     onmouseleave={onMouseLeave}
     onclick={onClick}
 ></div>
-{#if shown && !wideScreen.current}
+{#if shown && (!wideScreen.current || mapFullscreen.active)}
     <ZoomControls {zoom} />
 {/if}
 {#if loadError}

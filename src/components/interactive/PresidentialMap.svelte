@@ -26,7 +26,9 @@
     /** Which map's SVG is in the page. */
     let drawn: ElectionYear | null = null;
 
-    const shown = $derived(results.office === "president");
+    const shown = $derived(
+        results.office === "president" && !results.showingCounties,
+    );
 
     function draw(markup: string) {
         container.innerHTML = markup;
@@ -87,7 +89,7 @@
 
     onMount(() => {
         results.elements.presidentMap = container;
-        if (!shown) return;
+        if (results.office !== "president") return;
         // Later selections load the map before it is shown.
         results.load(results.year, "president").catch((error: Error) => {
             loadError = error.message;

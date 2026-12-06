@@ -33,7 +33,20 @@ export function leaveFadingSnapshot(
         snapshot.classList.add(...mapElement.classList);
         // Left from the map's own arrival, this would replace the fade-out.
         snapshot.classList.remove("map-fade-in");
-        snapshot.appendChild(svg.cloneNode(true));
+        // A map drawn partly on a canvas (the county map) keeps a picture of it under the SVG.
+        const canvas = mapElement.querySelector("canvas");
+        if (canvas && canvas.width > 0) {
+            const copy = document.createElement("canvas");
+            copy.width = canvas.width;
+            copy.height = canvas.height;
+            copy.getContext("2d")?.drawImage(canvas, 0, 0);
+            copy.style.cssText =
+                "position:absolute;inset:0;width:100%;height:100%";
+            snapshot.appendChild(copy);
+        }
+        const svgCopy = svg.cloneNode(true) as SVGSVGElement;
+        if (canvas) svgCopy.style.position = "relative";
+        snapshot.appendChild(svgCopy);
     }
     host.appendChild(snapshot);
     setTimeout(() => snapshot.remove(), 600);

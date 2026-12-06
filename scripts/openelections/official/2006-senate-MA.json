@@ -1,0 +1,82 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2006 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/103154/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Ted Kennedy",
+            "party": "Dem"
+        },
+        {
+            "name": "Kenneth Chase",
+            "party": "GOP"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [63412, 39471],
+            "total": 103032
+        },
+        "25003": {
+            "votes": [36135, 9382],
+            "total": 45542
+        },
+        "25005": {
+            "votes": [115125, 48204],
+            "total": 163465
+        },
+        "25007": {
+            "votes": [5735, 1734],
+            "total": 7479
+        },
+        "25009": {
+            "votes": [166003, 84150],
+            "total": 250508
+        },
+        "25011": {
+            "votes": [21517, 6570],
+            "total": 28119
+        },
+        "25013": {
+            "votes": [87430, 44040],
+            "total": 131705
+        },
+        "25015": {
+            "votes": [41867, 13496],
+            "total": 55442
+        },
+        "25017": {
+            "votes": [369685, 150257],
+            "total": 520881
+        },
+        "25019": {
+            "votes": [2759, 1172],
+            "total": 3940
+        },
+        "25021": {
+            "votes": [172766, 79087],
+            "total": 252225
+        },
+        "25023": {
+            "votes": [111198, 66274],
+            "total": 177723
+        },
+        "25025": {
+            "votes": [142018, 28753],
+            "total": 171104
+        },
+        "25027": {
+            "votes": [165088, 88942],
+            "total": 254325
+        }
+    }
+}

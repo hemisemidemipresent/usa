@@ -4,7 +4,7 @@
  *
  * At the least zoom a map shows its "fit": its full height and, usually, its full width. The
  * national district maps on narrow screens fit only NARROW_MAP_FRACTION of their width, drawn
- * that much larger, and pan sideways across the rest.
+ * that much larger, and pan sideways across the rest; so does the national county map.
  */
 
 export interface Box {

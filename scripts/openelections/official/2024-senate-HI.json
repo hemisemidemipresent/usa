@@ -1,0 +1,50 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2024 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "Mazie Hirono",
+            "party": "Dem"
+        },
+        {
+            "name": "Bob McDermott",
+            "party": "GOP"
+        },
+        {
+            "name": "Shelby Billionaire",
+            "party": "WTP"
+        },
+        {
+            "name": "Emma Pohlman",
+            "party": "Grn"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [54691, 22747, 1479, 1600],
+            "total": 80517
+        },
+        "15003": {
+            "votes": [209780, 111603, 6069, 4884],
+            "total": 332336
+        },
+        "15007": {
+            "votes": [18934, 8537, 533, 491],
+            "total": 28495
+        },
+        "15009": {
+            "votes": [40789, 17188, 1143, 1295],
+            "total": 60415
+        }
+    }
+}

@@ -131,4 +131,10 @@ button {
         padding: 6px 8px;
         font-size: 13px;
     }
+
+}
+
+/* The map shown full screen (see map-fullscreen.svelte.ts): the page under it stays put. */
+html.map-fullscreen {
+    overflow: hidden;
 }

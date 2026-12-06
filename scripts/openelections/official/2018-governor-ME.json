@@ -1,0 +1,94 @@
+{
+    "source": {
+        "name": "Maine Secretary of State",
+        "title": "2018 General Election, Governor, by municipality",
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/governor11-6.xlsx",
+        "license": "public record",
+        "licenseUrl": "https://www.maine.gov/sos/elections-voting/election-results-data/previous-election-results",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "ME",
+    "note": "Overseas and military (UOCAVA) ballots, which Maine reports only statewide, are not in the county figures (Janet Mills 1,978, Shawn Moody 277, Terry Hayes 74).",
+    "candidates": [
+        {
+            "name": "Janet Mills",
+            "party": "Dem"
+        },
+        {
+            "name": "Shawn Moody",
+            "party": "GOP"
+        },
+        {
+            "name": "Terry Hayes",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "23001": {
+            "votes": [19801, 21903, 3337],
+            "total": 45041
+        },
+        "23003": {
+            "votes": [10347, 14486, 2237],
+            "total": 27070
+        },
+        "23005": {
+            "votes": [93368, 52811, 7299],
+            "total": 153478
+        },
+        "23007": {
+            "votes": [7085, 6257, 738],
+            "total": 14080
+        },
+        "23009": {
+            "votes": [15221, 11345, 1547],
+            "total": 28113
+        },
+        "23011": {
+            "votes": [26777, 25752, 3422],
+            "total": 55951
+        },
+        "23013": {
+            "votes": [11691, 7694, 985],
+            "total": 20370
+        },
+        "23015": {
+            "votes": [9676, 8324, 1019],
+            "total": 19019
+        },
+        "23017": {
+            "votes": [10508, 12339, 2742],
+            "total": 25589
+        },
+        "23019": {
+            "votes": [29039, 31621, 3642],
+            "total": 64302
+        },
+        "23021": {
+            "votes": [2868, 4074, 463],
+            "total": 7405
+        },
+        "23023": {
+            "votes": [10152, 7714, 1210],
+            "total": 19076
+        },
+        "23025": {
+            "votes": [8524, 11048, 1204],
+            "total": 20776
+        },
+        "23027": {
+            "votes": [10109, 8397, 1083],
+            "total": 19589
+        },
+        "23029": {
+            "votes": [5740, 6542, 772],
+            "total": 13054
+        },
+        "23031": {
+            "votes": [48078, 41727, 5494],
+            "total": 95299
+        }
+    }
+}

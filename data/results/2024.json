@@ -18924,28 +18924,28 @@
      {
       "name": "Chris Murphy",
       "party": "Dem",
-      "votes": 1000847,
+      "votes": 1000695,
       "percent": 58.58,
       "won": true
      },
      {
       "name": "Matthew Corey",
       "party": "GOP",
-      "votes": 678345,
+      "votes": 678256,
       "percent": 39.7,
       "won": false
      },
      {
       "name": "Robert Finley Hyde",
       "party": "Oth",
-      "votes": 14886,
+      "votes": 14879,
       "percent": 0.87,
       "won": false
      },
      {
       "name": "Justin Paglino",
       "party": "Grn",
-      "votes": 14428,
+      "votes": 14422,
       "percent": 0.84,
       "won": false
      },
@@ -19010,7 +19010,7 @@
      {
       "name": "Rick Scott",
       "party": "GOP",
-      "votes": 5977707,
+      "votes": 5977706,
       "percent": 55.57,
       "won": true
      },
@@ -19239,14 +19239,14 @@
      {
       "name": "Elizabeth Warren",
       "party": "Dem",
-      "votes": 2041640,
+      "votes": 2041668,
       "percent": 59.81,
       "won": true
      },
      {
       "name": "John Deaton",
       "party": "GOP",
-      "votes": 1365432,
+      "votes": 1365440,
       "percent": 40.0,
       "won": false
      },
@@ -19705,7 +19705,7 @@
      {
       "name": "Kirsten Gillibrand",
       "party": "Dem",
-      "votes": 4711670,
+      "votes": 4711669,
       "percent": 58.81,
       "won": true
      },

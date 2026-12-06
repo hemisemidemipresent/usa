@@ -10,6 +10,7 @@ import type {
     CountyResults,
     CountyResultsIndex,
     CountyShapes,
+    NationalCountyTopology,
     ElectionYear,
     GeoNationalShapes,
     GeoStateShapes,
@@ -137,6 +138,11 @@ export function countyResultsKey(
 
 export function fetchCountyResults(key: string): Promise<CountyResults> {
     return fetchOnce(`${DATA_URL}/counties/${key}.json`);
+}
+
+/** Every county in the country on one map (see scripts/build-national-counties.mjs). */
+export function fetchNationalCountyShapes(): Promise<NationalCountyTopology> {
+    return fetchOnce(`${DATA_URL}/shapes/national-counties.json`);
 }
 
 /** A county map by name (see CountyResults.shapes): a state code. */

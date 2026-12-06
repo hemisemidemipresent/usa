@@ -1,0 +1,82 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2002 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/110156/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "John Kerry",
+            "party": "Dem"
+        },
+        {
+            "name": "Michael Cloud",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [70393, 20696],
+            "total": 92061
+        },
+        "25003": {
+            "votes": [34521, 5424],
+            "total": 40343
+        },
+        "25005": {
+            "votes": [122104, 24489],
+            "total": 147097
+        },
+        "25007": {
+            "votes": [5487, 864],
+            "total": 6512
+        },
+        "25009": {
+            "votes": [186309, 45956],
+            "total": 234181
+        },
+        "25011": {
+            "votes": [18654, 3757],
+            "total": 24361
+        },
+        "25013": {
+            "votes": [100616, 21696],
+            "total": 123090
+        },
+        "25015": {
+            "votes": [39448, 7398],
+            "total": 50540
+        },
+        "25017": {
+            "votes": [395087, 91951],
+            "total": 500141
+        },
+        "25019": {
+            "votes": [3008, 604],
+            "total": 3641
+        },
+        "25021": {
+            "votes": [192342, 45235],
+            "total": 240657
+        },
+        "25023": {
+            "votes": [123597, 34623],
+            "total": 159032
+        },
+        "25025": {
+            "votes": [129026, 20634],
+            "total": 151898
+        },
+        "25027": {
+            "votes": [185384, 46480],
+            "total": 233204
+        }
+    }
+}

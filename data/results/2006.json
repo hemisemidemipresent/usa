@@ -1,0 +1,3269 @@
+{
+ "year": 2006,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": {
+  "year": 2006,
+  "office": "senate",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 27,
+   "republican": 40,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "AZ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jon Kyl",
+      "party": "GOP",
+      "votes": 814398,
+      "percent": 53.34,
+      "won": true
+     },
+     {
+      "name": "Jim Pederson",
+      "party": "Dem",
+      "votes": 664141,
+      "percent": 43.5,
+      "won": false
+     },
+     {
+      "name": "Richard Mack",
+      "party": "Lib",
+      "votes": 48231,
+      "percent": 3.16,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 13,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "CA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Dianne Feinstein",
+      "party": "Dem",
+      "votes": 5076289,
+      "percent": 59.43,
+      "won": true
+     },
+     {
+      "name": "Dick Mountjoy",
+      "party": "GOP",
+      "votes": 2990822,
+      "percent": 35.02,
+      "won": false
+     },
+     {
+      "name": "Todd Chretien",
+      "party": "Grn",
+      "votes": 147074,
+      "percent": 1.72,
+      "won": false
+     },
+     {
+      "name": "Michael S. Metti",
+      "party": "Lib",
+      "votes": 133851,
+      "percent": 1.57,
+      "won": false
+     },
+     {
+      "name": "Marsha Feinland",
+      "party": "PF",
+      "votes": 117764,
+      "percent": 1.38,
+      "won": false
+     },
+     {
+      "name": "Don J. Grundmann",
+      "party": "AIP",
+      "votes": 75350,
+      "percent": 0.88,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 326,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "CT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Joe Lieberman",
+      "party": "Ind",
+      "votes": 564095,
+      "percent": 49.71,
+      "won": true
+     },
+     {
+      "name": "Ned Lamont",
+      "party": "Dem",
+      "votes": 450844,
+      "percent": 39.73,
+      "won": false
+     },
+     {
+      "name": "Alan Schlesinger",
+      "party": "GOP",
+      "votes": 109198,
+      "percent": 9.62,
+      "won": false
+     },
+     {
+      "name": "Ralph Ferrucci",
+      "party": "Grn",
+      "votes": 5922,
+      "percent": 0.52,
+      "won": false
+     },
+     {
+      "name": "Timothy Knibbs",
+      "party": "CC",
+      "votes": 4638,
+      "percent": 0.41,
+      "won": false
+     },
+     {
+      "name": "Carl E. Vassar",
+      "party": "Ind",
+      "votes": 80,
+      "percent": 0.01,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "DE",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Tom Carper",
+      "party": "Dem",
+      "votes": 170567,
+      "percent": 67.13,
+      "won": true
+     },
+     {
+      "name": "Jan C. Ting",
+      "party": "GOP",
+      "votes": 69734,
+      "percent": 27.44,
+      "won": false
+     },
+     {
+      "name": "Christine O'Donnell",
+      "party": "Ind",
+      "votes": 11127,
+      "percent": 4.38,
+      "won": false
+     },
+     {
+      "name": "William E. Morris",
+      "party": "Lib",
+      "votes": 2671,
+      "percent": 1.05,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "FL",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bill Nelson",
+      "party": "Dem",
+      "votes": 2890548,
+      "percent": 60.3,
+      "won": true
+     },
+     {
+      "name": "Katherine Harris",
+      "party": "GOP",
+      "votes": 1826127,
+      "percent": 38.1,
+      "won": false
+     },
+     {
+      "name": "Belinda Noah",
+      "party": "Ind",
+      "votes": 24880,
+      "percent": 0.52,
+      "won": false
+     },
+     {
+      "name": "Brian Moore",
+      "party": "Ind",
+      "votes": 19695,
+      "percent": 0.41,
+      "won": false
+     },
+     {
+      "name": "Floyd Ray Frazier",
+      "party": "Ind",
+      "votes": 16628,
+      "percent": 0.35,
+      "won": false
+     },
+     {
+      "name": "Roy Tanner",
+      "party": "Ind",
+      "votes": 15562,
+      "percent": 0.32,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 94,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "HI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Daniel Akaka",
+      "party": "Dem",
+      "votes": 210330,
+      "percent": 61.35,
+      "won": true
+     },
+     {
+      "name": "Cynthia Thielen",
+      "party": "GOP",
+      "votes": 126097,
+      "percent": 36.78,
+      "won": false
+     },
+     {
+      "name": "Lloyd Mallan",
+      "party": "Lib",
+      "votes": 6415,
+      "percent": 1.87,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "IN",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Richard Lugar",
+      "party": "GOP",
+      "votes": 1171553,
+      "percent": 87.36,
+      "won": true
+     },
+     {
+      "name": "Steve Osborn",
+      "party": "Lib",
+      "votes": 168820,
+      "percent": 12.59,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 738,
+      "percent": 0.06,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "ME",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Olympia Snowe",
+      "party": "GOP",
+      "votes": 402598,
+      "percent": 74.03,
+      "won": true
+     },
+     {
+      "name": "Jean Hay Bright",
+      "party": "Dem",
+      "votes": 111984,
+      "percent": 20.59,
+      "won": false
+     },
+     {
+      "name": "Bill Slavick",
+      "party": "Ind",
+      "votes": 29220,
+      "percent": 5.37,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MD",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ben Cardin",
+      "party": "Dem",
+      "votes": 965477,
+      "percent": 54.21,
+      "won": true
+     },
+     {
+      "name": "Michael Steele",
+      "party": "GOP",
+      "votes": 787182,
+      "percent": 44.2,
+      "won": false
+     },
+     {
+      "name": "Kevin Zeese",
+      "party": "Grn",
+      "votes": 27564,
+      "percent": 1.55,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 916,
+      "percent": 0.05,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ted Kennedy",
+      "party": "Dem",
+      "votes": 1500738,
+      "percent": 69.3,
+      "won": true
+     },
+     {
+      "name": "Kenneth Chase",
+      "party": "GOP",
+      "votes": 661532,
+      "percent": 30.55,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 3220,
+      "percent": 0.15,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Debbie Stabenow",
+      "party": "Dem",
+      "votes": 2151278,
+      "percent": 56.91,
+      "won": true
+     },
+     {
+      "name": "Mike Bouchard",
+      "party": "GOP",
+      "votes": 1559597,
+      "percent": 41.26,
+      "won": false
+     },
+     {
+      "name": "Leonard Schwartz",
+      "party": "Lib",
+      "votes": 27012,
+      "percent": 0.71,
+      "won": false
+     },
+     {
+      "name": "David Sole",
+      "party": "Grn",
+      "votes": 23890,
+      "percent": 0.63,
+      "won": false
+     },
+     {
+      "name": "Dennis FitzSimons",
+      "party": "CST",
+      "votes": 18341,
+      "percent": 0.49,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MN",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Amy Klobuchar",
+      "party": "Dem",
+      "votes": 1278849,
+      "percent": 58.06,
+      "won": true
+     },
+     {
+      "name": "Mark Kennedy",
+      "party": "GOP",
+      "votes": 835653,
+      "percent": 37.94,
+      "won": false
+     },
+     {
+      "name": "Robert Fitzgerald",
+      "party": "IP",
+      "votes": 71194,
+      "percent": 3.23,
+      "won": false
+     },
+     {
+      "name": "Michael Cavlan",
+      "party": "Grn",
+      "votes": 10714,
+      "percent": 0.49,
+      "won": false
+     },
+     {
+      "name": "Ben Powers",
+      "party": "CST",
+      "votes": 5408,
+      "percent": 0.25,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 954,
+      "percent": 0.04,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MS",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Trent Lott",
+      "party": "GOP",
+      "votes": 388399,
+      "percent": 63.58,
+      "won": true
+     },
+     {
+      "name": "Erik R. Fleming",
+      "party": "Dem",
+      "votes": 213000,
+      "percent": 34.87,
+      "won": false
+     },
+     {
+      "name": "Harold Taylor",
+      "party": "Lib",
+      "votes": 9522,
+      "percent": 1.56,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MO",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Claire McCaskill",
+      "party": "Dem",
+      "votes": 1055255,
+      "percent": 49.58,
+      "won": true
+     },
+     {
+      "name": "Jim Talent",
+      "party": "GOP",
+      "votes": 1006941,
+      "percent": 47.31,
+      "won": false
+     },
+     {
+      "name": "Frank Gilmour",
+      "party": "Lib",
+      "votes": 47792,
+      "percent": 2.25,
+      "won": false
+     },
+     {
+      "name": "Lydia Lewis",
+      "party": "Prg",
+      "votes": 18383,
+      "percent": 0.86,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 88,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jon Tester",
+      "party": "Dem",
+      "votes": 199845,
+      "percent": 49.16,
+      "won": true
+     },
+     {
+      "name": "Conrad Burns",
+      "party": "GOP",
+      "votes": 196283,
+      "percent": 48.29,
+      "won": false
+     },
+     {
+      "name": "Stan Jones",
+      "party": "Lib",
+      "votes": 10377,
+      "percent": 2.55,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NE",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ben Nelson",
+      "party": "Dem",
+      "votes": 378388,
+      "percent": 63.88,
+      "won": true
+     },
+     {
+      "name": "Pete Ricketts",
+      "party": "GOP",
+      "votes": 213928,
+      "percent": 36.12,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NV",
+    "special": false,
+    "candidates": [
+     {
+      "name": "John Ensign",
+      "party": "GOP",
+      "votes": 322501,
+      "percent": 55.36,
+      "won": true
+     },
+     {
+      "name": "Jack Carter",
+      "party": "Dem",
+      "votes": 238796,
+      "percent": 40.99,
+      "won": false
+     },
+     {
+      "name": "None of these candidates",
+      "party": "NPD",
+      "votes": 8232,
+      "percent": 1.41,
+      "won": false
+     },
+     {
+      "name": "David K. Schumann",
+      "party": "Ind",
+      "votes": 7774,
+      "percent": 1.33,
+      "won": false
+     },
+     {
+      "name": "Brendan Trainor",
+      "party": "Lib",
+      "votes": 5269,
+      "percent": 0.9,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NJ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bob Menendez",
+      "party": "Dem",
+      "votes": 1200843,
+      "percent": 53.37,
+      "won": true
+     },
+     {
+      "name": "Thomas Kean Jr.",
+      "party": "GOP",
+      "votes": 997775,
+      "percent": 44.34,
+      "won": false
+     },
+     {
+      "name": "Len Flynn",
+      "party": "Lib",
+      "votes": 14637,
+      "percent": 0.65,
+      "won": false
+     },
+     {
+      "name": "Edward Forchion",
+      "party": "UM",
+      "votes": 11593,
+      "percent": 0.52,
+      "won": false
+     },
+     {
+      "name": "J.M. Carter",
+      "party": "Ind",
+      "votes": 7918,
+      "percent": 0.35,
+      "won": false
+     },
+     {
+      "name": "N. Leonard Smith",
+      "party": "Ind",
+      "votes": 6243,
+      "percent": 0.28,
+      "won": false
+     },
+     {
+      "name": "Daryl Brooks",
+      "party": "Ind",
+      "votes": 5138,
+      "percent": 0.23,
+      "won": false
+     },
+     {
+      "name": "Angela Lariscy",
+      "party": "SWP",
+      "votes": 3433,
+      "percent": 0.15,
+      "won": false
+     },
+     {
+      "name": "Gregory Pason",
+      "party": "Soc",
+      "votes": 2490,
+      "percent": 0.11,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NM",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jeff Bingaman",
+      "party": "Dem",
+      "votes": 394217,
+      "percent": 70.6,
+      "won": true
+     },
+     {
+      "name": "Allen McCulloch",
+      "party": "GOP",
+      "votes": 163761,
+      "percent": 29.33,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 364,
+      "percent": 0.07,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Hillary Clinton",
+      "party": "Dem",
+      "votes": 3008428,
+      "percent": 67,
+      "won": true
+     },
+     {
+      "name": "John Spencer",
+      "party": "GOP",
+      "votes": 1392189,
+      "percent": 31.01,
+      "won": false
+     },
+     {
+      "name": "Howie Hawkins",
+      "party": "Grn",
+      "votes": 55469,
+      "percent": 1.24,
+      "won": false
+     },
+     {
+      "name": "Jeff Russell",
+      "party": "Lib",
+      "votes": 20996,
+      "percent": 0.47,
+      "won": false
+     },
+     {
+      "name": "Roger Calero",
+      "party": "SWP",
+      "votes": 6967,
+      "percent": 0.16,
+      "won": false
+     },
+     {
+      "name": "Bill Van Auken",
+      "party": "Soc",
+      "votes": 6004,
+      "percent": 0.13,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "ND",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Kent Conrad",
+      "party": "Dem",
+      "votes": 150146,
+      "percent": 68.83,
+      "won": true
+     },
+     {
+      "name": "Dwight Grotberg",
+      "party": "GOP",
+      "votes": 64417,
+      "percent": 29.53,
+      "won": false
+     },
+     {
+      "name": "Roland Riemers",
+      "party": "Ind",
+      "votes": 2194,
+      "percent": 1.01,
+      "won": false
+     },
+     {
+      "name": "James Germalic",
+      "party": "Ind",
+      "votes": 1395,
+      "percent": 0.64,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "OH",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Sherrod Brown",
+      "party": "Dem",
+      "votes": 2257485,
+      "percent": 56.16,
+      "won": true
+     },
+     {
+      "name": "Mike DeWine",
+      "party": "GOP",
+      "votes": 1761092,
+      "percent": 43.81,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 830,
+      "percent": 0.02,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "PA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bob Casey Jr.",
+      "party": "Dem",
+      "votes": 2392984,
+      "percent": 58.64,
+      "won": true
+     },
+     {
+      "name": "Rick Santorum",
+      "party": "GOP",
+      "votes": 1684778,
+      "percent": 41.28,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 3281,
+      "percent": 0.08,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "RI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Sheldon Whitehouse",
+      "party": "Dem",
+      "votes": 206043,
+      "percent": 53.52,
+      "won": true
+     },
+     {
+      "name": "Lincoln Chafee",
+      "party": "GOP",
+      "votes": 178950,
+      "percent": 46.48,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "TN",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bob Corker",
+      "party": "GOP",
+      "votes": 929911,
+      "percent": 50.71,
+      "won": true
+     },
+     {
+      "name": "Harold Ford Jr.",
+      "party": "Dem",
+      "votes": 879976,
+      "percent": 47.99,
+      "won": false
+     },
+     {
+      "name": "Ed Choate",
+      "party": "Ind",
+      "votes": 10831,
+      "percent": 0.59,
+      "won": false
+     },
+     {
+      "name": "David Gatchell",
+      "party": "Ind",
+      "votes": 3746,
+      "percent": 0.2,
+      "won": false
+     },
+     {
+      "name": "Emory \"Bo\" Heyward",
+      "party": "Ind",
+      "votes": 3580,
+      "percent": 0.2,
+      "won": false
+     },
+     {
+      "name": "H. Gary Keplinger",
+      "party": "Ind",
+      "votes": 3033,
+      "percent": 0.17,
+      "won": false
+     },
+     {
+      "name": "Chris Lugo",
+      "party": "Grn",
+      "votes": 2589,
+      "percent": 0.14,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 29,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "TX",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Kay Bailey Hutchison",
+      "party": "GOP",
+      "votes": 2661789,
+      "percent": 61.69,
+      "won": true
+     },
+     {
+      "name": "Barbara Ann Radnofsky",
+      "party": "Dem",
+      "votes": 1555202,
+      "percent": 36.04,
+      "won": false
+     },
+     {
+      "name": "Scott Jameson",
+      "party": "Lib",
+      "votes": 97672,
+      "percent": 2.26,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "UT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Orrin Hatch",
+      "party": "GOP",
+      "votes": 356238,
+      "percent": 62.36,
+      "won": true
+     },
+     {
+      "name": "Pete Ashdown",
+      "party": "Dem",
+      "votes": 177459,
+      "percent": 31.06,
+      "won": false
+     },
+     {
+      "name": "Scott Bradley",
+      "party": "CST",
+      "votes": 21526,
+      "percent": 3.77,
+      "won": false
+     },
+     {
+      "name": "Roger Price",
+      "party": "PC",
+      "votes": 9089,
+      "percent": 1.59,
+      "won": false
+     },
+     {
+      "name": "Dave Seely",
+      "party": "Lib",
+      "votes": 4428,
+      "percent": 0.78,
+      "won": false
+     },
+     {
+      "name": "Julian Hatch",
+      "party": "Grn",
+      "votes": 2512,
+      "percent": 0.44,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bernie Sanders",
+      "party": "Ind",
+      "votes": 171638,
+      "percent": 65.41,
+      "won": true
+     },
+     {
+      "name": "Richard Tarrant",
+      "party": "GOP",
+      "votes": 84924,
+      "percent": 32.36,
+      "won": false
+     },
+     {
+      "name": "Cris Ericson",
+      "party": "Ind",
+      "votes": 1735,
+      "percent": 0.66,
+      "won": false
+     },
+     {
+      "name": "Craig Hill",
+      "party": "Grn",
+      "votes": 1536,
+      "percent": 0.59,
+      "won": false
+     },
+     {
+      "name": "Peter D. Moss",
+      "party": "Ind",
+      "votes": 1518,
+      "percent": 0.58,
+      "won": false
+     },
+     {
+      "name": "Peter Diamondstone",
+      "party": "LUn",
+      "votes": 801,
+      "percent": 0.31,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 267,
+      "percent": 0.1,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jim Webb",
+      "party": "Dem",
+      "votes": 1175606,
+      "percent": 49.59,
+      "won": true
+     },
+     {
+      "name": "George Allen",
+      "party": "GOP",
+      "votes": 1166277,
+      "percent": 49.2,
+      "won": false
+     },
+     {
+      "name": "Gail Parker",
+      "party": "Grn",
+      "votes": 26102,
+      "percent": 1.1,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2460,
+      "percent": 0.1,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Maria Cantwell",
+      "party": "Dem",
+      "votes": 1184659,
+      "percent": 56.85,
+      "won": true
+     },
+     {
+      "name": "Mike McGavick",
+      "party": "GOP",
+      "votes": 832106,
+      "percent": 39.93,
+      "won": false
+     },
+     {
+      "name": "Bruce Guthrie",
+      "party": "Lib",
+      "votes": 29331,
+      "percent": 1.41,
+      "won": false
+     },
+     {
+      "name": "Aaron Dixon",
+      "party": "Grn",
+      "votes": 21254,
+      "percent": 1.02,
+      "won": false
+     },
+     {
+      "name": "Robin Adair",
+      "party": "Ind",
+      "votes": 16384,
+      "percent": 0.79,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WV",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Robert Byrd",
+      "party": "Dem",
+      "votes": 296276,
+      "percent": 64.42,
+      "won": true
+     },
+     {
+      "name": "John Raese",
+      "party": "GOP",
+      "votes": 155043,
+      "percent": 33.71,
+      "won": false
+     },
+     {
+      "name": "Jesse Johnson",
+      "party": "Mnt",
+      "votes": 8565,
+      "percent": 1.86,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Herb Kohl",
+      "party": "Dem",
+      "votes": 1439214,
+      "percent": 67.31,
+      "won": true
+     },
+     {
+      "name": "Robert Lorge",
+      "party": "GOP",
+      "votes": 630299,
+      "percent": 29.48,
+      "won": false
+     },
+     {
+      "name": "Rae Vogeler",
+      "party": "Grn",
+      "votes": 42434,
+      "percent": 1.98,
+      "won": false
+     },
+     {
+      "name": "Ben Glatzel",
+      "party": "Ind",
+      "votes": 25096,
+      "percent": 1.17,
+      "won": false
+     },
+     {
+      "name": "Scattered",
+      "party": "Ind",
+      "votes": 1254,
+      "percent": 0.06,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Craig L. Thomas",
+      "party": "GOP",
+      "votes": 135174,
+      "percent": 69.99,
+      "won": true
+     },
+     {
+      "name": "Dale Groutage",
+      "party": "Dem",
+      "votes": 57671,
+      "percent": 29.86,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 291,
+      "percent": 0.15,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ },
+ "governor": {
+  "year": 2006,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 8,
+   "republican": 6,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "AL",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bob Riley",
+      "party": "GOP",
+      "votes": 718327,
+      "percent": 57.45,
+      "won": true
+     },
+     {
+      "name": "Lucy Baxley",
+      "party": "Dem",
+      "votes": 519827,
+      "percent": 41.57,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 12247,
+      "percent": 0.98,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "AK",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Sarah Palin",
+      "party": "GOP",
+      "votes": 114697,
+      "percent": 48.33,
+      "won": true
+     },
+     {
+      "name": "Tony Knowles",
+      "party": "Dem",
+      "votes": 97238,
+      "percent": 40.97,
+      "won": false
+     },
+     {
+      "name": "Andrew Halcro",
+      "party": "Ind",
+      "votes": 22443,
+      "percent": 9.46,
+      "won": false
+     },
+     {
+      "name": "Don Wright",
+      "party": "AKI",
+      "votes": 1285,
+      "percent": 0.54,
+      "won": false
+     },
+     {
+      "name": "Billy Toien",
+      "party": "Lib",
+      "votes": 682,
+      "percent": 0.29,
+      "won": false
+     },
+     {
+      "name": "David Massie",
+      "party": "Grn",
+      "votes": 593,
+      "percent": 0.25,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 384,
+      "percent": 0.16,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "AZ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Janet Napolitano",
+      "party": "Dem",
+      "votes": 959830,
+      "percent": 62.58,
+      "won": true
+     },
+     {
+      "name": "Len Munsil",
+      "party": "GOP",
+      "votes": 543528,
+      "percent": 35.44,
+      "won": false
+     },
+     {
+      "name": "Barry Hess",
+      "party": "Lib",
+      "votes": 30268,
+      "percent": 1.97,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 19,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "AR",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Mike Beebe",
+      "party": "Dem",
+      "votes": 430765,
+      "percent": 55.61,
+      "won": true
+     },
+     {
+      "name": "Asa Hutchinson",
+      "party": "GOP",
+      "votes": 315040,
+      "percent": 40.67,
+      "won": false
+     },
+     {
+      "name": "Rod Bryan",
+      "party": "Ind",
+      "votes": 15767,
+      "percent": 2.04,
+      "won": false
+     },
+     {
+      "name": "Jim Lendall",
+      "party": "Grn",
+      "votes": 12774,
+      "percent": 1.65,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 334,
+      "percent": 0.04,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "CA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Arnold Schwarzenegger",
+      "party": "GOP",
+      "votes": 4850157,
+      "percent": 55.88,
+      "won": true
+     },
+     {
+      "name": "Phil Angelides",
+      "party": "Dem",
+      "votes": 3376732,
+      "percent": 38.91,
+      "won": false
+     },
+     {
+      "name": "Peter Miguel Camejo",
+      "party": "Grn",
+      "votes": 205995,
+      "percent": 2.37,
+      "won": false
+     },
+     {
+      "name": "Art Olivier",
+      "party": "Lib",
+      "votes": 114329,
+      "percent": 1.32,
+      "won": false
+     },
+     {
+      "name": "Janice Jordan",
+      "party": "PF",
+      "votes": 69934,
+      "percent": 0.81,
+      "won": false
+     },
+     {
+      "name": "Edward C. Noonan",
+      "party": "AIP",
+      "votes": 61901,
+      "percent": 0.71,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 368,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "CO",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bill Ritter",
+      "party": "Dem",
+      "votes": 887986,
+      "percent": 56.99,
+      "won": true
+     },
+     {
+      "name": "Bob Beauprez",
+      "party": "GOP",
+      "votes": 625886,
+      "percent": 40.17,
+      "won": false
+     },
+     {
+      "name": "Dawn Winkler-Kinateder",
+      "party": "Lib",
+      "votes": 23323,
+      "percent": 1.5,
+      "won": false
+     },
+     {
+      "name": "Paul Noel Fiorino",
+      "party": "Ind",
+      "votes": 10996,
+      "percent": 0.71,
+      "won": false
+     },
+     {
+      "name": "Clyde J. Harkins",
+      "party": "CST",
+      "votes": 9716,
+      "percent": 0.62,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 370,
+      "percent": 0.02,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "CT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jodi Rell",
+      "party": "GOP",
+      "votes": 710048,
+      "percent": 63.2,
+      "won": true
+     },
+     {
+      "name": "John DeStefano Jr.",
+      "party": "Dem",
+      "votes": 398220,
+      "percent": 35.45,
+      "won": false
+     },
+     {
+      "name": "Cliff Thornton",
+      "party": "Grn",
+      "votes": 9584,
+      "percent": 0.85,
+      "won": false
+     },
+     {
+      "name": "Joseph A. Zdonczyk",
+      "party": "CC",
+      "votes": 5560,
+      "percent": 0.49,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 54,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "FL",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Charlie Crist",
+      "party": "GOP",
+      "votes": 2519845,
+      "percent": 52.18,
+      "won": true
+     },
+     {
+      "name": "Jim Davis",
+      "party": "Dem",
+      "votes": 2178289,
+      "percent": 45.11,
+      "won": false
+     },
+     {
+      "name": "Max Linn",
+      "party": "RP",
+      "votes": 92595,
+      "percent": 1.92,
+      "won": false
+     },
+     {
+      "name": "John Wayne Smith",
+      "party": "Ind",
+      "votes": 15987,
+      "percent": 0.33,
+      "won": false
+     },
+     {
+      "name": "Richard Paul Dembinsky",
+      "party": "Ind",
+      "votes": 11921,
+      "percent": 0.25,
+      "won": false
+     },
+     {
+      "name": "Karl C.C. Behm",
+      "party": "Ind",
+      "votes": 10486,
+      "percent": 0.22,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 147,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "GA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Sonny Perdue",
+      "party": "GOP",
+      "votes": 1229724,
+      "percent": 57.95,
+      "won": true
+     },
+     {
+      "name": "Mark Taylor",
+      "party": "Dem",
+      "votes": 811049,
+      "percent": 38.22,
+      "won": false
+     },
+     {
+      "name": "Garrett Michael Hayes",
+      "party": "Lib",
+      "votes": 81412,
+      "percent": 3.84,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "HI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Linda Lingle",
+      "party": "GOP",
+      "votes": 215313,
+      "percent": 62.53,
+      "won": true
+     },
+     {
+      "name": "Randy Iwase",
+      "party": "Dem",
+      "votes": 121717,
+      "percent": 35.35,
+      "won": false
+     },
+     {
+      "name": "James Brewer, Jr.",
+      "party": "Grn",
+      "votes": 5435,
+      "percent": 1.58,
+      "won": false
+     },
+     {
+      "name": "Ozell Daniel",
+      "party": "Lib",
+      "votes": 1850,
+      "percent": 0.54,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "ID",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Butch Otter",
+      "party": "GOP",
+      "votes": 237437,
+      "percent": 52.67,
+      "won": true
+     },
+     {
+      "name": "Jerry Brady",
+      "party": "Dem",
+      "votes": 198845,
+      "percent": 44.11,
+      "won": false
+     },
+     {
+      "name": "Marvin Richardson",
+      "party": "CST",
+      "votes": 7309,
+      "percent": 1.62,
+      "won": false
+     },
+     {
+      "name": "Ted Dunlap",
+      "party": "Lib",
+      "votes": 7241,
+      "percent": 1.61,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "IL",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Rod Blagojevich",
+      "party": "Dem",
+      "votes": 1736731,
+      "percent": 49.79,
+      "won": true
+     },
+     {
+      "name": "Judy Baar Topinka",
+      "party": "GOP",
+      "votes": 1369315,
+      "percent": 39.26,
+      "won": false
+     },
+     {
+      "name": "Rich Whitney",
+      "party": "Grn",
+      "votes": 361336,
+      "percent": 10.36,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 20607,
+      "percent": 0.59,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "IA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Chet Culver",
+      "party": "Dem",
+      "votes": 569021,
+      "percent": 54.02,
+      "won": true
+     },
+     {
+      "name": "Jim Nussle",
+      "party": "GOP",
+      "votes": 467425,
+      "percent": 44.38,
+      "won": false
+     },
+     {
+      "name": "Wendy Barth",
+      "party": "Grn",
+      "votes": 7850,
+      "percent": 0.75,
+      "won": false
+     },
+     {
+      "name": "Kevin Litten",
+      "party": "Lib",
+      "votes": 5735,
+      "percent": 0.54,
+      "won": false
+     },
+     {
+      "name": "Mary Martin",
+      "party": "SWP",
+      "votes": 1974,
+      "percent": 0.19,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 1250,
+      "percent": 0.12,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "KS",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Kathleen Sebelius",
+      "party": "Dem",
+      "votes": 491993,
+      "percent": 57.9,
+      "won": true
+     },
+     {
+      "name": "Jim Barnett",
+      "party": "GOP",
+      "votes": 343586,
+      "percent": 40.44,
+      "won": false
+     },
+     {
+      "name": "Carl Kramer",
+      "party": "Lib",
+      "votes": 8896,
+      "percent": 1.05,
+      "won": false
+     },
+     {
+      "name": "Richard Lee Ranzau",
+      "party": "RP",
+      "votes": 5221,
+      "percent": 0.61,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 4,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "ME",
+    "special": false,
+    "candidates": [
+     {
+      "name": "John Baldacci",
+      "party": "Dem",
+      "votes": 209927,
+      "percent": 38.11,
+      "won": true
+     },
+     {
+      "name": "Chandler Woodcock",
+      "party": "GOP",
+      "votes": 166425,
+      "percent": 30.21,
+      "won": false
+     },
+     {
+      "name": "Barbara Merrill",
+      "party": "Ind",
+      "votes": 118715,
+      "percent": 21.55,
+      "won": false
+     },
+     {
+      "name": "Pat LaMarche",
+      "party": "Grn",
+      "votes": 52690,
+      "percent": 9.56,
+      "won": false
+     },
+     {
+      "name": "Phillip Morris Napier",
+      "party": "Ind",
+      "votes": 3108,
+      "percent": 0.56,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MD",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Martin O'Malley",
+      "party": "Dem",
+      "votes": 942279,
+      "percent": 52.69,
+      "won": true
+     },
+     {
+      "name": "Bob Ehrlich",
+      "party": "GOP",
+      "votes": 825464,
+      "percent": 46.16,
+      "won": false
+     },
+     {
+      "name": "Ed Boyd",
+      "party": "Grn",
+      "votes": 15551,
+      "percent": 0.87,
+      "won": false
+     },
+     {
+      "name": "Christopher Driscoll",
+      "party": "POM",
+      "votes": 3481,
+      "percent": 0.19,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 1541,
+      "percent": 0.09,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Deval Patrick",
+      "party": "Dem",
+      "votes": 1234984,
+      "percent": 55.64,
+      "won": true
+     },
+     {
+      "name": "Kerry Healey",
+      "party": "GOP",
+      "votes": 784342,
+      "percent": 35.33,
+      "won": false
+     },
+     {
+      "name": "Christy Mihos",
+      "party": "Ind",
+      "votes": 154628,
+      "percent": 6.97,
+      "won": false
+     },
+     {
+      "name": "Grace Ross",
+      "party": "Grn",
+      "votes": 43193,
+      "percent": 1.95,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2632,
+      "percent": 0.12,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jennifer Granholm",
+      "party": "Dem",
+      "votes": 2142513,
+      "percent": 56.36,
+      "won": true
+     },
+     {
+      "name": "Dick DeVos",
+      "party": "GOP",
+      "votes": 1608086,
+      "percent": 42.3,
+      "won": false
+     },
+     {
+      "name": "Greg Creswell",
+      "party": "Lib",
+      "votes": 23524,
+      "percent": 0.62,
+      "won": false
+     },
+     {
+      "name": "Douglas Campbell",
+      "party": "Grn",
+      "votes": 20009,
+      "percent": 0.53,
+      "won": false
+     },
+     {
+      "name": "Bhagwan Dashairya",
+      "party": "CST",
+      "votes": 7087,
+      "percent": 0.19,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 37,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MN",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Tim Pawlenty",
+      "party": "GOP",
+      "votes": 1028568,
+      "percent": 46.69,
+      "won": true
+     },
+     {
+      "name": "Mike Hatch",
+      "party": "Dem",
+      "votes": 1007460,
+      "percent": 45.73,
+      "won": false
+     },
+     {
+      "name": "Peter Hutchinson",
+      "party": "IP",
+      "votes": 141735,
+      "percent": 6.43,
+      "won": false
+     },
+     {
+      "name": "Ken Pentel",
+      "party": "Grn",
+      "votes": 10800,
+      "percent": 0.49,
+      "won": false
+     },
+     {
+      "name": "Walt E. Brown",
+      "party": "Ind",
+      "votes": 9649,
+      "percent": 0.44,
+      "won": false
+     },
+     {
+      "name": "Leslie Davis",
+      "party": "Ame",
+      "votes": 3776,
+      "percent": 0.17,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 949,
+      "percent": 0.04,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NE",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Dave Heineman",
+      "party": "GOP",
+      "votes": 435507,
+      "percent": 73.4,
+      "won": true
+     },
+     {
+      "name": "David Hahn",
+      "party": "Dem",
+      "votes": 145115,
+      "percent": 24.46,
+      "won": false
+     },
+     {
+      "name": "Barry Richards",
+      "party": "Neb",
+      "votes": 8953,
+      "percent": 1.51,
+      "won": false
+     },
+     {
+      "name": "Mort Sullivan",
+      "party": "Ind",
+      "votes": 3782,
+      "percent": 0.64,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NV",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jim Gibbons",
+      "party": "GOP",
+      "votes": 279003,
+      "percent": 47.93,
+      "won": true
+     },
+     {
+      "name": "Dina Titus",
+      "party": "Dem",
+      "votes": 255684,
+      "percent": 43.92,
+      "won": false
+     },
+     {
+      "name": "None of these candidates",
+      "party": "NPD",
+      "votes": 20699,
+      "percent": 3.56,
+      "won": false
+     },
+     {
+      "name": "Christopher H. Hansen",
+      "party": "Ind",
+      "votes": 20019,
+      "percent": 3.44,
+      "won": false
+     },
+     {
+      "name": "Craig Bergland",
+      "party": "Grn",
+      "votes": 6753,
+      "percent": 1.16,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NH",
+    "special": false,
+    "candidates": [
+     {
+      "name": "John Lynch",
+      "party": "Dem",
+      "votes": 298677,
+      "percent": 73.97,
+      "won": true
+     },
+     {
+      "name": "Jim Coburn",
+      "party": "GOP",
+      "votes": 104223,
+      "percent": 25.81,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 880,
+      "percent": 0.22,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NM",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bill Richardson",
+      "party": "Dem",
+      "votes": 384806,
+      "percent": 68.82,
+      "won": true
+     },
+     {
+      "name": "John Dendahl",
+      "party": "GOP",
+      "votes": 174364,
+      "percent": 31.18,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "NY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Eliot Spitzer",
+      "party": "Dem",
+      "votes": 3086709,
+      "percent": 69.56,
+      "won": true
+     },
+     {
+      "name": "John Faso",
+      "party": "GOP",
+      "votes": 1274335,
+      "percent": 28.72,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 76433,
+      "percent": 1.72,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "OH",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ted Strickland",
+      "party": "Dem",
+      "votes": 2435505,
+      "percent": 60.54,
+      "won": true
+     },
+     {
+      "name": "Ken Blackwell",
+      "party": "GOP",
+      "votes": 1474331,
+      "percent": 36.65,
+      "won": false
+     },
+     {
+      "name": "Bill Peirce",
+      "party": "Lib",
+      "votes": 71473,
+      "percent": 1.78,
+      "won": false
+     },
+     {
+      "name": "Bob Fitrakis",
+      "party": "Grn",
+      "votes": 40967,
+      "percent": 1.02,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 652,
+      "percent": 0.02,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "OK",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Brad Henry",
+      "party": "Dem",
+      "votes": 616135,
+      "percent": 66.5,
+      "won": true
+     },
+     {
+      "name": "Ernest Istook",
+      "party": "GOP",
+      "votes": 310327,
+      "percent": 33.5,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "OR",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ted Kulongoski",
+      "party": "Dem",
+      "votes": 699786,
+      "percent": 50.73,
+      "won": true
+     },
+     {
+      "name": "Ron Saxton",
+      "party": "GOP",
+      "votes": 589748,
+      "percent": 42.75,
+      "won": false
+     },
+     {
+      "name": "Mary Starrett",
+      "party": "CST",
+      "votes": 50229,
+      "percent": 3.64,
+      "won": false
+     },
+     {
+      "name": "Joe Keating",
+      "party": "Grn",
+      "votes": 20030,
+      "percent": 1.45,
+      "won": false
+     },
+     {
+      "name": "Richard Morley",
+      "party": "Lib",
+      "votes": 16798,
+      "percent": 1.22,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2884,
+      "percent": 0.21,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "PA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Ed Rendell",
+      "party": "Dem",
+      "votes": 2470517,
+      "percent": 60.33,
+      "won": true
+     },
+     {
+      "name": "Lynn Swann",
+      "party": "GOP",
+      "votes": 1622135,
+      "percent": 39.61,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2670,
+      "percent": 0.07,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "RI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Donald Carcieri",
+      "party": "GOP",
+      "votes": 197306,
+      "percent": 51.01,
+      "won": true
+     },
+     {
+      "name": "Charles Fogarty",
+      "party": "Dem",
+      "votes": 189503,
+      "percent": 48.99,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "SC",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Mark Sanford",
+      "party": "GOP",
+      "votes": 601868,
+      "percent": 55.12,
+      "won": true
+     },
+     {
+      "name": "Tommy Moore",
+      "party": "Dem",
+      "votes": 489076,
+      "percent": 44.79,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 1008,
+      "percent": 0.09,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "SD",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Mike Rounds",
+      "party": "GOP",
+      "votes": 206990,
+      "percent": 61.69,
+      "won": true
+     },
+     {
+      "name": "Jack Billion",
+      "party": "Dem",
+      "votes": 121226,
+      "percent": 36.13,
+      "won": false
+     },
+     {
+      "name": "Steven J. Willis",
+      "party": "CST",
+      "votes": 4010,
+      "percent": 1.2,
+      "won": false
+     },
+     {
+      "name": "Tom Gerber",
+      "party": "Lib",
+      "votes": 3282,
+      "percent": 0.98,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "TN",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Phil Bredesen",
+      "party": "Dem",
+      "votes": 1247491,
+      "percent": 68.6,
+      "won": true
+     },
+     {
+      "name": "Jim Bryson",
+      "party": "GOP",
+      "votes": 540853,
+      "percent": 29.74,
+      "won": false
+     },
+     {
+      "name": "Carl Two Feathers Whitaker",
+      "party": "Ind",
+      "votes": 11374,
+      "percent": 0.63,
+      "won": false
+     },
+     {
+      "name": "George Banks",
+      "party": "Ind",
+      "votes": 7531,
+      "percent": 0.41,
+      "won": false
+     },
+     {
+      "name": "Charles E. Smith",
+      "party": "Ind",
+      "votes": 4083,
+      "percent": 0.22,
+      "won": false
+     },
+     {
+      "name": "Howard W. Switzer",
+      "party": "Ind",
+      "votes": 2711,
+      "percent": 0.15,
+      "won": false
+     },
+     {
+      "name": "David Gatchell",
+      "party": "Ind",
+      "votes": 2385,
+      "percent": 0.13,
+      "won": false
+     },
+     {
+      "name": "Marivuana Stout Leinoff",
+      "party": "Ind",
+      "votes": 2114,
+      "percent": 0.12,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 7,
+      "percent": 0,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "TX",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Rick Perry",
+      "party": "GOP",
+      "votes": 1716803,
+      "percent": 39.03,
+      "won": true
+     },
+     {
+      "name": "Chris Bell",
+      "party": "Dem",
+      "votes": 1310353,
+      "percent": 29.79,
+      "won": false
+     },
+     {
+      "name": "Carole Keeton Strayhorn",
+      "party": "Ind",
+      "votes": 797577,
+      "percent": 18.13,
+      "won": false
+     },
+     {
+      "name": "Kinky Friedman",
+      "party": "Ind",
+      "votes": 546869,
+      "percent": 12.43,
+      "won": false
+     },
+     {
+      "name": "James Werner",
+      "party": "Lib",
+      "votes": 26748,
+      "percent": 0.61,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 718,
+      "percent": 0.02,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VT",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jim Douglas",
+      "party": "GOP",
+      "votes": 148014,
+      "percent": 56.38,
+      "won": true
+     },
+     {
+      "name": "Scudder Parker",
+      "party": "Dem",
+      "votes": 108090,
+      "percent": 41.17,
+      "won": false
+     },
+     {
+      "name": "Cris Ericson",
+      "party": "Ind",
+      "votes": 2477,
+      "percent": 0.94,
+      "won": false
+     },
+     {
+      "name": "Jim Hogue",
+      "party": "Grn",
+      "votes": 1936,
+      "percent": 0.74,
+      "won": false
+     },
+     {
+      "name": "Benjamin Clarke",
+      "party": "Ind",
+      "votes": 1216,
+      "percent": 0.46,
+      "won": false
+     },
+     {
+      "name": "Robert Skold",
+      "party": "LUn",
+      "votes": 638,
+      "percent": 0.24,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 153,
+      "percent": 0.06,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WI",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Jim Doyle",
+      "party": "Dem",
+      "votes": 1139115,
+      "percent": 52.7,
+      "won": true
+     },
+     {
+      "name": "Mark Green",
+      "party": "GOP",
+      "votes": 979427,
+      "percent": 45.31,
+      "won": false
+     },
+     {
+      "name": "Nelson Eisman",
+      "party": "Grn",
+      "votes": 40709,
+      "percent": 1.88,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2449,
+      "percent": 0.11,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "WY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Dave Freudenthal",
+      "party": "Dem",
+      "votes": 135516,
+      "percent": 69.99,
+      "won": true
+     },
+     {
+      "name": "Ray Hunkins",
+      "party": "GOP",
+      "votes": 58100,
+      "percent": 30.01,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

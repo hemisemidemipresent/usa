@@ -1,11 +1,11 @@
 /**
- * Zooming and panning a map: pinch and drag on touch screens, the wheel and click-and-drag with a
- * mouse, and the buttons of ZoomControls. No rotation. The map is zoomed by rewriting its SVG's
+ * Zooming and panning a map: pinch and drag on touch screens, Ctrl + wheel (or a trackpad pinch)
+ * and click-and-drag with a mouse, and the buttons of ZoomControls. No rotation. The map is zoomed by rewriting its SVG's
  * viewBox, not by scaling it with CSS, so it is redrawn crisp on every frame and its strokes keep
  * their width. The geometry is in zoom-view.ts.
  *
  * One MapZoom per map: `use:zoom.action={{ … }}` on the element around the map's SVG, and
- * `<ZoomControls {zoom} />` beside it. Over a map the wheel never scrolls the page; one finger
+ * `<ZoomControls {zoom} />` beside it. The wheel alone scrolls the page as usual; one finger
  * scrolls it as usual until there is somewhere to pan to, and from then on pans the map.
  */
 import { MediaQuery } from "svelte/reactivity";
@@ -15,6 +15,7 @@ import {
     formatViewBox,
     initialView,
     mixViews,
+    NARROW_MAP_FRACTION,
     panView,
     parseViewBox,
     pinchStep,
@@ -54,11 +55,16 @@ const MAP_SVG = "svg:not(.zoom-controls svg)";
 const SNAP_SCALE = 1.02;
 /** A pointer that moves further than this, in pixels, made a drag, not a tap or click. */
 const TAP_SLOP = 8;
-/** How fast the wheel zooms: e^(rate × pixels scrolled), so one 100px wheel notch is about 1.2×. */
+/** How fast Ctrl + wheel zooms: e^(rate × pixels scrolled), so one 100px wheel notch is about 1.2×. */
 const WHEEL_ZOOM_RATE = 0.002;
-/** Each press of + or −, and how far ‹ or › moves, as a share of the view's width. */
+/** Each press of + or −. */
 const BUTTON_ZOOM = 1.6;
-const BUTTON_PAN = 0.5;
+/**
+ * How far ‹ or › moves, as a share of the view's width: from one end of a narrow-screen map to
+ * the other in one press when unzoomed ((1 − 0.55) / 0.55 = 9/11). Zoomed in, the same share of the
+ * view, keeping 2/11 of it in sight across the move.
+ */
+const BUTTON_PAN = (1 - NARROW_MAP_FRACTION) / NARROW_MAP_FRACTION;
 const BUTTON_TIME = 250;
 /** Leeway for comparing views, in map units. */
 const EPSILON = 1e-6;
@@ -448,11 +454,12 @@ export class MapZoom {
         }
     };
 
-    // Mouse and pen: the wheel zooms about the pointer; click and drag pans.
+    // Mouse and pen: Ctrl + wheel zooms about the pointer; click and drag pans.
 
     #onWheel = (event: WheelEvent) => {
-        if (!this.#svg || !this.enabled) return;
-        // Over a map the wheel never scrolls the page, even past the zoom's limits.
+        // The wheel alone scrolls the page. Ctrl + wheel zooms the map (a trackpad pinch arrives
+        // as one too) and never zooms the page, even past the map's limits.
+        if (!event.ctrlKey || !this.#svg || !this.enabled) return;
         event.preventDefault();
         if (onControls(event) || this.#touching || this.#mouse) return;
         if (event.deltaY === 0) return;

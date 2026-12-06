@@ -1,0 +1,98 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2000 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/102504/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Ted Kennedy",
+            "party": "Dem"
+        },
+        {
+            "name": "Jack Robinson III",
+            "party": "GOP"
+        },
+        {
+            "name": "Carla Howell",
+            "party": "Lib"
+        },
+        {
+            "name": "Philip F. Lawler",
+            "party": "CST"
+        },
+        {
+            "name": "Dale E. Friedgen",
+            "party": "Ind"
+        },
+        {
+            "name": "Philip Hyde III",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [79222, 19460, 14326, 3196, 501, 244],
+            "total": 117017
+        },
+        "25003": {
+            "votes": [45259, 7859, 2917, 732, 327, 208],
+            "total": 57313
+        },
+        "25005": {
+            "votes": [153422, 28053, 19017, 2164, 955, 591],
+            "total": 204376
+        },
+        "25007": {
+            "votes": [6641, 991, 753, 134, 31, 19],
+            "total": 8571
+        },
+        "25009": {
+            "votes": [213609, 41174, 37740, 3659, 1398, 1008],
+            "total": 298836
+        },
+        "25011": {
+            "votes": [22505, 4865, 4156, 684, 257, 101],
+            "total": 32590
+        },
+        "25013": {
+            "votes": [116894, 30523, 11079, 4506, 1322, 662],
+            "total": 165112
+        },
+        "25015": {
+            "votes": [47896, 9695, 6530, 1090, 432, 228],
+            "total": 65904
+        },
+        "25017": {
+            "votes": [470257, 68517, 80365, 8045, 2420, 2637],
+            "total": 632854
+        },
+        "25019": {
+            "votes": [3441, 841, 396, 53, 16, 9],
+            "total": 4761
+        },
+        "25021": {
+            "votes": [221390, 36374, 39323, 5618, 1064, 727],
+            "total": 305262
+        },
+        "25023": {
+            "votes": [139443, 29443, 31005, 3243, 850, 462],
+            "total": 204614
+        },
+        "25025": {
+            "votes": [162406, 18684, 16798, 2743, 681, 934],
+            "total": 202266
+        },
+        "25027": {
+            "votes": [207109, 37862, 44455, 6246, 3433, 622],
+            "total": 299944
+        }
+    }
+}

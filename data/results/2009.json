@@ -1,0 +1,153 @@
+{
+ "year": 2009,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2009,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 26,
+   "republican": 22,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "NJ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Chris Christie",
+      "party": "GOP",
+      "votes": 1174445,
+      "percent": 48.46,
+      "won": true
+     },
+     {
+      "name": "Jon Corzine",
+      "party": "Dem",
+      "votes": 1087731,
+      "percent": 44.88,
+      "won": false
+     },
+     {
+      "name": "Chris Daggett",
+      "party": "Ind",
+      "votes": 139579,
+      "percent": 5.76,
+      "won": false
+     },
+     {
+      "name": "Kenneth R. Kaplan",
+      "party": "Lib",
+      "votes": 4830,
+      "percent": 0.2,
+      "won": false
+     },
+     {
+      "name": "Gary T. Steele",
+      "party": "Ind",
+      "votes": 3585,
+      "percent": 0.15,
+      "won": false
+     },
+     {
+      "name": "Jason Cullen",
+      "party": "Ind",
+      "votes": 2869,
+      "percent": 0.12,
+      "won": false
+     },
+     {
+      "name": "David R. Meiswinkle",
+      "party": "Ind",
+      "votes": 2598,
+      "percent": 0.11,
+      "won": false
+     },
+     {
+      "name": "Kostas Petris",
+      "party": "Ind",
+      "votes": 2563,
+      "percent": 0.11,
+      "won": false
+     },
+     {
+      "name": "Gregory Pason",
+      "party": "Soc",
+      "votes": 2085,
+      "percent": 0.09,
+      "won": false
+     },
+     {
+      "name": "Gary Stein",
+      "party": "Ind",
+      "votes": 1625,
+      "percent": 0.07,
+      "won": false
+     },
+     {
+      "name": "Joshua Leinsdorf",
+      "party": "Ind",
+      "votes": 1021,
+      "percent": 0.04,
+      "won": false
+     },
+     {
+      "name": "Alvin Lindsay, Jr.",
+      "party": "Ind",
+      "votes": 753,
+      "percent": 0.03,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bob McDonnell",
+      "party": "GOP",
+      "votes": 1163651,
+      "percent": 58.62,
+      "won": true
+     },
+     {
+      "name": "Creigh Deeds",
+      "party": "Dem",
+      "votes": 818950,
+      "percent": 41.25,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 2502,
+      "percent": 0.13,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

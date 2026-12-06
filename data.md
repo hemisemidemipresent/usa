@@ -9,25 +9,27 @@ Data is stored in two folders:
 In the paths below, `{ST}` is a two-letter state code. County results and presidential results
 also use `DC`.
 
-| Path                                                     | Contents                                                     | Type                  |
-| -------------------------------------------------------- | ------------------------------------------------------------ | --------------------- |
-| `data/meta/states.json`                                  | Years for each office; state names and House district counts | `StatesMeta`          |
-| `data/results/{year}.json`                               | House, Senate and governor results for a year                | `YearResults`         |
-| `public/data/results/{year}/house.json`                  | House results                                                | `HouseResults`        |
-| `public/data/results/{year}/senate.json`                 | Senate results                                               | `StatewideResults`    |
-| `public/data/results/{year}/governor.json`               | Governor results                                             | `StatewideResults`    |
-| `public/data/results/{year}/president.json`              | Presidential results (the only copy)                         | `PresidentialResults` |
-| `public/data/counties/index.json`                        | List of races with county results                            | `CountyResultsIndex`  |
-| `public/data/counties/{year}/{office}-{ST}.json`         | One race's county results (Senate, governor or president)    | `CountyResults`       |
-| `public/data/counties/{year}/{office}-{ST}-special.json` | County results for a special election (Senate or governor)   | `CountyResults`       |
-| `public/data/shapes/hex{year}.json`                      | National hexmap of House districts                           | `HexMapShapes`        |
-| `public/data/shapes/geo{year}.json`                      | National map of real House district boundaries               | `GeoNationalShapes`   |
-| `public/data/shapes/geo{year}/{ST}.json`                 | One state's House district boundaries, in more detail        | `GeoStateShapes`      |
-| `public/data/shapes/counties/{name}.json`                | A state's counties or equivalent areas                       | `CountyShapes`        |
-| `public/data/shapes/places/{name}.json`                  | Roads and city labels drawn over the county map of that name | `MapPlaces`           |
-| `public/data/shapes/regions/{ST}.json`                   | Region hexmap, for the six states listed above               | `RegionMap`           |
-| `public/data/shapes/usmap.svg`                           | National state map                                           | SVG                   |
-| `public/data/shapes/president-{2012,2024}.svg`           | Electoral vote maps (2012 is used until 2020)                | SVG                   |
+| Path                                                     | Contents                                                     | Type                     |
+| -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------ |
+| `data/meta/states.json`                                  | Years for each office; state names and House district counts | `StatesMeta`             |
+| `data/results/{year}.json`                               | House, Senate and governor results for a year                | `YearResults`            |
+| `public/data/results/{year}/house.json`                  | House results                                                | `HouseResults`           |
+| `public/data/results/{year}/senate.json`                 | Senate results                                               | `StatewideResults`       |
+| `public/data/results/{year}/governor.json`               | Governor results                                             | `StatewideResults`       |
+| `public/data/results/{year}/president.json`              | Presidential results (the only copy)                         | `PresidentialResults`    |
+| `public/data/counties/index.json`                        | List of races with county results                            | `CountyResultsIndex`     |
+| `public/data/counties/{year}/{office}-{ST}.json`         | One race's county results (Senate, governor or president)    | `CountyResults`          |
+| `public/data/counties/{year}/{office}-{ST}-special.json` | County results for a special election (Senate or governor)   | `CountyResults`          |
+| `public/data/shapes/hex{year}.json`                      | National hexmap of House districts                           | `HexMapShapes`           |
+| `public/data/shapes/geo{year}.json`                      | National map of real House district boundaries               | `GeoNationalShapes`      |
+| `public/data/shapes/geo{year}/{ST}.json`                 | One state's House district boundaries, in more detail        | `GeoStateShapes`         |
+| `public/data/shapes/counties/{name}.json`                | A state's counties or equivalent areas                       | `CountyShapes`           |
+| `public/data/shapes/places/{name}.json`                  | Roads and city labels drawn over the county map of that name | `MapPlaces`              |
+| `public/data/shapes/national-counties.json`              | Every county on one national map (presidential county view)  | `NationalCountyTopology` |
+| `public/data/shapes/places/national.json`                | Every state's roads and city labels, on the national map     | `MapPlaces`              |
+| `public/data/shapes/regions/{ST}.json`                   | Region hexmap, for the six states listed above               | `RegionMap`              |
+| `public/data/shapes/usmap.svg`                           | National state map                                           | SVG                      |
+| `public/data/shapes/president-{2012,2024}.svg`           | Electoral vote maps (2012 is used until 2020)                | SVG                      |
 
 **[`src/lib/types.ts`](src/lib/types.ts) is the full reference for the JSON format.**
 It documents the fields in each type.
@@ -63,6 +65,7 @@ It documents the fields in each type.
 
 The same `house`, `senate` and `governor` objects are also stored as separate files in
 `public/data/results/{year}/`. If an office is `null`, it has no separate file.
+Years before 2016 have only Senate and governor results, so `house` is `null` in them.
 
 - **House** results contain `national` totals, `states` keyed by state code, and `districts` keyed
   by district.
@@ -112,8 +115,11 @@ other parties' candidates (explained in `sideNote`) or estimated votes (when `es
 
 ## County results
 
-There are 567 county results files. They cover every Senate, governor and presidential race on the
-site except Alaska's 2012 presidential race. This is an excerpt from
+There are 936 county results files. They cover every presidential race on the site except Alaska's
+2012, every Senate and governor race from 2016, and the earlier Senate and governor races that
+OpenElections or the state has county figures for. [scripts/openelections](scripts/openelections/README.md)
+rebuilds the OpenElections files and lists the races whose county figures differ from the statewide
+result. This is an excerpt from
 `public/data/counties/2016/president-WY.json`, with `source` shortened and only one county shown:
 
 ```json
@@ -147,11 +153,13 @@ site except Alaska's 2012 presidential race. This is an excerpt from
 Most area codes are five-digit county FIPS codes, and most map files are named by state code. The
 exceptions are:
 
-| Map file      | Areas                                      | Codes                        |
-| ------------- | ------------------------------------------ | ---------------------------- |
-| `AK`          | Alaska's state house districts before 2022 | District numbers             |
-| `AK-2022`     | Alaska's state house districts from 2022   | District numbers             |
-| `CT`          | Connecticut's towns                        | Ten-digit Census town codes  |
+| Map file      | Areas                                                          | Codes                       |
+| ------------- | -------------------------------------------------------------- | --------------------------- |
+| `AK`          | Alaska's state house districts before 2022                     | District numbers            |
+| `AK-2022`     | Alaska's state house districts from 2022                       | District numbers            |
+| `CT`          | Connecticut's towns                                            | Ten-digit Census town codes |
+| `RI`          | Rhode Island's cities and towns                                | Ten-digit Census town codes |
+| `RI-counties` | Rhode Island's counties, for 2026 until there are town results | County FIPS codes           |
 
 ## Map shapes
 
@@ -168,6 +176,15 @@ exceptions are:
   of its label. They use the coordinates of the county map with the same name. They are made by
   `node scripts/import-nyt-places.mjs` from The New York Times' 2024 county maps, which it fits to
   our county maps.
+- **`national-counties.json` and `places/national.json`:** the presidential map by county. The
+  first is a TopoJSON topology, already projected (Albers USA, Alaska and Hawaii as insets), with
+  `counties` (U.S. Census Bureau counties from us-atlas, ids FIPS codes), `states`, and Alaska's
+  state house districts (`ak2016`, `ak2022`). Connecticut and Rhode Island are drawn by county; the
+  site adds their town results up by the county code their town codes start with. The second
+  holds every state's `places/{name}.json` moved onto the same map, each city with its `st`. Both
+  are made by `node scripts/build-national-counties.mjs`, which fits each state's own county map
+  onto the national one (county centres, then the state outline) and fails if any state is off by
+  more than half a pixel. Run it again after changing a county map or a places file.
 - **`regions/{ST}.json`:** `regions`, each with a `name`, `path`, `labelPoint` and list of county
   codes. Some also have label settings.
 - **SVG maps:** `usmap.svg` identifies states with lowercase codes in `data-st`. The presidential
@@ -201,7 +218,7 @@ in this repository.
 ## Sources
 
 Results come from the Associated Press, Wikipedia, the MIT Election Data and Science Lab, Call the
-Map (with data from civicAPI), and state election offices. The Downballot provides House district
+Map (with data from civicAPI), OpenElections, and state election offices. The Downballot provides House district
 maps and the presidential results by district used in House estimates. County maps come from the
 U.S. Census Bureau; the roads and cities drawn on them come from The New York Times.
 

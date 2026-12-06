@@ -12,6 +12,15 @@ export const EMPTY_BOUNDS: Bounds = [1e9, 1e9, -1e9, -1e9];
 export const SPECIAL_CIRCLE_RADIUS = 9;
 /** Space between that circle and the state's border. */
 export const SPECIAL_CIRCLE_GAP = 6;
+/**
+ * Nudges, in map units, for circles the automatic placement puts over the state's label:
+ * New York's would cover its margin line.
+ */
+export const SPECIAL_CIRCLE_OFFSETS: Partial<Record<string, [number, number]>> =
+    {
+        NY: [5, 8],
+        SC: [-33, -23],
+    };
 
 /** Padding around the national district hexmap, in hexmap units. */
 export const HEXMAP_PADDING = 20;

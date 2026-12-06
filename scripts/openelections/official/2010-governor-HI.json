@@ -1,0 +1,50 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2010 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "Neil Abercrombie",
+            "party": "Dem"
+        },
+        {
+            "name": "Duke Aiona",
+            "party": "GOP"
+        },
+        {
+            "name": "Daniel Cunningham",
+            "party": "FE"
+        },
+        {
+            "name": "Tom Pollard",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [33095, 19807, 248, 236],
+            "total": 53386
+        },
+        "15003": {
+            "votes": [150554, 112527, 731, 761],
+            "total": 264573
+        },
+        "15007": {
+            "votes": [13559, 8953, 89, 67],
+            "total": 22668
+        },
+        "15009": {
+            "votes": [25516, 16024, 197, 199],
+            "total": 41936
+        }
+    }
+}

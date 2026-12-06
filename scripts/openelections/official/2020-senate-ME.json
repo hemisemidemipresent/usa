@@ -1,0 +1,98 @@
+{
+    "source": {
+        "name": "Maine Secretary of State",
+        "title": "2020 General Election, U.S. Senator, by municipality",
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/ussenator1120.xlsx",
+        "license": "public record",
+        "licenseUrl": "https://www.maine.gov/sos/elections-voting/election-results-data/previous-election-results",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "ME",
+    "note": "Overseas and military (UOCAVA) ballots, which Maine reports only statewide, are not in the county figures (Susan Collins 1,089, Sara Gideon 4,068, Lisa Savage 363, Max Linn 113).",
+    "candidates": [
+        {
+            "name": "Susan Collins",
+            "party": "GOP"
+        },
+        {
+            "name": "Sara Gideon",
+            "party": "Dem"
+        },
+        {
+            "name": "Lisa Savage",
+            "party": "Ind"
+        },
+        {
+            "name": "Max Linn",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "23001": {
+            "votes": [32979, 22181, 2438, 1090],
+            "total": 58688
+        },
+        "23003": {
+            "votes": [24033, 9750, 1072, 743],
+            "total": 35598
+        },
+        "23005": {
+            "votes": [74592, 105308, 11907, 2138],
+            "total": 193945
+        },
+        "23007": {
+            "votes": [9817, 6276, 969, 322],
+            "total": 17384
+        },
+        "23009": {
+            "votes": [17371, 15379, 1821, 736],
+            "total": 35307
+        },
+        "23011": {
+            "votes": [39481, 27664, 3407, 1324],
+            "total": 71876
+        },
+        "23013": {
+            "votes": [11705, 12190, 1461, 399],
+            "total": 25755
+        },
+        "23015": {
+            "votes": [12075, 10102, 1111, 349],
+            "total": 23637
+        },
+        "23017": {
+            "votes": [19567, 11705, 1511, 635],
+            "total": 33418
+        },
+        "23019": {
+            "votes": [51088, 28958, 3461, 1600],
+            "total": 85107
+        },
+        "23021": {
+            "votes": [6603, 2655, 394, 210],
+            "total": 9862
+        },
+        "23023": {
+            "votes": [11558, 10787, 1354, 337],
+            "total": 24036
+        },
+        "23025": {
+            "votes": [17861, 7355, 1770, 525],
+            "total": 27511
+        },
+        "23027": {
+            "votes": [12538, 9768, 1604, 394],
+            "total": 24304
+        },
+        "23029": {
+            "votes": [11196, 5251, 547, 338],
+            "total": 17332
+        },
+        "23031": {
+            "votes": [64092, 57826, 5389, 2255],
+            "total": 129562
+        }
+    }
+}

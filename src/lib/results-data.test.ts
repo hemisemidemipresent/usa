@@ -117,6 +117,107 @@ const KNOWN: {
     flips: string[];
     winners: Record<string, string>;
 }[] = [
+    // Governors after each odd year's elections, counting the party changes between elections:
+    // Arkansas (1996), Arizona (2009), Florida (Crist, 2010) and Rhode Island (Chafee, 2013).
+    {
+        year: 1995,
+        office: "governor",
+        seats: [18, 31, 1],
+        flips: ["LA"],
+        winners: { KY: "Paul Patton", LA: "Mike Foster", MS: "Kirk Fordice" },
+    },
+    {
+        year: 1997,
+        office: "governor",
+        seats: [17, 32, 1],
+        flips: [],
+        winners: { NJ: "Christine Todd Whitman", VA: "Jim Gilmore" },
+    },
+    {
+        year: 1999,
+        office: "governor",
+        seats: [18, 30, 2],
+        flips: ["MS"],
+        winners: {
+            KY: "Paul Patton",
+            LA: "Mike Foster",
+            MS: "Ronnie Musgrove",
+        },
+    },
+    {
+        year: 2001,
+        office: "governor",
+        seats: [21, 27, 2],
+        flips: ["NJ", "VA"],
+        winners: { NJ: "Jim McGreevey", VA: "Mark Warner" },
+    },
+    {
+        year: 2003,
+        office: "governor",
+        seats: [22, 28, 0],
+        flips: ["CA-S", "KY", "LA", "MS"],
+        winners: {
+            "CA-S": "Arnold Schwarzenegger",
+            KY: "Ernie Fletcher",
+            LA: "Kathleen Blanco",
+            MS: "Haley Barbour",
+        },
+    },
+    {
+        year: 2005,
+        office: "governor",
+        seats: [22, 28, 0],
+        flips: [],
+        winners: { NJ: "Jon Corzine", VA: "Tim Kaine" },
+    },
+    {
+        year: 2007,
+        office: "governor",
+        seats: [28, 22, 0],
+        flips: ["KY", "LA"],
+        winners: {
+            KY: "Steve Beshear",
+            LA: "Bobby Jindal",
+            MS: "Haley Barbour",
+        },
+    },
+    {
+        year: 2009,
+        office: "governor",
+        seats: [26, 24, 0],
+        flips: ["NJ", "VA"],
+        winners: { NJ: "Chris Christie", VA: "Bob McDonnell" },
+    },
+    {
+        year: 2011,
+        office: "governor",
+        seats: [20, 29, 1],
+        flips: [],
+        winners: {
+            KY: "Steve Beshear",
+            LA: "Bobby Jindal",
+            MS: "Phil Bryant",
+            "WV-S": "Earl Ray Tomblin",
+        },
+    },
+    {
+        year: 2013,
+        office: "governor",
+        seats: [21, 29, 0],
+        flips: ["VA"],
+        winners: { NJ: "Chris Christie", VA: "Terry McAuliffe" },
+    },
+    {
+        year: 2015,
+        office: "governor",
+        seats: [18, 31, 1],
+        flips: ["KY", "LA"],
+        winners: {
+            KY: "Matt Bevin",
+            LA: "John Bel Edwards",
+            MS: "Phil Bryant",
+        },
+    },
     {
         year: 2016,
         office: "senate",

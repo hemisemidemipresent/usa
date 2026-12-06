@@ -99,7 +99,8 @@ export function defaultCountyMap(stateCode: string, year: number): string {
 
 /**
  * What a county map's areas are called, by the map's name (CountyResults.shapes, or a state code):
- * Alaska's state house districts (either plan), Connecticut's towns, otherwise counties.
+ * Alaska's state house districts (either plan), Connecticut's and Rhode Island's towns, otherwise
+ * counties.
  */
 export function localUnitName(shapesName: string): {
     singular: string;
@@ -113,6 +114,7 @@ export function localUnitName(shapesName: string): {
                 plural: "state house districts",
             };
         case "CT":
+        case "RI":
             return { singular: "town", plural: "towns" };
         default:
             if (shapesName.startsWith("regions/"))
@@ -183,14 +185,44 @@ function raceSides(results: CountyResults): RaceSides {
     const opponent = totals
         .map(({ candidate }) => partySide(candidate.party))
         .find((side) => side !== null);
+    const axis = first && second ? topTwoAxis(first, second, runnerUp) : null;
     const sides: RaceSides = {
         sameSideRunnerUp: runnerUp,
         independentOpponent: opponent ?? "R",
+        // A three-way race where a third candidate led somewhere has no two-ended axis.
         challengerAxis:
-            first && second ? topTwoAxis(first, second, runnerUp) : null,
+            axis && everyLeaderOnAxis(results, axis, runnerUp) ? axis : null,
     };
     raceSidesCache.set(results, sides);
     return sides;
+}
+
+/** Whether each county's leader (as `countyLead` colours it) is one of the axis's ends. */
+function everyLeaderOnAxis(
+    results: CountyResults,
+    axis: MarginAxis,
+    runnerUp: string | null,
+): boolean {
+    const ends = [axis.left.side, axis.right.side];
+    const named = results.candidates
+        .map((candidate, i) => ({ candidate, i }))
+        .filter(({ candidate }) => candidate.name !== "Others");
+    return Object.values(results.counties).every((row) => {
+        const ranked = [...named].sort(
+            (a, b) => (row.votes[b.i] ?? 0) - (row.votes[a.i] ?? 0),
+        );
+        const [lead, next] = ranked;
+        if (
+            !lead ||
+            (row.votes[lead.i] ?? 0) <= (next ? (row.votes[next.i] ?? 0) : 0)
+        )
+            return true;
+        const side =
+            lead.candidate.name === runnerUp
+                ? "I"
+                : candidateSide(lead.candidate);
+        return ends.includes(side);
+    });
 }
 
 /**

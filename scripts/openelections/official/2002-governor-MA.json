@@ -1,0 +1,94 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2002 Governor general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/110151/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Mitt Romney",
+            "party": "GOP"
+        },
+        {
+            "name": "Shannon O'Brien",
+            "party": "Dem"
+        },
+        {
+            "name": "Jill Stein",
+            "party": "Grn"
+        },
+        {
+            "name": "Carla Howell",
+            "party": "Lib"
+        },
+        {
+            "name": "Barbara Johnson",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [57466, 39640, 3515, 825, 496],
+            "total": 101993
+        },
+        "25003": {
+            "votes": [13897, 26963, 1410, 437, 418],
+            "total": 43141
+        },
+        "25005": {
+            "votes": [71189, 80275, 3418, 1914, 1447],
+            "total": 158324
+        },
+        "25007": {
+            "votes": [2815, 3688, 325, 78, 52],
+            "total": 6961
+        },
+        "25009": {
+            "votes": [141932, 100798, 8071, 2707, 1887],
+            "total": 255546
+        },
+        "25011": {
+            "votes": [9381, 14438, 1820, 360, 261],
+            "total": 26274
+        },
+        "25013": {
+            "votes": [66114, 63470, 2838, 1396, 1458],
+            "total": 135376
+        },
+        "25015": {
+            "votes": [18358, 32229, 2945, 495, 445],
+            "total": 54505
+        },
+        "25017": {
+            "votes": [267579, 241934, 23568, 5530, 2962],
+            "total": 541931
+        },
+        "25019": {
+            "votes": [1974, 1746, 131, 46, 26],
+            "total": 3924
+        },
+        "25021": {
+            "votes": [140440, 110198, 8279, 2280, 1539],
+            "total": 262918
+        },
+        "25023": {
+            "votes": [100029, 65978, 4513, 1966, 1183],
+            "total": 173764
+        },
+        "25025": {
+            "votes": [60623, 105280, 7211, 1503, 1028],
+            "total": 175679
+        },
+        "25027": {
+            "votes": [140191, 99344, 8486, 3507, 2133],
+            "total": 253843
+        }
+    }
+}

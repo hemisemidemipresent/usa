@@ -1,0 +1,54 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2022 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "Brian Schatz",
+            "party": "Dem"
+        },
+        {
+            "name": "Bob McDermott",
+            "party": "GOP"
+        },
+        {
+            "name": "Feena Bonoan",
+            "party": "Lib"
+        },
+        {
+            "name": "Emma Pohlman",
+            "party": "Grn"
+        },
+        {
+            "name": "Dan Decker",
+            "party": "AAP"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [46096, 15156, 798, 792, 392],
+            "total": 63234
+        },
+        "15003": {
+            "votes": [190178, 74265, 2991, 2334, 1223],
+            "total": 270991
+        },
+        "15007": {
+            "votes": [16974, 5711, 311, 312, 141],
+            "total": 23449
+        },
+        "15009": {
+            "votes": [37646, 11226, 815, 704, 452],
+            "total": 50843
+        }
+    }
+}

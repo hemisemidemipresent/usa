@@ -38,7 +38,12 @@ export function mapTitle(
     office: Office,
     showingDistricts: boolean,
     year: ElectionYear,
+    /** The presidential map shows every county. */
+    showingCounties = false,
 ): string {
+    if (office === "president" && showingCounties) {
+        return `Presidential vote by county, ${year}`;
+    }
     if (office === "house") {
         return showingDistricts
             ? `House margin by district, ${year}`
@@ -54,7 +59,12 @@ export function mapHint(
     districtShapes: DistrictShapeKind = "hex",
     /** Some of the year's races were held but their results are not in the data yet. */
     awaitingResults = false,
+    /** The presidential map shows every county. */
+    showingCounties = false,
 ): string {
+    if (office === "president" && showingCounties) {
+        return "Margin between the top two candidates in each county (Alaska: each state house district), from D+60 to R+60. Zoom in for more roads and towns; click a county for its state.";
+    }
     if (office === "president") {
         return "Numbers are electoral votes; Maine and Nebraska give two to their statewide winner and one to the winner of each district. Click a state for its results by county.";
     }

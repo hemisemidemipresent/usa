@@ -4,7 +4,7 @@ Interactive maps of U.S. House, Senate, governor and presidential election resul
 with breakdown to congressional districts and counties.
 Built with [Astro](https://astro.build) and [Svelte](https://svelte.dev).
 
-**Live site:** <https://hemisemidemipresent.github.io/yet-another-election-results-website/>
+**Live site:** <https://hemisemidemipresent.github.io/usa/>
 
 ## Features
 

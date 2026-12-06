@@ -1,0 +1,132 @@
+{
+ "year": 2013,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2013,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 20,
+   "republican": 28,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "NJ",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Chris Christie",
+      "party": "GOP",
+      "votes": 1278932,
+      "percent": 60.3,
+      "won": true
+     },
+     {
+      "name": "Barbara Buono",
+      "party": "Dem",
+      "votes": 809978,
+      "percent": 38.19,
+      "won": false
+     },
+     {
+      "name": "Kenneth R. Kaplan",
+      "party": "Lib",
+      "votes": 12155,
+      "percent": 0.57,
+      "won": false
+     },
+     {
+      "name": "Steve Welzer",
+      "party": "Grn",
+      "votes": 8295,
+      "percent": 0.39,
+      "won": false
+     },
+     {
+      "name": "Diane W. Sare",
+      "party": "GN",
+      "votes": 3360,
+      "percent": 0.16,
+      "won": false
+     },
+     {
+      "name": "William Araujo",
+      "party": "PF",
+      "votes": 3300,
+      "percent": 0.16,
+      "won": false
+     },
+     {
+      "name": "Hank Schroeder",
+      "party": "Ind",
+      "votes": 2784,
+      "percent": 0.13,
+      "won": false
+     },
+     {
+      "name": "Jeff Boss",
+      "party": "ND9",
+      "votes": 2062,
+      "percent": 0.1,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "VA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Terry McAuliffe",
+      "party": "Dem",
+      "votes": 1069789,
+      "percent": 47.74,
+      "won": true
+     },
+     {
+      "name": "Ken Cuccinelli",
+      "party": "GOP",
+      "votes": 1013354,
+      "percent": 45.22,
+      "won": false
+     },
+     {
+      "name": "Robert Sarvis",
+      "party": "Lib",
+      "votes": 146084,
+      "percent": 6.52,
+      "won": false
+     },
+     {
+      "name": "Others",
+      "party": "Oth",
+      "votes": 11844,
+      "percent": 0.53,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

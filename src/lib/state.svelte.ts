@@ -10,6 +10,7 @@ import { fadeIn, leaveFadingSnapshot } from "./map-transitions.ts";
 import { targetAt } from "./tooltip-targets.ts";
 import type { OpenPlace } from "./routes.ts";
 import { DistrictShapes } from "./district-shapes.svelte.ts";
+import { NationalCounties } from "./national-counties.svelte.ts";
 import { contestRace, presidentMapYear, type PlaceRace } from "./president.ts";
 import { statewideRaces } from "./margins.ts";
 import {
@@ -39,13 +40,18 @@ export type OfficeResults =
 
 export type MapView = "state" | "district";
 
+/** The presidential map: states (electoral votes) or every county. */
+export type PresidentShapeKind = "state" | "county";
+
 /** What the tooltip describes. Its content is rendered from the current results. */
 export type TooltipTarget =
     | { kind: "houseState"; stateCode: StateCode }
     | { kind: "statewide"; stateCode: StateCode; part: "regular" | "special" }
     | { kind: "district"; stateCode: StateCode; districtNumber: number }
     | { kind: "presidential"; unit: ElectoralUnit }
-    | { kind: "county"; stateCode: PlaceCode; county: CountyCode };
+    | { kind: "county"; stateCode: PlaceCode; county: CountyCode }
+    /** A county on the national presidential county map. */
+    | { kind: "nationalCounty"; stateCode: PlaceCode; county: CountyCode };
 
 export interface PointerPosition {
     clientX: number;
@@ -70,6 +76,7 @@ export interface MapElements {
     panel?: HTMLElement;
     usMap?: HTMLElement;
     presidentMap?: HTMLElement;
+    countyMap?: HTMLElement;
     hexMap?: HTMLElement;
     geoMap?: HTMLElement;
     /** The open pop-up's map panel and map (one pop-up is open at a time). */
@@ -83,6 +90,7 @@ interface Selection {
     office: Office;
     view: MapView;
     districtShapes: DistrictShapeKind;
+    presidentShapes: PresidentShapeKind;
 }
 
 function resultsKey(year: ElectionYear, office: Office): string {
@@ -98,8 +106,13 @@ function drawnMapKey({
     office,
     view,
     districtShapes,
+    presidentShapes,
 }: Selection): string {
-    if (office === "president") return `president${presidentMapYear(year)}`;
+    if (office === "president") {
+        return presidentShapes === "county"
+            ? "presidentCounties"
+            : `president${presidentMapYear(year)}`;
+    }
     return office === "house" && view === "district"
         ? `${districtShapes}${year}`
         : "us";
@@ -117,12 +130,16 @@ export class ResultsState {
     view: MapView = $state("district");
     /** Districts are drawn as hexagons unless the reader picks the geographic map. */
     districtShapes: DistrictShapeKind = $state("hex");
+    /** The presidential map shows states unless the reader picks counties. */
+    presidentShapes: PresidentShapeKind = $state("state");
     /** The state whose House district pop-up is open. */
     openState: StateCode | null = $state(null);
     /** The Senate, governor or presidential county pop-up. */
     readonly counties = new CountyPanel();
     /** House district shapes: hexmaps and geographic maps. */
     readonly shapes = new DistrictShapes();
+    /** The presidential map by county. */
+    readonly nationalCounties = new NationalCounties();
     tooltip: { target: TooltipTarget; pointer: PointerPosition } | null =
         $state(null);
 
@@ -149,6 +166,11 @@ export class ResultsState {
 
     get showingDistricts(): boolean {
         return this.office === "house" && this.view === "district";
+    }
+
+    /** Whether the presidential map shows every county. */
+    get showingCounties(): boolean {
+        return this.office === "president" && this.presidentShapes === "county";
     }
 
     /** Whether a pop-up (House districts or counties) is open. */
@@ -246,6 +268,7 @@ export class ResultsState {
 
     #mapElement(key: string): HTMLElement | undefined {
         if (key === "us") return this.elements.usMap;
+        if (key === "presidentCounties") return this.elements.countyMap;
         if (key.startsWith("president")) return this.elements.presidentMap;
         return key.startsWith("geo")
             ? this.elements.geoMap
@@ -339,6 +362,7 @@ export class ResultsState {
             office: this.office,
             view: this.view,
             districtShapes: this.districtShapes,
+            presidentShapes: this.presidentShapes,
         };
         const after: Selection = { ...before, ...next };
         // An office without races in the year (no Senate or House in odd years) moves to its nearest year.
@@ -382,6 +406,13 @@ export class ResultsState {
                 keepDrawer ? this.openState : null,
             );
         }
+        if (
+            after.office === "president" &&
+            after.presidentShapes === "county"
+        ) {
+            // A failure shows on the county map, which loads again itself.
+            await this.nationalCounties.load(after.year).catch(() => {});
+        }
         if (changeNumber !== this.#changeCount) return; // a later change superseded this one
 
         this.hideTooltip();
@@ -410,6 +441,7 @@ export class ResultsState {
         this.office = after.office;
         this.view = after.view;
         this.districtShapes = after.districtShapes;
+        this.presidentShapes = after.presidentShapes;
         await tick();
         if (redrawMap) fadeIn(this.#mapElement(drawnMapKey(after)));
         if (redrawPopUp) fadeIn(this.elements.popUpMap);

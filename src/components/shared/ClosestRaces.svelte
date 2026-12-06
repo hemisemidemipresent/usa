@@ -92,7 +92,7 @@
         font-weight: 500;
     }
     td {
-        padding: 7px 8px 7px 0;
+        padding: 7px 5px 7px 0;
         border-bottom: 1px solid var(--hairline);
         vertical-align: middle;
     }

@@ -20,6 +20,7 @@
     import CountyTooltip from "./tooltips/CountyTooltip.svelte";
     import HouseDistrictTooltip from "./tooltips/HouseDistrictTooltip.svelte";
     import HouseStateTooltip from "./tooltips/HouseStateTooltip.svelte";
+    import NationalCountyTooltip from "./tooltips/NationalCountyTooltip.svelte";
     import PresidentialTooltip from "./tooltips/PresidentialTooltip.svelte";
     import RaceTooltip from "./tooltips/RaceTooltip.svelte";
 
@@ -40,6 +41,20 @@
             );
             const candidates = countyResults
                 ? countyCandidates(countyResults, target.county)
+                : null;
+            const topTwo = candidates
+                ? topTwoCandidates({ candidates, called: true })
+                : null;
+            return topTwo ? PARTY_TEXT_COLORS[topTwo.side] : noResultAccent;
+        }
+        if (target.kind === "nationalCounty") {
+            const row = results.nationalCounties.resultsFor(
+                results.year,
+                target.stateCode,
+                target.county,
+            );
+            const candidates = row
+                ? countyCandidates(row.results, row.code)
                 : null;
             const topTwo = candidates
                 ? topTwoCandidates({ candidates, called: true })
@@ -126,6 +141,11 @@
             <HouseStateTooltip stateCode={target.stateCode} />
         {:else if target.kind === "county"}
             <CountyTooltip
+                stateCode={target.stateCode}
+                county={target.county}
+            />
+        {:else if target.kind === "nationalCounty"}
+            <NationalCountyTooltip
                 stateCode={target.stateCode}
                 county={target.county}
             />

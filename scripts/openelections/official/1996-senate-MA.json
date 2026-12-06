@@ -1,0 +1,90 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "1996 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/97299/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "John Kerry",
+            "party": "Dem"
+        },
+        {
+            "name": "Bill Weld",
+            "party": "GOP"
+        },
+        {
+            "name": "Susan C. Gallagher",
+            "party": "Con"
+        },
+        {
+            "name": "Robert C. Stowe",
+            "party": "NLP"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [50812, 57057, 2444, 316],
+            "total": 110656
+        },
+        "25003": {
+            "votes": [35776, 22679, 1349, 459],
+            "total": 60268
+        },
+        "25005": {
+            "votes": [114050, 75793, 6454, 629],
+            "total": 196965
+        },
+        "25007": {
+            "votes": [4664, 2863, 116, 48],
+            "total": 7693
+        },
+        "25009": {
+            "votes": [140769, 142323, 7717, 690],
+            "total": 291545
+        },
+        "25011": {
+            "votes": [17540, 14072, 939, 178],
+            "total": 32734
+        },
+        "25013": {
+            "votes": [81990, 85306, 3690, 619],
+            "total": 171653
+        },
+        "25015": {
+            "votes": [37198, 26103, 1246, 321],
+            "total": 64887
+        },
+        "25017": {
+            "votes": [339400, 271863, 15537, 1482],
+            "total": 628468
+        },
+        "25019": {
+            "votes": [2201, 1866, 55, 16],
+            "total": 4140
+        },
+        "25021": {
+            "votes": [153458, 137774, 9985, 532],
+            "total": 301814
+        },
+        "25023": {
+            "votes": [89688, 97154, 6729, 476],
+            "total": 194098
+        },
+        "25025": {
+            "votes": [131803, 61341, 5626, 493],
+            "total": 199271
+        },
+        "25027": {
+            "votes": [134996, 146643, 8126, 917],
+            "total": 291694
+        }
+    }
+}

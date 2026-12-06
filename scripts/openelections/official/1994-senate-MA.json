@@ -1,0 +1,90 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "1994 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/96275/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Ted Kennedy",
+            "party": "Dem"
+        },
+        {
+            "name": "Mitt Romney",
+            "party": "GOP"
+        },
+        {
+            "name": "Lauraleigh Dozier",
+            "party": "Lib"
+        },
+        {
+            "name": "William A. Ferguson, Jr.",
+            "party": "LWR"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [47772, 43860, 482, 139],
+            "total": 92287
+        },
+        "25003": {
+            "votes": [31878, 16803, 354, 123],
+            "total": 49171
+        },
+        "25005": {
+            "votes": [98821, 60488, 1314, 541],
+            "total": 161193
+        },
+        "25007": {
+            "votes": [3797, 2062, 51, 13],
+            "total": 5923
+        },
+        "25009": {
+            "votes": [141165, 111690, 1595, 445],
+            "total": 254974
+        },
+        "25011": {
+            "votes": [15556, 11083, 264, 93],
+            "total": 27005
+        },
+        "25013": {
+            "votes": [79462, 67233, 1072, 472],
+            "total": 148273
+        },
+        "25015": {
+            "votes": [32872, 20237, 488, 136],
+            "total": 53739
+        },
+        "25017": {
+            "votes": [328793, 209443, 3463, 857],
+            "total": 542755
+        },
+        "25019": {
+            "votes": [1723, 1216, 10, 3],
+            "total": 2953
+        },
+        "25021": {
+            "votes": [148672, 111175, 1549, 585],
+            "total": 262040
+        },
+        "25023": {
+            "votes": [83914, 78241, 1147, 384],
+            "total": 163754
+        },
+        "25025": {
+            "votes": [117988, 50348, 983, 461],
+            "total": 169791
+        },
+        "25027": {
+            "votes": [133598, 110126, 1712, 524],
+            "total": 246106
+        }
+    }
+}

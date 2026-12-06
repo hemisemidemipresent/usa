@@ -1,0 +1,50 @@
+{
+    "source": {
+        "name": "Hawaii Office of Elections",
+        "title": "2006 General Election, county summary reports",
+        "url": "https://elections.hawaii.gov/election-results/",
+        "license": "public record",
+        "licenseUrl": "https://elections.hawaii.gov/election-results/",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "HI",
+    "note": "Kalawao County is counted with Maui County.",
+    "candidates": [
+        {
+            "name": "Linda Lingle",
+            "party": "GOP"
+        },
+        {
+            "name": "Randy Iwase",
+            "party": "Dem"
+        },
+        {
+            "name": "James Brewer, Jr.",
+            "party": "Grn"
+        },
+        {
+            "name": "Ozell Daniel",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "15001": {
+            "votes": [27438, 19388, 955, 332],
+            "total": 48113
+        },
+        "15003": {
+            "votes": [155288, 76894, 3406, 1168],
+            "total": 236756
+        },
+        "15007": {
+            "votes": [10814, 9505, 489, 109],
+            "total": 20917
+        },
+        "15009": {
+            "votes": [21773, 15930, 585, 241],
+            "total": 38529
+        }
+    }
+}

@@ -1,0 +1,82 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2020 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/140755/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Edward Markey",
+            "party": "Dem"
+        },
+        {
+            "name": "Kevin O'Connor",
+            "party": "GOP"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [89977, 57965],
+            "total": 148732
+        },
+        "25003": {
+            "votes": [51261, 17697],
+            "total": 69512
+        },
+        "25005": {
+            "votes": [155927, 113750],
+            "total": 271896
+        },
+        "25007": {
+            "votes": [9767, 2799],
+            "total": 12632
+        },
+        "25009": {
+            "votes": [267678, 143447],
+            "total": 414485
+        },
+        "25011": {
+            "votes": [29900, 11241],
+            "total": 41825
+        },
+        "25013": {
+            "votes": [123867, 85790],
+            "total": 212462
+        },
+        "25015": {
+            "votes": [63151, 22577],
+            "total": 86580
+        },
+        "25017": {
+            "votes": [611485, 232739],
+            "total": 849577
+        },
+        "25019": {
+            "votes": [5132, 2034],
+            "total": 7194
+        },
+        "25021": {
+            "votes": [265210, 133047],
+            "total": 400671
+        },
+        "25023": {
+            "votes": [170532, 124084],
+            "total": 296725
+        },
+        "25025": {
+            "votes": [266117, 58982],
+            "total": 326660
+        },
+        "25027": {
+            "votes": [247805, 171613],
+            "total": 425185
+        }
+    }
+}

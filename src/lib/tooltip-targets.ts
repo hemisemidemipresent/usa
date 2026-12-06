@@ -71,6 +71,16 @@ export function targetAt(
     if (!results.drawerOpen && element.closest("[data-us-map]")) {
         return nationalMapTarget(results, element);
     }
+    if (!results.drawerOpen) {
+        const hovered = results.nationalCounties.hovered;
+        if (
+            hovered &&
+            results.showingCounties &&
+            element.closest("[data-county-map]")
+        ) {
+            return { kind: "nationalCounty", ...hovered };
+        }
+    }
     if (!results.drawerOpen && element.closest("[data-president-map]")) {
         return presidentialMapTarget(results, element);
     }

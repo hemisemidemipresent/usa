@@ -366,14 +366,15 @@ export interface GeoStateShapes {
 }
 
 /**
- * A five-digit county FIPS code, e.g. `"48201"`; for Connecticut, a ten-digit Census town code;
- * for Alaska, a state house district number.
+ * A five-digit county FIPS code, e.g. `"48201"`; for Connecticut and Rhode Island, a ten-digit
+ * Census town code; for Alaska, a state house district number.
  */
 export type CountyCode = string;
 
 /**
  * `public/data/shapes/counties/{name}.json`: a state's counties, upright Albers, ~1000 units.
- * Named by state code. Connecticut's map is its 169 towns; Alaska's, its state house districts.
+ * Named by state code. Connecticut's map is its 169 towns, Rhode Island's its 39 cities and towns;
+ * Alaska's, its state house districts.
  */
 export interface CountyShapes {
     counties: Record<
@@ -403,7 +404,39 @@ export interface MapPlaces {
         /** Where the name goes from the point: its text-anchor and offset in screen pixels. */
         anchor: "start" | "middle" | "end";
         offset: [number, number];
+        /** The city's state, on the national map's places. */
+        st?: PlaceCode;
     }[];
+}
+
+/**
+ * `public/data/shapes/national-counties.json`: a TopoJSON topology, already projected (Albers USA,
+ * Alaska and Hawaii as insets), of every county (`counties`, ids FIPS codes), the states
+ * (`states`, ids state codes) and Alaska's state house districts under its two plans (`ak2016`,
+ * `ak2022`, ids district numbers). Built by scripts/build-national-counties.mjs.
+ * `public/data/shapes/places/national.json` holds every state's roads and city labels in the same
+ * frame, each city with its `st`.
+ */
+export interface NationalCountyTopology {
+    type: "Topology";
+    /** The frame's size, in its own units. */
+    width: number;
+    height: number;
+    bbox: [number, number, number, number];
+    transform?: { scale: [number, number]; translate: [number, number] };
+    arcs: [number, number][][];
+    objects: Record<
+        "counties" | "states" | "ak2016" | "ak2022",
+        {
+            type: "GeometryCollection";
+            geometries: {
+                type: string;
+                id: string;
+                properties?: { st?: string; name?: string };
+                arcs: unknown;
+            }[];
+        }
+    >;
 }
 
 /**

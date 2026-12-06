@@ -1,0 +1,98 @@
+{
+    "source": {
+        "name": "Maine Secretary of State",
+        "title": "2024 General Election, U.S. Senator, by municipality",
+        "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/US%20Senator%20FINAL-Corrected%2020241205.xlsx",
+        "license": "public record",
+        "licenseUrl": "https://www.maine.gov/sos/elections-voting/election-results-data/previous-election-results",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "ME",
+    "note": "Overseas and military (UOCAVA) ballots, which Maine reports only statewide, are not in the county figures (Angus King 3,080, Demi Kouzounas 796, David Costello 2,411, Jason Cherry 147).",
+    "candidates": [
+        {
+            "name": "Angus King",
+            "party": "Ind"
+        },
+        {
+            "name": "Demi Kouzounas",
+            "party": "GOP"
+        },
+        {
+            "name": "David Costello",
+            "party": "Dem"
+        },
+        {
+            "name": "Jason Cherry",
+            "party": "Ind"
+        }
+    ],
+    "counties": {
+        "23001": {
+            "votes": [29332, 22073, 5354, 1455],
+            "total": 58214
+        },
+        "23003": {
+            "votes": [16727, 14996, 2492, 820],
+            "total": 35035
+        },
+        "23005": {
+            "votes": [113847, 47372, 26249, 3634],
+            "total": 191102
+        },
+        "23007": {
+            "votes": [9067, 6731, 1371, 471],
+            "total": 17640
+        },
+        "23009": {
+            "votes": [19666, 11585, 3753, 912],
+            "total": 35916
+        },
+        "23011": {
+            "votes": [36394, 27170, 6124, 2033],
+            "total": 71721
+        },
+        "23013": {
+            "votes": [14526, 7873, 2695, 586],
+            "total": 25680
+        },
+        "23015": {
+            "votes": [12739, 7613, 2275, 558],
+            "total": 23185
+        },
+        "23017": {
+            "votes": [16837, 13779, 2595, 949],
+            "total": 34160
+        },
+        "23019": {
+            "votes": [39123, 35774, 8659, 2446],
+            "total": 86002
+        },
+        "23021": {
+            "votes": [4291, 4943, 595, 275],
+            "total": 10104
+        },
+        "23023": {
+            "votes": [14328, 7373, 2167, 439],
+            "total": 24307
+        },
+        "23025": {
+            "votes": [11984, 12713, 1735, 1058],
+            "total": 27490
+        },
+        "23027": {
+            "votes": [12440, 8821, 2509, 1078],
+            "total": 24848
+        },
+        "23029": {
+            "votes": [7398, 8522, 1400, 455],
+            "total": 17775
+        },
+        "23031": {
+            "votes": [65791, 46300, 16491, 2877],
+            "total": 131459
+        }
+    }
+}

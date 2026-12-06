@@ -1,0 +1,1397 @@
+{
+    "2015/governor-MS": {
+        "source": "OpenElections",
+        "counties": {
+            "28047": {
+                "votes": {
+                    "Robert Gray": 8709
+                }
+            },
+            "28049": {
+                "votes": {
+                    "Phil Bryant": 22403,
+                    "Robert Gray": 33548,
+                    "Shawn O'Hara": 1012
+                }
+            },
+            "28127": {
+                "votes": {
+                    "Phil Bryant": 5656,
+                    "Robert Gray": 2077,
+                    "Shawn O'Hara": 87
+                }
+            }
+        },
+        "note": "Hinds, Simpson and Harrison counties are from the Mississippi Secretary of State's amended certified results (February 14, 2016); the OpenElections figures for them were incomplete.",
+        "replaceNote": true
+    },
+    "2016/senate-IN": {
+        "source": "Wikipedia",
+        "counties": {
+            "18167": {
+                "votes": {
+                    "Todd Young": 16581
+                }
+            }
+        },
+        "note": "Todd Young's votes in Vigo County are corrected from 15,681 to 16,581 (two digits had been swapped): the state's archived county results have him 891 votes higher there, and the corrected figure matches the statewide result."
+    },
+    "2016/senate-NH": {
+        "source": "Wikipedia",
+        "counties": {
+            "33013": {
+                "votes": {
+                    "Kelly Ayotte": 38540
+                },
+                "total": 82982
+            }
+        },
+        "note": "Kelly Ayotte's votes in Merrimack County are from the New Hampshire Secretary of State's results (38,540); the figure here had two digits swapped."
+    },
+    "2018/governor-MD": {
+        "source": "Wikipedia",
+        "counties": {
+            "24027": {
+                "votes": {
+                    "Larry Hogan": 80574
+                }
+            }
+        },
+        "note": "Larry Hogan's votes in Howard County are corrected from 80,754 to 80,574, the Maryland State Board of Elections' official figure."
+    },
+    "2020/governor-NC": {
+        "source": "Wikipedia",
+        "counties": {
+            "37129": {
+                "votes": {
+                    "Roy Cooper": 69554
+                }
+            }
+        },
+        "note": "Roy Cooper's votes in New Hanover County are corrected from 69,544 to 69,554, the North Carolina State Board of Elections' official figure."
+    },
+    "2020/senate-GA-special": {
+        "source": "Wikipedia",
+        "counties": {
+            "13069": {
+                "total": 13219
+            },
+            "13133": {
+                "total": 10613
+            },
+            "13219": {
+                "total": 23537
+            },
+            "13237": {
+                "votes": {
+                    "Raphael Warnock": 3195,
+                    "Kelly Loeffler": 7638
+                },
+                "total": 10833
+            },
+            "13239": {
+                "votes": {
+                    "Raphael Warnock": 464,
+                    "Kelly Loeffler": 548
+                },
+                "total": 1012
+            },
+            "13241": {
+                "votes": {
+                    "Raphael Warnock": 1835,
+                    "Kelly Loeffler": 6566
+                },
+                "total": 8401
+            },
+            "13243": {
+                "votes": {
+                    "Raphael Warnock": 1678,
+                    "Kelly Loeffler": 1289
+                },
+                "total": 2967
+            },
+            "13245": {
+                "votes": {
+                    "Raphael Warnock": 53741,
+                    "Kelly Loeffler": 23523
+                },
+                "total": 77264
+            },
+            "13247": {
+                "votes": {
+                    "Raphael Warnock": 29555,
+                    "Kelly Loeffler": 11162
+                },
+                "total": 40717
+            },
+            "13249": {
+                "votes": {
+                    "Raphael Warnock": 438,
+                    "Kelly Loeffler": 1618
+                },
+                "total": 2056
+            },
+            "13251": {
+                "votes": {
+                    "Raphael Warnock": 2427,
+                    "Kelly Loeffler": 3496
+                },
+                "total": 5923
+            },
+            "13253": {
+                "votes": {
+                    "Raphael Warnock": 1144,
+                    "Kelly Loeffler": 2356
+                },
+                "total": 3500
+            },
+            "13255": {
+                "votes": {
+                    "Raphael Warnock": 11054,
+                    "Kelly Loeffler": 15872
+                },
+                "total": 26926
+            },
+            "13257": {
+                "votes": {
+                    "Raphael Warnock": 2059,
+                    "Kelly Loeffler": 7975
+                },
+                "total": 10034
+            },
+            "13259": {
+                "votes": {
+                    "Raphael Warnock": 1117,
+                    "Kelly Loeffler": 686
+                },
+                "total": 1803
+            },
+            "13261": {
+                "votes": {
+                    "Raphael Warnock": 5869,
+                    "Kelly Loeffler": 5210
+                },
+                "total": 11079
+            },
+            "13263": {
+                "votes": {
+                    "Raphael Warnock": 1948,
+                    "Kelly Loeffler": 1240
+                },
+                "total": 3188
+            },
+            "13265": {
+                "votes": {
+                    "Raphael Warnock": 514,
+                    "Kelly Loeffler": 333
+                },
+                "total": 847
+            },
+            "13267": {
+                "votes": {
+                    "Raphael Warnock": 1873,
+                    "Kelly Loeffler": 5342
+                },
+                "total": 7215
+            },
+            "13269": {
+                "votes": {
+                    "Raphael Warnock": 1356,
+                    "Kelly Loeffler": 2117
+                },
+                "total": 3473
+            },
+            "13271": {
+                "votes": {
+                    "Raphael Warnock": 1353,
+                    "Kelly Loeffler": 2492
+                },
+                "total": 3845
+            },
+            "13273": {
+                "votes": {
+                    "Raphael Warnock": 2260,
+                    "Kelly Loeffler": 1863
+                },
+                "total": 4123
+            },
+            "13275": {
+                "votes": {
+                    "Raphael Warnock": 7634,
+                    "Kelly Loeffler": 11599
+                },
+                "total": 19233
+            },
+            "13277": {
+                "votes": {
+                    "Raphael Warnock": 4754,
+                    "Kelly Loeffler": 9664
+                },
+                "total": 14418
+            },
+            "13279": {
+                "votes": {
+                    "Raphael Warnock": 2543,
+                    "Kelly Loeffler": 6866
+                },
+                "total": 9409
+            },
+            "13281": {
+                "votes": {
+                    "Raphael Warnock": 1414,
+                    "Kelly Loeffler": 5820
+                },
+                "total": 7234
+            },
+            "13283": {
+                "votes": {
+                    "Raphael Warnock": 851,
+                    "Kelly Loeffler": 1862
+                },
+                "total": 2713
+            },
+            "13285": {
+                "votes": {
+                    "Raphael Warnock": 10591,
+                    "Kelly Loeffler": 15715
+                },
+                "total": 26306
+            },
+            "13287": {
+                "votes": {
+                    "Raphael Warnock": 1310,
+                    "Kelly Loeffler": 2102
+                },
+                "total": 3412
+            },
+            "13289": {
+                "votes": {
+                    "Raphael Warnock": 1896,
+                    "Kelly Loeffler": 2042
+                },
+                "total": 3938
+            },
+            "13291": {
+                "votes": {
+                    "Raphael Warnock": 2580,
+                    "Kelly Loeffler": 11594
+                },
+                "total": 14174
+            },
+            "13293": {
+                "votes": {
+                    "Raphael Warnock": 3868,
+                    "Kelly Loeffler": 7316
+                },
+                "total": 11184
+            },
+            "13295": {
+                "votes": {
+                    "Raphael Warnock": 4853,
+                    "Kelly Loeffler": 19292
+                },
+                "total": 24145
+            },
+            "13297": {
+                "votes": {
+                    "Raphael Warnock": 11719,
+                    "Kelly Loeffler": 33767
+                },
+                "total": 45486
+            },
+            "13299": {
+                "votes": {
+                    "Raphael Warnock": 3710,
+                    "Kelly Loeffler": 8499
+                },
+                "total": 12209
+            },
+            "13301": {
+                "votes": {
+                    "Raphael Warnock": 1395,
+                    "Kelly Loeffler": 1072
+                },
+                "total": 2467
+            },
+            "13303": {
+                "votes": {
+                    "Raphael Warnock": 4398,
+                    "Kelly Loeffler": 4144
+                },
+                "total": 8542
+            },
+            "13305": {
+                "votes": {
+                    "Raphael Warnock": 2471,
+                    "Kelly Loeffler": 8741
+                },
+                "total": 11212
+            },
+            "13307": {
+                "votes": {
+                    "Raphael Warnock": 552,
+                    "Kelly Loeffler": 704
+                },
+                "total": 1256
+            },
+            "13309": {
+                "votes": {
+                    "Raphael Warnock": 634,
+                    "Kelly Loeffler": 1374
+                },
+                "total": 2008
+            },
+            "13311": {
+                "votes": {
+                    "Raphael Warnock": 2272,
+                    "Kelly Loeffler": 11018
+                },
+                "total": 13290
+            },
+            "13313": {
+                "votes": {
+                    "Raphael Warnock": 9216,
+                    "Kelly Loeffler": 22512
+                },
+                "total": 31728
+            },
+            "13315": {
+                "votes": {
+                    "Raphael Warnock": 767,
+                    "Kelly Loeffler": 2084
+                },
+                "total": 2851
+            },
+            "13317": {
+                "votes": {
+                    "Raphael Warnock": 1956,
+                    "Kelly Loeffler": 2581
+                },
+                "total": 4537
+            },
+            "13319": {
+                "votes": {
+                    "Raphael Warnock": 1976,
+                    "Kelly Loeffler": 2342
+                },
+                "total": 4318
+            },
+            "13321": {
+                "votes": {
+                    "Raphael Warnock": 2234,
+                    "Kelly Loeffler": 6048
+                },
+                "total": 8282
+            }
+        },
+        "note": "Figures for the 43 counties from Putnam to Worth are the Georgia Secretary of State's official results for the January 5, 2021 runoff; they had been taken from another count."
+    },
+    "2020/senate-TX": {
+        "source": "Wikipedia",
+        "counties": {
+            "48409": {
+                "votes": {
+                    "Mary Hegar": 8494
+                }
+            },
+            "48441": {
+                "votes": {
+                    "Mary Hegar": 13074
+                }
+            }
+        },
+        "note": "Mary Hegar's votes in Taylor and San Patricio counties are corrected (13,704 to 13,074 and 8,484 to 8,494), as in the Texas Secretary of State's official results."
+    },
+    "2022/governor-OH": {
+        "source": "Wikipedia",
+        "counties": {
+            "39055": {
+                "votes": {
+                    "Mike DeWine": 28930
+                },
+                "total": 42449
+            },
+            "39057": {
+                "votes": {
+                    "Mike DeWine": 45528,
+                    "Nan Whaley": 20367
+                },
+                "total": 65992
+            },
+            "39153": {
+                "votes": {
+                    "Mike DeWine": 105776,
+                    "Nan Whaley": 92205
+                },
+                "total": 198341
+            }
+        },
+        "note": "Greene, Geauga and Summit counties are from the Ohio Secretary of State's certified results; Greene County's figures had been from an earlier count."
+    },
+    "2022/governor-OK": {
+        "source": "Wikipedia",
+        "counties": {
+            "40041": {
+                "votes": {
+                    "Joy Hofmeister": 3947
+                }
+            },
+            "40065": {
+                "votes": {
+                    "Joy Hofmeister": 1450
+                }
+            },
+            "40073": {
+                "votes": {
+                    "Kevin Stitt": 3647
+                }
+            },
+            "40085": {
+                "votes": {
+                    "Kevin Stitt": 1951
+                }
+            },
+            "40117": {
+                "votes": {
+                    "Ervin Yen": 62
+                }
+            }
+        },
+        "note": "Missing or mistyped votes in Delaware, Jackson, Kingfisher, Love and Pawnee counties are corrected from the Oklahoma State Election Board's official results."
+    },
+    "2022/governor-TX": {
+        "source": "Wikipedia",
+        "counties": {
+            "48059": {
+                "total": 5266
+            },
+            "48111": {
+                "votes": {
+                    "Greg Abbott": 958
+                },
+                "total": 1050
+            },
+            "48253": {
+                "total": 4992
+            },
+            "48289": {
+                "votes": {
+                    "Greg Abbott": 6082
+                },
+                "total": 6863
+            },
+            "48363": {
+                "votes": {
+                    "Greg Abbott": 7896,
+                    "Beto O'Rourke": 1486
+                },
+                "total": 9489
+            }
+        },
+        "note": "Dallam, Leon and Palo Pinto counties had figures copied from the county before them, and the totals for Callahan and Jones counties were wrong; these are corrected from the Texas Secretary of State's official results."
+    },
+    "2022/senate-CA": {
+        "source": "Wikipedia",
+        "counties": {
+            "06001": {
+                "votes": {
+                    "Alex Padilla": 383300,
+                    "Mark Meuser": 94283
+                }
+            },
+            "06003": {
+                "votes": {
+                    "Alex Padilla": 372
+                }
+            },
+            "06005": {
+                "votes": {
+                    "Alex Padilla": 6522,
+                    "Mark Meuser": 11917
+                }
+            },
+            "06007": {
+                "votes": {
+                    "Alex Padilla": 33467,
+                    "Mark Meuser": 38183
+                }
+            },
+            "06009": {
+                "votes": {
+                    "Alex Padilla": 7649,
+                    "Mark Meuser": 13415
+                }
+            },
+            "06011": {
+                "votes": {
+                    "Alex Padilla": 1807,
+                    "Mark Meuser": 3651
+                }
+            },
+            "06013": {
+                "votes": {
+                    "Alex Padilla": 267331,
+                    "Mark Meuser": 116122
+                }
+            },
+            "06015": {
+                "votes": {
+                    "Alex Padilla": 3400,
+                    "Mark Meuser": 4852
+                }
+            },
+            "06017": {
+                "votes": {
+                    "Alex Padilla": 36669,
+                    "Mark Meuser": 51025
+                }
+            },
+            "06019": {
+                "votes": {
+                    "Alex Padilla": 100963,
+                    "Mark Meuser": 113845
+                }
+            },
+            "06021": {
+                "votes": {
+                    "Alex Padilla": 2234,
+                    "Mark Meuser": 5600
+                }
+            },
+            "06023": {
+                "votes": {
+                    "Alex Padilla": 30612,
+                    "Mark Meuser": 17096
+                }
+            },
+            "06025": {
+                "votes": {
+                    "Alex Padilla": 17774,
+                    "Mark Meuser": 11919
+                }
+            },
+            "06027": {
+                "votes": {
+                    "Alex Padilla": 3488,
+                    "Mark Meuser": 3878
+                }
+            },
+            "06029": {
+                "votes": {
+                    "Alex Padilla": 73784,
+                    "Mark Meuser": 113432
+                }
+            },
+            "06031": {
+                "votes": {
+                    "Alex Padilla": 10067,
+                    "Mark Meuser": 16533
+                }
+            },
+            "06033": {
+                "votes": {
+                    "Alex Padilla": 10138,
+                    "Mark Meuser": 9769
+                }
+            },
+            "06035": {
+                "votes": {
+                    "Alex Padilla": 1888,
+                    "Mark Meuser": 7181
+                }
+            },
+            "06037": {
+                "votes": {
+                    "Alex Padilla": 1670306,
+                    "Mark Meuser": 715913
+                }
+            },
+            "06039": {
+                "votes": {
+                    "Alex Padilla": 14018,
+                    "Mark Meuser": 22514
+                }
+            },
+            "06041": {
+                "votes": {
+                    "Alex Padilla": 95496,
+                    "Mark Meuser": 22326
+                }
+            },
+            "06043": {
+                "votes": {
+                    "Alex Padilla": 3050,
+                    "Mark Meuser": 4703
+                }
+            },
+            "06045": {
+                "votes": {
+                    "Alex Padilla": 19745,
+                    "Mark Meuser": 10406
+                }
+            },
+            "06047": {
+                "votes": {
+                    "Alex Padilla": 26755,
+                    "Mark Meuser": 27893
+                }
+            },
+            "06049": {
+                "votes": {
+                    "Alex Padilla": 802,
+                    "Mark Meuser": 2552
+                }
+            },
+            "06051": {
+                "votes": {
+                    "Alex Padilla": 2594,
+                    "Mark Meuser": 1925
+                }
+            },
+            "06053": {
+                "votes": {
+                    "Alex Padilla": 67153,
+                    "Mark Meuser": 34026
+                }
+            },
+            "06055": {
+                "votes": {
+                    "Alex Padilla": 32651,
+                    "Mark Meuser": 16549
+                }
+            },
+            "06057": {
+                "votes": {
+                    "Alex Padilla": 27898,
+                    "Mark Meuser": 22478
+                }
+            },
+            "06059": {
+                "votes": {
+                    "Alex Padilla": 479494,
+                    "Mark Meuser": 489185
+                }
+            },
+            "06061": {
+                "votes": {
+                    "Alex Padilla": 77540,
+                    "Mark Meuser": 102597
+                }
+            },
+            "06063": {
+                "votes": {
+                    "Alex Padilla": 3405,
+                    "Mark Meuser": 5153
+                }
+            },
+            "06065": {
+                "votes": {
+                    "Alex Padilla": 289599,
+                    "Mark Meuser": 296687
+                }
+            },
+            "06067": {
+                "votes": {
+                    "Alex Padilla": 283117,
+                    "Mark Meuser": 188925
+                }
+            },
+            "06069": {
+                "votes": {
+                    "Alex Padilla": 11016,
+                    "Mark Meuser": 8368
+                }
+            },
+            "06071": {
+                "votes": {
+                    "Alex Padilla": 218494,
+                    "Mark Meuser": 226470
+                }
+            },
+            "06073": {
+                "votes": {
+                    "Alex Padilla": 586284,
+                    "Mark Meuser": 432027
+                }
+            },
+            "06075": {
+                "votes": {
+                    "Alex Padilla": 254756,
+                    "Mark Meuser": 42699
+                }
+            },
+            "06077": {
+                "votes": {
+                    "Alex Padilla": 90289,
+                    "Mark Meuser": 85078
+                }
+            },
+            "06079": {
+                "votes": {
+                    "Alex Padilla": 63076,
+                    "Mark Meuser": 55087
+                }
+            },
+            "06081": {
+                "votes": {
+                    "Alex Padilla": 186891,
+                    "Mark Meuser": 57825
+                }
+            },
+            "06083": {
+                "votes": {
+                    "Alex Padilla": 82255,
+                    "Mark Meuser": 51339
+                }
+            },
+            "06085": {
+                "votes": {
+                    "Alex Padilla": 383152,
+                    "Mark Meuser": 153249
+                }
+            },
+            "06087": {
+                "votes": {
+                    "Alex Padilla": 80675,
+                    "Mark Meuser": 22810
+                }
+            },
+            "06089": {
+                "votes": {
+                    "Mark Meuser": 46750
+                }
+            },
+            "06091": {
+                "votes": {
+                    "Alex Padilla": 572,
+                    "Mark Meuser": 973
+                }
+            },
+            "06093": {
+                "votes": {
+                    "Alex Padilla": 6892,
+                    "Mark Meuser": 10607
+                }
+            },
+            "06095": {
+                "votes": {
+                    "Alex Padilla": 80317,
+                    "Mark Meuser": 49443
+                }
+            },
+            "06097": {
+                "votes": {
+                    "Alex Padilla": 143197,
+                    "Mark Meuser": 51982
+                }
+            },
+            "06099": {
+                "votes": {
+                    "Alex Padilla": 57861,
+                    "Mark Meuser": 70792
+                }
+            },
+            "06101": {
+                "votes": {
+                    "Alex Padilla": 9797,
+                    "Mark Meuser": 17827
+                }
+            },
+            "06103": {
+                "votes": {
+                    "Alex Padilla": 5670,
+                    "Mark Meuser": 14784
+                }
+            },
+            "06105": {
+                "votes": {
+                    "Alex Padilla": 2019,
+                    "Mark Meuser": 2488
+                }
+            },
+            "06107": {
+                "votes": {
+                    "Alex Padilla": 35215,
+                    "Mark Meuser": 55359
+                }
+            },
+            "06109": {
+                "votes": {
+                    "Alex Padilla": 8932,
+                    "Mark Meuser": 14016
+                }
+            },
+            "06111": {
+                "votes": {
+                    "Alex Padilla": 155231,
+                    "Mark Meuser": 121822
+                }
+            },
+            "06113": {
+                "votes": {
+                    "Alex Padilla": 46094,
+                    "Mark Meuser": 21022
+                }
+            },
+            "06115": {
+                "votes": {
+                    "Alex Padilla": 7043,
+                    "Mark Meuser": 12439
+                }
+            }
+        },
+        "note": "County figures are the California Secretary of State's Statement of Vote for the full-term race; they had been the partial-term (special election) race's."
+    },
+    "2022/senate-IN": {
+        "source": "Wikipedia",
+        "counties": {
+            "18025": {
+                "votes": {
+                    "Todd Young": 2630
+                }
+            },
+            "18141": {
+                "votes": {
+                    "Todd Young": 37276
+                }
+            }
+        },
+        "note": "Todd Young's votes in Crawford and St. Joseph counties are corrected (2,360 to 2,630 and 37,726 to 37,276), as in the Indiana Election Division's results."
+    },
+    "2022/senate-KS": {
+        "source": "Wikipedia",
+        "counties": {
+            "20167": {
+                "total": 2691
+            },
+            "20169": {
+                "total": 17620
+            },
+            "20173": {
+                "votes": {
+                    "Mark Holland": 58815
+                },
+                "total": 154117
+            }
+        },
+        "note": "Totals for Russell and Saline counties, and Mark Holland's votes in Sedgwick County, are corrected here: the county figures did not add up to their totals or to the statewide result."
+    },
+    "2022/senate-OH": {
+        "source": "Wikipedia",
+        "counties": {
+            "39041": {
+                "votes": {
+                    "JD Vance": 52539
+                },
+                "total": 98885
+            },
+            "39055": {
+                "votes": {
+                    "JD Vance": 25331
+                },
+                "total": 42694
+            },
+            "39057": {
+                "votes": {
+                    "JD Vance": 39189,
+                    "Tim Ryan": 26490
+                },
+                "total": 65716
+            },
+            "39153": {
+                "votes": {
+                    "Tim Ryan": 113111
+                },
+                "total": 199897
+            }
+        },
+        "note": "Greene, Delaware, Geauga and Summit counties are from the Ohio Secretary of State's certified results; Greene County's figures had been from an earlier count."
+    },
+    "2024/senate-CA": {
+        "source": "Wikipedia",
+        "counties": {
+            "06001": {
+                "votes": {
+                    "Adam Schiff": 489039,
+                    "Steve Garvey": 147721
+                }
+            },
+            "06003": {
+                "votes": {
+                    "Adam Schiff": 463,
+                    "Steve Garvey": 262
+                }
+            },
+            "06005": {
+                "votes": {
+                    "Adam Schiff": 7454,
+                    "Steve Garvey": 14534
+                }
+            },
+            "06007": {
+                "votes": {
+                    "Adam Schiff": 42417,
+                    "Steve Garvey": 49192
+                }
+            },
+            "06009": {
+                "votes": {
+                    "Adam Schiff": 8956,
+                    "Steve Garvey": 17109
+                }
+            },
+            "06011": {
+                "votes": {
+                    "Adam Schiff": 2436,
+                    "Steve Garvey": 4471
+                }
+            },
+            "06013": {
+                "votes": {
+                    "Adam Schiff": 343169,
+                    "Steve Garvey": 165245
+                }
+            },
+            "06015": {
+                "votes": {
+                    "Adam Schiff": 4217,
+                    "Steve Garvey": 6084
+                }
+            },
+            "06017": {
+                "votes": {
+                    "Adam Schiff": 45734,
+                    "Steve Garvey": 64663
+                }
+            },
+            "06019": {
+                "votes": {
+                    "Adam Schiff": 148396,
+                    "Steve Garvey": 166675
+                }
+            },
+            "06021": {
+                "votes": {
+                    "Adam Schiff": 3122,
+                    "Steve Garvey": 7114
+                }
+            },
+            "06023": {
+                "votes": {
+                    "Adam Schiff": 40240,
+                    "Steve Garvey": 22793
+                }
+            },
+            "06025": {
+                "votes": {
+                    "Adam Schiff": 26441,
+                    "Steve Garvey": 26579
+                }
+            },
+            "06027": {
+                "votes": {
+                    "Adam Schiff": 4134,
+                    "Steve Garvey": 4673
+                }
+            },
+            "06029": {
+                "votes": {
+                    "Adam Schiff": 107501,
+                    "Steve Garvey": 168458
+                }
+            },
+            "06031": {
+                "votes": {
+                    "Adam Schiff": 15225,
+                    "Steve Garvey": 25354
+                }
+            },
+            "06033": {
+                "votes": {
+                    "Adam Schiff": 12797,
+                    "Steve Garvey": 13401
+                }
+            },
+            "06035": {
+                "votes": {
+                    "Adam Schiff": 2439,
+                    "Steve Garvey": 8691
+                }
+            },
+            "06037": {
+                "votes": {
+                    "Adam Schiff": 2335222,
+                    "Steve Garvey": 1220750
+                }
+            },
+            "06039": {
+                "votes": {
+                    "Adam Schiff": 20538,
+                    "Steve Garvey": 32451
+                }
+            },
+            "06041": {
+                "votes": {
+                    "Adam Schiff": 112842,
+                    "Steve Garvey": 28490
+                }
+            },
+            "06043": {
+                "votes": {
+                    "Adam Schiff": 3582,
+                    "Steve Garvey": 5747
+                }
+            },
+            "06045": {
+                "votes": {
+                    "Adam Schiff": 24106,
+                    "Steve Garvey": 14182
+                }
+            },
+            "06047": {
+                "votes": {
+                    "Adam Schiff": 40394,
+                    "Steve Garvey": 43320
+                }
+            },
+            "06049": {
+                "votes": {
+                    "Adam Schiff": 978,
+                    "Steve Garvey": 2951
+                }
+            },
+            "06051": {
+                "votes": {
+                    "Adam Schiff": 3384,
+                    "Steve Garvey": 2503
+                }
+            },
+            "06053": {
+                "votes": {
+                    "Adam Schiff": 92302,
+                    "Steve Garvey": 51913
+                }
+            },
+            "06055": {
+                "votes": {
+                    "Adam Schiff": 42245,
+                    "Steve Garvey": 21986
+                }
+            },
+            "06057": {
+                "votes": {
+                    "Adam Schiff": 33363,
+                    "Steve Garvey": 27987
+                }
+            },
+            "06059": {
+                "votes": {
+                    "Adam Schiff": 674882,
+                    "Steve Garvey": 688967
+                }
+            },
+            "06061": {
+                "votes": {
+                    "Adam Schiff": 98198,
+                    "Steve Garvey": 129981
+                }
+            },
+            "06063": {
+                "votes": {
+                    "Adam Schiff": 3921,
+                    "Steve Garvey": 6034
+                }
+            },
+            "06065": {
+                "votes": {
+                    "Adam Schiff": 443181,
+                    "Steve Garvey": 474241
+                }
+            },
+            "06067": {
+                "votes": {
+                    "Adam Schiff": 375265,
+                    "Steve Garvey": 263954
+                }
+            },
+            "06069": {
+                "votes": {
+                    "Adam Schiff": 14991,
+                    "Steve Garvey": 12031
+                }
+            },
+            "06071": {
+                "votes": {
+                    "Adam Schiff": 355667,
+                    "Steve Garvey": 384091
+                }
+            },
+            "06073": {
+                "votes": {
+                    "Adam Schiff": 817805,
+                    "Steve Garvey": 625129
+                }
+            },
+            "06075": {
+                "votes": {
+                    "Adam Schiff": 310932,
+                    "Steve Garvey": 66421
+                }
+            },
+            "06077": {
+                "votes": {
+                    "Adam Schiff": 127205,
+                    "Steve Garvey": 129064
+                }
+            },
+            "06079": {
+                "votes": {
+                    "Adam Schiff": 77525,
+                    "Steve Garvey": 68569
+                }
+            },
+            "06081": {
+                "votes": {
+                    "Adam Schiff": 237186,
+                    "Steve Garvey": 84474
+                }
+            },
+            "06083": {
+                "votes": {
+                    "Adam Schiff": 110609,
+                    "Steve Garvey": 70126
+                }
+            },
+            "06085": {
+                "votes": {
+                    "Adam Schiff": 498785,
+                    "Steve Garvey": 224597
+                }
+            },
+            "06087": {
+                "votes": {
+                    "Adam Schiff": 98631,
+                    "Steve Garvey": 30737
+                }
+            },
+            "06089": {
+                "votes": {
+                    "Adam Schiff": 25996,
+                    "Steve Garvey": 61402
+                }
+            },
+            "06091": {
+                "votes": {
+                    "Adam Schiff": 617,
+                    "Steve Garvey": 1110
+                }
+            },
+            "06093": {
+                "votes": {
+                    "Adam Schiff": 8087,
+                    "Steve Garvey": 12958
+                }
+            },
+            "06095": {
+                "votes": {
+                    "Adam Schiff": 113204,
+                    "Steve Garvey": 72404
+                }
+            },
+            "06097": {
+                "votes": {
+                    "Adam Schiff": 176477,
+                    "Steve Garvey": 68712
+                }
+            },
+            "06099": {
+                "votes": {
+                    "Adam Schiff": 86040,
+                    "Steve Garvey": 106444
+                }
+            },
+            "06101": {
+                "votes": {
+                    "Adam Schiff": 12984,
+                    "Steve Garvey": 25129
+                }
+            },
+            "06103": {
+                "votes": {
+                    "Adam Schiff": 7098,
+                    "Steve Garvey": 18632
+                }
+            },
+            "06105": {
+                "votes": {
+                    "Adam Schiff": 2413,
+                    "Steve Garvey": 3148
+                }
+            },
+            "06107": {
+                "votes": {
+                    "Adam Schiff": 51972,
+                    "Steve Garvey": 83439
+                }
+            },
+            "06109": {
+                "votes": {
+                    "Adam Schiff": 10479,
+                    "Steve Garvey": 17372
+                }
+            },
+            "06111": {
+                "votes": {
+                    "Adam Schiff": 211381,
+                    "Steve Garvey": 169660
+                }
+            },
+            "06113": {
+                "votes": {
+                    "Adam Schiff": 61084,
+                    "Steve Garvey": 29758
+                }
+            },
+            "06115": {
+                "votes": {
+                    "Adam Schiff": 10501,
+                    "Steve Garvey": 18711
+                }
+            }
+        },
+        "note": "County figures are the California Secretary of State's Statement of Vote for the full-term race; they had been the partial-term (special election) race's."
+    },
+    "2024/senate-NE-special": {
+        "source": "Wikipedia",
+        "counties": {
+            "31007": {
+                "total": 382
+            },
+            "31017": {
+                "votes": {
+                    "Pete Ricketts": 1457
+                }
+            },
+            "31025": {
+                "votes": {
+                    "Preston Love": 4606
+                }
+            },
+            "31027": {
+                "votes": {
+                    "Pete Ricketts": 4263
+                }
+            },
+            "31043": {
+                "votes": {
+                    "Pete Ricketts": 4067
+                }
+            },
+            "31097": {
+                "votes": {
+                    "Preston Love": 563
+                }
+            },
+            "31149": {
+                "votes": {
+                    "Pete Ricketts": 746
+                }
+            },
+            "31155": {
+                "total": 13321
+            }
+        },
+        "note": "Figures for Brown, Cass, Cedar, Dakota, Johnson and Rock counties, and the totals for Banner and Saunders counties, are corrected from the Nebraska Secretary of State's official canvass."
+    },
+    "2024/senate-NY": {
+        "source": "Wikipedia",
+        "counties": {
+            "36047": {
+                "votes": {
+                    "Kirsten Gillibrand": 608071,
+                    "Michael Sapraicone": 194631
+                }
+            }
+        },
+        "note": "Kings County: NBC News (Gillibrand 608,071; Sapraicone 194,631; Diane Sare 5,631), as the figures here had the candidates' votes shifted."
+    },
+    "2024/senate-PA": {
+        "source": "Wikipedia",
+        "counties": {
+            "42029": {
+                "votes": {
+                    "Dave McCormick": 138270,
+                    "Bob Casey": 178833
+                }
+            },
+            "42031": {
+                "votes": {
+                    "Dave McCormick": 14180,
+                    "Bob Casey": 4684
+                }
+            },
+            "42037": {
+                "votes": {
+                    "Dave McCormick": 20600,
+                    "Bob Casey": 10962
+                }
+            },
+            "42047": {
+                "votes": {
+                    "Dave McCormick": 11931,
+                    "Bob Casey": 4674
+                }
+            },
+            "42067": {
+                "votes": {
+                    "Dave McCormick": 9251
+                }
+            },
+            "42079": {
+                "votes": {
+                    "Dave McCormick": 87096,
+                    "Bob Casey": 64546
+                }
+            },
+            "42081": {
+                "votes": {
+                    "Dave McCormick": 40669
+                }
+            },
+            "42089": {
+                "votes": {
+                    "Dave McCormick": 40872,
+                    "Bob Casey": 41701
+                }
+            },
+            "42103": {
+                "votes": {
+                    "Bob Casey": 12909
+                }
+            },
+            "42111": {
+                "votes": {
+                    "Dave McCormick": 30662,
+                    "Bob Casey": 9057
+                }
+            },
+            "42115": {
+                "votes": {
+                    "Dave McCormick": 15547,
+                    "Bob Casey": 6128
+                }
+            },
+            "42129": {
+                "votes": {
+                    "Bob Casey": 76004
+                }
+            },
+            "42131": {
+                "votes": {
+                    "Dave McCormick": 9917
+                }
+            }
+        },
+        "note": "County figures are the Pennsylvania Department of State's official returns: Pike County had Perry County's figure for Bob Casey, and several counties had figures from before the count was final."
+    }
+}

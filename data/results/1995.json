@@ -1,0 +1,218 @@
+{
+ "year": 1995,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 1995,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 17,
+   "republican": 29,
+   "independent": 1
+  },
+  "races": [
+   {
+    "stateCode": "KY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Paul Patton",
+      "party": "Dem",
+      "votes": 500605,
+      "percent": 50.88,
+      "won": true
+     },
+     {
+      "name": "Larry Forgy",
+      "party": "GOP",
+      "votes": 479227,
+      "percent": 48.71,
+      "won": false
+     },
+     {
+      "name": "Gatewood Galbraith",
+      "party": "Ind",
+      "votes": 3965,
+      "percent": 0.4,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "LA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Mike Foster",
+      "party": "GOP",
+      "votes": 984499,
+      "percent": 63.5,
+      "won": true
+     },
+     {
+      "name": "Cleo Fields",
+      "party": "Dem",
+      "votes": 565861,
+      "percent": 36.5,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": true,
+    "rankedChoice": false,
+    "firstRound": [
+     {
+      "name": "Mike Foster",
+      "party": "GOP",
+      "votes": 385267,
+      "percent": 26.14,
+      "won": true
+     },
+     {
+      "name": "Cleo Fields",
+      "party": "Dem",
+      "votes": 280921,
+      "percent": 19.06,
+      "won": false
+     },
+     {
+      "name": "Mary Landrieu",
+      "party": "Dem",
+      "votes": 271938,
+      "percent": 18.45,
+      "won": false
+     },
+     {
+      "name": "Buddy Roemer",
+      "party": "GOP",
+      "votes": 263330,
+      "percent": 17.87,
+      "won": false
+     },
+     {
+      "name": "Phil Preis",
+      "party": "Dem",
+      "votes": 133271,
+      "percent": 9.04,
+      "won": false
+     },
+     {
+      "name": "Melinda Schwegmann",
+      "party": "Dem",
+      "votes": 71288,
+      "percent": 4.84,
+      "won": false
+     },
+     {
+      "name": "Robert Adley",
+      "party": "Dem",
+      "votes": 27534,
+      "percent": 1.87,
+      "won": false
+     },
+     {
+      "name": "Arthur D. \"Jim\" Nichols",
+      "party": "Ind",
+      "votes": 16616,
+      "percent": 1.13,
+      "won": false
+     },
+     {
+      "name": "Gene H. Alexander",
+      "party": "Dem",
+      "votes": 5688,
+      "percent": 0.39,
+      "won": false
+     },
+     {
+      "name": "Kenneth Woods",
+      "party": "Ind",
+      "votes": 4964,
+      "percent": 0.34,
+      "won": false
+     },
+     {
+      "name": "Darryl Paul Ward",
+      "party": "Ind",
+      "votes": 4210,
+      "percent": 0.29,
+      "won": false
+     },
+     {
+      "name": "Belinda Alexandrenko",
+      "party": "Dem",
+      "votes": 3161,
+      "percent": 0.21,
+      "won": false
+     },
+     {
+      "name": "Lonnie Creech",
+      "party": "Ind",
+      "votes": 2338,
+      "percent": 0.16,
+      "won": false
+     },
+     {
+      "name": "Ronnie Glynn Johnson",
+      "party": "Ind",
+      "votes": 1884,
+      "percent": 0.13,
+      "won": false
+     },
+     {
+      "name": "Anne Thompson",
+      "party": "Ind",
+      "votes": 1416,
+      "percent": 0.1,
+      "won": false
+     }
+    ],
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MS",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Kirk Fordice",
+      "party": "GOP",
+      "votes": 455261,
+      "percent": 55.56,
+      "won": true
+     },
+     {
+      "name": "Dick Molpus",
+      "party": "Dem",
+      "votes": 364210,
+      "percent": 44.44,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 <!--
-    Year buttons, the House "By state / By district" toggle, and the House "Hexagons / Geographic"
-    district map toggle.
+    Year buttons, the House "By state / By district" toggle, the House "Hexagons / Geographic"
+    district map toggle, and the presidential "States / Counties" map toggle.
 -->
 <script lang="ts">
     import { getResultsState } from "../../lib/state.svelte.ts";
@@ -36,6 +36,28 @@
                 onclick={() => results.change({ view: "district" })}
             >
                 Districts
+            </button>
+        </div>
+    </div>
+    <div class="control" hidden={results.office !== "president"}>
+        <span class="control-label" id="president-map-label">Map</span>
+        <div
+            class="segmented"
+            role="group"
+            aria-labelledby="president-map-label"
+        >
+            <button
+                type="button"
+                aria-pressed={results.presidentShapes === "state"}
+                onclick={() => results.change({ presidentShapes: "state" })}
+            >
+                States
+            </button><button
+                type="button"
+                aria-pressed={results.presidentShapes === "county"}
+                onclick={() => results.change({ presidentShapes: "county" })}
+            >
+                Counties
             </button>
         </div>
     </div>

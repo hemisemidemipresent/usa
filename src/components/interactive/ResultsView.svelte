@@ -21,6 +21,7 @@
         parsePagePath,
         type OpenPlace,
     } from "../../lib/routes.ts";
+    import { mapFullscreen } from "../../lib/map-fullscreen.svelte.ts";
     import { parseStateCode } from "../../lib/state-codes.ts";
     import {
         ResultsState,
@@ -44,9 +45,11 @@
     import GeoDistrictMap from "./GeoDistrictMap.svelte";
     import HexMap from "./HexMap.svelte";
     import MapControls from "./MapControls.svelte";
+    import MapFullscreenButton from "./MapFullscreenButton.svelte";
     import Masthead from "./Masthead.svelte";
     import NationalMap from "./NationalMap.svelte";
     import PresidentialMap from "./PresidentialMap.svelte";
+    import NationalCountyMap from "./NationalCountyMap.svelte";
     import StateCounties from "./StateCounties.svelte";
     import StateDistricts from "./StateDistricts.svelte";
     import Tooltip from "./Tooltip.svelte";
@@ -156,6 +159,10 @@
     function onKeyDown(event: KeyboardEvent) {
         if (event.key === "Escape" && results.drawerOpen) {
             results.closePopUps();
+            return;
+        }
+        if (event.key === "Escape" && mapFullscreen.active) {
+            mapFullscreen.exit();
             return;
         }
         stepYear(event);
@@ -284,6 +291,7 @@
                     results.office,
                     results.showingDistricts,
                     results.year,
+                    results.showingCounties,
                 )}
             </h2>
             {#if current.office === "house"}
@@ -299,20 +307,29 @@
                 results.showingDistricts,
                 results.districtShapes,
                 awaitingResults,
+                results.showingCounties,
             )}
         </p>
-        <div class="map-panel" bind:this={panel}>
+        <div
+            class="map-panel"
+            class:fullscreen={mapFullscreen.active}
+            bind:this={panel}
+        >
             <NationalMap />
             <PresidentialMap />
+            <NationalCountyMap />
             <HexMap />
             <GeoDistrictMap />
+            <MapFullscreenButton />
         </div>
         <Legend
             showIndependent={(current.office === "senate" ||
                 current.office === "governor") &&
                 hasIndependentState(current)}
             showUncontested={results.showingDistricts}
-            showFlipped={results.office !== "house" || results.showingDistricts}
+            showFlipped={!results.showingCounties &&
+                (results.office !== "house" || results.showingDistricts)}
+            continuous={results.showingCounties}
             flippedLabel={results.office === "president"
                 ? "Flipped since the last election"
                 : undefined}
@@ -355,12 +372,22 @@
     }
     h1 {
         font-weight: 800;
-        font-size: clamp(26px, 3.6vw, 38px);
+        font-size: clamp(20px, 3.6vw, 38px);
         line-height: 1.08;
         letter-spacing: -0.02em;
         margin: 0;
         font-variation-settings: "wdth" 85;
         text-wrap: balance;
+    }
+    @media (max-width: 560px) {
+        .headline-block {
+            padding: 16px 0 16px;
+            border-bottom: 1.5px solid var(--rule);
+        }
+        h2 {
+            /*font-size: clamp(18px, 3vw, 38px);*/
+            font-variation-settings: "wdth" 85;
+        }
     }
     .section-head {
         display: flex;
@@ -384,6 +411,29 @@
         padding: 18px 18px 12px;
         position: relative;
         overflow: hidden;
+    }
+    /* Full screen (see map-fullscreen.svelte.ts): the panel covers the window, under the pop-ups
+       and tooltip, and the map shown fits it whole, its SVG drawn centred (xMidYMid meet). */
+    .map-panel.fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: max(8px, env(safe-area-inset-top))
+            max(8px, env(safe-area-inset-right))
+            max(8px, env(safe-area-inset-bottom))
+            max(8px, env(safe-area-inset-left));
+    }
+    .map-panel.fullscreen > :global(div:not([hidden], .fading-map)) {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+    }
+    .map-panel.fullscreen > :global(div:not([hidden], .fading-map) > svg) {
+        width: 100%;
+        height: 100%;
     }
     .source-line {
         display: flex;

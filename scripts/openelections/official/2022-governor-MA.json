@@ -1,0 +1,86 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2022 Governor general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/154338/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Maura Healey",
+            "party": "Dem"
+        },
+        {
+            "name": "Geoff Diehl",
+            "party": "GOP"
+        },
+        {
+            "name": "Kevin Reed",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [70163, 46011, 1556],
+            "total": 117842
+        },
+        "25003": {
+            "votes": [34898, 13205, 898],
+            "total": 49030
+        },
+        "25005": {
+            "votes": [98969, 81033, 3254],
+            "total": 183390
+        },
+        "25007": {
+            "votes": [7185, 2011, 142],
+            "total": 9343
+        },
+        "25009": {
+            "votes": [177760, 104400, 4306],
+            "total": 286816
+        },
+        "25011": {
+            "votes": [22287, 8788, 506],
+            "total": 31615
+        },
+        "25013": {
+            "votes": [75523, 60203, 2406],
+            "total": 138239
+        },
+        "25015": {
+            "votes": [46679, 17138, 926],
+            "total": 64838
+        },
+        "25017": {
+            "votes": [426054, 169707, 9287],
+            "total": 605766
+        },
+        "25019": {
+            "votes": [3262, 1553, 86],
+            "total": 4903
+        },
+        "25021": {
+            "votes": [183795, 96607, 4215],
+            "total": 284985
+        },
+        "25023": {
+            "votes": [115810, 95669, 3134],
+            "total": 214794
+        },
+        "25025": {
+            "votes": [159232, 38886, 2909],
+            "total": 201428
+        },
+        "25027": {
+            "votes": [162786, 124132, 5619],
+            "total": 292807
+        }
+    }
+}

@@ -1,0 +1,90 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2010 Governor general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/105493/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "Deval Patrick",
+            "party": "Dem"
+        },
+        {
+            "name": "Charlie Baker",
+            "party": "GOP"
+        },
+        {
+            "name": "Tim Cahill",
+            "party": "Ind"
+        },
+        {
+            "name": "Jill Stein",
+            "party": "Grn"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [47124, 50609, 7524, 1368],
+            "total": 106663
+        },
+        "25003": {
+            "votes": [30269, 9266, 2183, 804],
+            "total": 42541
+        },
+        "25005": {
+            "votes": [81059, 73220, 15182, 2061],
+            "total": 171619
+        },
+        "25007": {
+            "votes": [4908, 2757, 580, 161],
+            "total": 8409
+        },
+        "25009": {
+            "votes": [116360, 127964, 19620, 3061],
+            "total": 267151
+        },
+        "25011": {
+            "votes": [17068, 6838, 2439, 1418],
+            "total": 27774
+        },
+        "25013": {
+            "votes": [62816, 54653, 16211, 2755],
+            "total": 136540
+        },
+        "25015": {
+            "votes": [33317, 15994, 4725, 2494],
+            "total": 56557
+        },
+        "25017": {
+            "votes": [283221, 226272, 34948, 7478],
+            "total": 553379
+        },
+        "25019": {
+            "votes": [2454, 1846, 355, 54],
+            "total": 4712
+        },
+        "25021": {
+            "votes": [119806, 119850, 28447, 2826],
+            "total": 271145
+        },
+        "25023": {
+            "votes": [74355, 96592, 19295, 2110],
+            "total": 192459
+        },
+        "25025": {
+            "votes": [125961, 46822, 10811, 2395],
+            "total": 186160
+        },
+        "25027": {
+            "votes": [113565, 132183, 22075, 3910],
+            "total": 271930
+        }
+    }
+}

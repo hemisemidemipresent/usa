@@ -1,0 +1,175 @@
+{
+ "year": 2007,
+ "resultsAsOf": null,
+ "house": null,
+ "senate": null,
+ "governor": {
+  "year": 2007,
+  "office": "governor",
+  "resultsAsOf": null,
+  "seatsNotUp": {
+   "democratic": 27,
+   "republican": 20,
+   "independent": 0
+  },
+  "races": [
+   {
+    "stateCode": "KY",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Steve Beshear",
+      "party": "Dem",
+      "votes": 619552,
+      "percent": 58.71,
+      "won": true
+     },
+     {
+      "name": "Ernie Fletcher",
+      "party": "GOP",
+      "votes": 435773,
+      "percent": 41.29,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "LA",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Bobby Jindal",
+      "party": "GOP",
+      "votes": 699672,
+      "percent": 53.91,
+      "won": true
+     },
+     {
+      "name": "Walter Boasso",
+      "party": "Dem",
+      "votes": 226364,
+      "percent": 17.44,
+      "won": false
+     },
+     {
+      "name": "John Georges",
+      "party": "Ind",
+      "votes": 186800,
+      "percent": 14.39,
+      "won": false
+     },
+     {
+      "name": "Foster Campbell",
+      "party": "Dem",
+      "votes": 161425,
+      "percent": 12.44,
+      "won": false
+     },
+     {
+      "name": "Mary Volentine Smith",
+      "party": "Dem",
+      "votes": 5843,
+      "percent": 0.45,
+      "won": false
+     },
+     {
+      "name": "Belinda Alexandrenko",
+      "party": "Ind",
+      "votes": 4782,
+      "percent": 0.37,
+      "won": false
+     },
+     {
+      "name": "Anthony Gentile",
+      "party": "Ind",
+      "votes": 3369,
+      "percent": 0.26,
+      "won": false
+     },
+     {
+      "name": "T. Lee Horne, III",
+      "party": "Lib",
+      "votes": 2639,
+      "percent": 0.2,
+      "won": false
+     },
+     {
+      "name": "Sheldon Forest",
+      "party": "Ind",
+      "votes": 2319,
+      "percent": 0.18,
+      "won": false
+     },
+     {
+      "name": "M. V. \"Vinny\" Mendoza",
+      "party": "Dem",
+      "votes": 2076,
+      "percent": 0.16,
+      "won": false
+     },
+     {
+      "name": "Hardy Parkerson",
+      "party": "Dem",
+      "votes": 1661,
+      "percent": 0.13,
+      "won": false
+     },
+     {
+      "name": "Arthur D. \"Jim\" Nichols",
+      "party": "Ind",
+      "votes": 993,
+      "percent": 0.08,
+      "won": false
+     }
+    ],
+    "flipped": true,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   },
+   {
+    "stateCode": "MS",
+    "special": false,
+    "candidates": [
+     {
+      "name": "Haley Barbour",
+      "party": "GOP",
+      "votes": 430807,
+      "percent": 57.9,
+      "won": true
+     },
+     {
+      "name": "John Arthur Eaves Jr.",
+      "party": "Dem",
+      "votes": 313232,
+      "percent": 42.1,
+      "won": false
+     }
+    ],
+    "flipped": false,
+    "runoff": false,
+    "rankedChoice": false,
+    "firstRound": null,
+    "duplicate": false,
+    "called": true,
+    "eevp": 100,
+    "updatedAt": null,
+    "status": "final"
+   }
+  ]
+ }
+}

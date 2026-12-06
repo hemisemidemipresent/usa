@@ -72,6 +72,12 @@
     .party-label {
         font-weight: 700;
         font-size: 15px;
+
+    }
+    @media (max-width: 560px) {
+        .party-label {
+            font-variation-settings: "wdth" 80;
+        }
     }
     .party-count b {
         font-weight: 800;

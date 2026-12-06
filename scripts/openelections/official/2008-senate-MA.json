@@ -1,0 +1,86 @@
+{
+    "source": {
+        "name": "Massachusetts Secretary of the Commonwealth",
+        "title": "2008 U.S. Senate general election, by city and town",
+        "url": "https://electionstats.state.ma.us/elections/view/104461/",
+        "license": "public record",
+        "licenseUrl": "https://electionstats.state.ma.us",
+        "revisionId": null,
+        "credit": null,
+        "updatedAt": null
+    },
+    "shapes": "MA",
+    "note": null,
+    "candidates": [
+        {
+            "name": "John Kerry",
+            "party": "Dem"
+        },
+        {
+            "name": "Jeff Beatty",
+            "party": "GOP"
+        },
+        {
+            "name": "Robert J. Underwood",
+            "party": "Lib"
+        }
+    ],
+    "counties": {
+        "25001": {
+            "votes": [71509, 55673, 2759],
+            "total": 129981
+        },
+        "25003": {
+            "votes": [50364, 11863, 2429],
+            "total": 64682
+        },
+        "25005": {
+            "votes": [158827, 68449, 8298],
+            "total": 235747
+        },
+        "25007": {
+            "votes": [7491, 2501, 314],
+            "total": 10310
+        },
+        "25009": {
+            "votes": [218583, 115312, 9914],
+            "total": 344115
+        },
+        "25011": {
+            "votes": [27944, 8079, 1805],
+            "total": 37853
+        },
+        "25013": {
+            "votes": [125283, 56212, 9523],
+            "total": 191164
+        },
+        "25015": {
+            "votes": [57053, 17221, 3366],
+            "total": 77763
+        },
+        "25017": {
+            "votes": [476434, 209940, 20609],
+            "total": 707620
+        },
+        "25019": {
+            "votes": [3991, 1717, 189],
+            "total": 5916
+        },
+        "25021": {
+            "votes": [214071, 112229, 8768],
+            "total": 335357
+        },
+        "25023": {
+            "votes": [142223, 94567, 6824],
+            "total": 243716
+        },
+        "25025": {
+            "votes": [204753, 44308, 6386],
+            "total": 255813
+        },
+        "25027": {
+            "votes": [213448, 127973, 12529],
+            "total": 354210
+        }
+    }
+}
