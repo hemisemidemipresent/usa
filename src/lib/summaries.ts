@@ -187,8 +187,11 @@ export function districtLabel(
     stateName?: string,
 ): string {
     const state = stateName ?? stateCode;
+    const lastTwo = districtNumber % 100;
     const suffix =
-        districtNumber === 1 ? "st" : districtNumber === 2 ? "nd" : "th";
+        lastTwo >= 11 && lastTwo <= 13
+            ? "th"
+            : (["th", "st", "nd", "rd"][districtNumber % 10] ?? "th");
     return districtCount === 1
         ? `${state} at-large`
         : `${state} ${districtNumber}${suffix} district`;

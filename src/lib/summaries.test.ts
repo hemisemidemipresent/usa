@@ -75,11 +75,11 @@ const EXPECTED: {
         bar: "D 235, R 200",
         rows: 12,
         closest: [
-            "GA-7 R+0.1",
-            "UT-4 D+0.3 flip",
-            "NC-9 R+0.3",
-            "NY-27 R+0.4",
-            "TX-23 R+0.5",
+            "GA 7th district R+0.1",
+            "UT 4th district D+0.3 flip",
+            "NC 9th district R+0.3",
+            "NY 27th district R+0.4",
+            "TX 23rd district R+0.5",
         ],
     },
     {
@@ -117,11 +117,11 @@ const EXPECTED: {
         bar: "D 222, R 213",
         rows: 12,
         closest: [
-            "IA-2 R+0.002 flip",
-            "NY-22 R+0.03 flip",
-            "CA-25 R+0.1 flip",
-            "CA-21 R+0.9 flip",
-            "UT-4 R+1.1 flip",
+            "IA 2nd district R+0.002 flip",
+            "NY 22nd district R+0.03 flip",
+            "CA 25th district R+0.1 flip",
+            "CA 21st district R+0.9 flip",
+            "UT 4th district R+1.1 flip",
         ],
     },
     {
@@ -159,11 +159,11 @@ const EXPECTED: {
         bar: "D 213, R 222",
         rows: 12,
         closest: [
-            "CO-3 R+0.2",
-            "CA-13 R+0.4 flip",
-            "MI-10 R+0.5",
-            "NY-17 R+0.6 flip",
-            "IA-3 R+0.7 flip",
+            "CO 3rd district R+0.2",
+            "CA 13th district R+0.4 flip",
+            "MI 10th district R+0.5",
+            "NY 17th district R+0.6 flip",
+            "IA 3rd district R+0.7 flip",
         ],
     },
     {
@@ -201,11 +201,11 @@ const EXPECTED: {
         bar: "D 215, R 220",
         rows: 12,
         closest: [
-            "CA-13 D+0.1 flip",
-            "IA-1 R+0.2",
-            "CA-45 D+0.2 flip",
-            "OH-9 D+0.7",
-            "ME-2 D+0.7",
+            "CA 13th district D+0.1 flip",
+            "IA 1st district R+0.2",
+            "CA 45th district D+0.2 flip",
+            "OH 9th district D+0.7",
+            "ME 2nd district D+0.7",
         ],
     },
     {
@@ -243,11 +243,11 @@ const EXPECTED: {
         bar: "D 260, grey 2, R 173",
         rows: 12,
         closest: [
-            "MN-1 D+0.1 flip",
-            "NC-3 D+0.1 flip",
-            "NC-5 D+0.1 flip",
-            "TN-4 D+0.1 flip",
-            "FL-27 R+0.4",
+            "MN 1st district D+0.1 flip",
+            "NC 3rd district D+0.1 flip",
+            "NC 5th district D+0.1 flip",
+            "TN 4th district D+0.1 flip",
+            "FL 27th district R+0.4",
         ],
     },
     {
@@ -384,8 +384,8 @@ describe("independents", () => {
 describe("closest races", () => {
     it("leaves out pending runoffs (LA-5 and LA-6 in 2026) and estimated races", () => {
         const rows = closestHouseRaces(houseOf(resultsOf(2026)), 1000);
-        expect(rows.some((row) => row.label === "LA-5")).toBe(false);
-        expect(rows.some((row) => row.label === "LA-6")).toBe(false);
+        expect(rows.some((row) => row.label === "LA 5th district")).toBe(false);
+        expect(rows.some((row) => row.label === "LA 6th district")).toBe(false);
         const estimated = Object.values(
             houseOf(resultsOf(2026)).districts,
         ).filter((race) => race.estimated).length;
@@ -394,7 +394,7 @@ describe("closest races", () => {
 
     it("ranks ranked-choice races by their final round", () => {
         const me2 = closestHouseRaces(houseOf(resultsOf(2018)), 1000).find(
-            (row) => row.label === "ME-2",
+            (row) => row.label === "ME 2nd district",
         );
         expect(me2 && formatMargin(me2.margin, me2.side)).toBe("D+1.2");
         const alaska = closestHouseRaces(houseOf(resultsOf(2022)), 1000).find(
@@ -407,6 +407,16 @@ describe("closest races", () => {
 
     it("labels single-district states at-large", () => {
         expect(districtLabel("AK", 1, 1)).toBe("AK at-large");
-        expect(districtLabel("PA", 7, 17)).toBe("PA-7");
+        expect(districtLabel("PA", 7, 17)).toBe("PA 7th district");
+    });
+
+    it("uses the right ordinal suffix", () => {
+        expect(districtLabel("TX", 3, 38)).toBe("TX 3rd district");
+        expect(districtLabel("TX", 11, 38)).toBe("TX 11th district");
+        expect(districtLabel("TX", 12, 38)).toBe("TX 12th district");
+        expect(districtLabel("TX", 13, 38)).toBe("TX 13th district");
+        expect(districtLabel("TX", 21, 38)).toBe("TX 21st district");
+        expect(districtLabel("TX", 22, 38)).toBe("TX 22nd district");
+        expect(districtLabel("TX", 33, 38)).toBe("TX 33rd district");
     });
 });
