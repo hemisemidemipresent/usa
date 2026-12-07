@@ -417,6 +417,25 @@ export interface MapPlaces {
  * `public/data/shapes/places/national.json` holds every state's roads and city labels in the same
  * frame, each city with its `st`.
  */
+/**
+ * One shape in a {@link NationalCountyTopology}. Its `arcs` are indexes into the topology's
+ * `arcs` (a negative index `~i` is arc `i` reversed): per ring for a polygon, per ring per part
+ * for a multipolygon.
+ */
+export type NationalCountyGeometry =
+    | {
+          type: "Polygon";
+          id: string;
+          properties?: { st?: string; name?: string };
+          arcs: number[][];
+      }
+    | {
+          type: "MultiPolygon";
+          id: string;
+          properties?: { st?: string; name?: string };
+          arcs: number[][][];
+      };
+
 export interface NationalCountyTopology {
     type: "Topology";
     /** The frame's size, in its own units. */
@@ -429,12 +448,7 @@ export interface NationalCountyTopology {
         "counties" | "states" | "ak2016" | "ak2022",
         {
             type: "GeometryCollection";
-            geometries: {
-                type: string;
-                id: string;
-                properties?: { st?: string; name?: string };
-                arcs: unknown;
-            }[];
+            geometries: NationalCountyGeometry[];
         }
     >;
 }
