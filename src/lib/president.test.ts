@@ -37,6 +37,19 @@ const names: Record<PlaceCode, string> = {
 };
 
 const OUTCOMES = [
+    {
+        year: 2000,
+        votes: [267, 271],
+        popular: ["D", 0.5],
+        flips: "AR AZ FL KY LA MO NH NV OH TN WV",
+    },
+    { year: 2004, votes: [252, 286], popular: ["R", 2.5], flips: "IA NH NM" },
+    {
+        year: 2008,
+        votes: [365, 173],
+        popular: ["D", 7.3],
+        flips: "CO FL IA IN NC NE-2 NM NV OH VA",
+    },
     { year: 2012, votes: [332, 206], popular: ["D", 3.9], flips: "IN NC NE-2" },
     {
         year: 2016,
@@ -95,7 +108,8 @@ describe.each(OUTCOMES)("$year", ({ year, votes, popular, flips }) => {
     it("draws every county's results on its map", () => {
         const keys = read<CountyResultsIndex>("counties", "index.json").races;
         const own = keys.filter((key) => key.startsWith(`${year}/president-`));
-        expect(own).toHaveLength(year === 2012 ? 50 : 51);
+        // Alaska's results by district start in 2016.
+        expect(own).toHaveLength(year <= 2012 ? 50 : 51);
         for (const key of own) {
             const county = read<CountyResults>("counties", `${key}.json`);
             const { counties } = read<CountyShapes>(
@@ -126,9 +140,9 @@ describe.each(OUTCOMES)("$year", ({ year, votes, popular, flips }) => {
 
 describe("presidentMapYear", () => {
     it("uses the redrawn Maine and Nebraska districts from 2024 on", () => {
-        expect([2012, 2016, 2020, 2024].map(presidentMapYear)).toEqual([
-            2012, 2012, 2012, 2024,
-        ]);
+        expect(
+            [2000, 2004, 2008, 2012, 2016, 2020, 2024].map(presidentMapYear),
+        ).toEqual([2012, 2012, 2012, 2012, 2012, 2012, 2024]);
     });
 });
 

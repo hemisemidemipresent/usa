@@ -15,7 +15,7 @@ Built with [Astro](https://astro.build) and [Svelte](https://svelte.dev).
 | House     | 2016, 2018, 2020, 2022, 2024, 2026 |
 | Senate    | 2016, 2018, 2020, 2022, 2024, 2026 |
 | Governor  | Every year from 2016 to 2026       |
-| President | 2012, 2016, 2020, 2024             |
+| President | Every four years from 2000 to 2024 |
 
 The 2026 results are as of November 23, 2026, with two House runoffs (LA-5 and LA-6) pending.
 The site doesn't update live.

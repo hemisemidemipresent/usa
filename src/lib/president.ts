@@ -20,7 +20,8 @@ const ELECTORAL_MAJORITY = 270;
 
 /**
  * Which presidential map a year uses, named for the first election it applies to: Maine's and
- * Nebraska's districts were redrawn after the 2020 census.
+ * Nebraska's districts were redrawn after the 2020 census. The 2012 map also serves 2000–2008, whose
+ * districts it draws schematically too; electoral votes are written in from the results.
  */
 export function presidentMapYear(year: ElectionYear): ElectionYear {
     return year >= 2024 ? 2024 : 2012;

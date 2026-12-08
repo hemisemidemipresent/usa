@@ -66,7 +66,7 @@
                 const unit = label.dataset.label;
                 const result = unitResult(president, unit);
                 label.style.fill = result?.text ?? NO_DATA_TEXT;
-                // The 2012–2020 map serves elections with the same electoral votes.
+                // The 2012 map also serves 2000–2020, whose electoral votes differ.
                 const votes = label.querySelector('[map-type="value-text"]');
                 const contest = contestFor(president, unit);
                 if (votes && contest) {

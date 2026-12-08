@@ -29,7 +29,7 @@ also use `DC`.
 | `public/data/shapes/places/national.json`                | Every state's roads and city labels, on the national map     | `MapPlaces`              |
 | `public/data/shapes/regions/{ST}.json`                   | Region hexmap, for the six states listed above               | `RegionMap`              |
 | `public/data/shapes/usmap.svg`                           | National state map                                           | SVG                      |
-| `public/data/shapes/president-{2012,2024}.svg`           | Electoral vote maps (2012 is used until 2020)                | SVG                      |
+| `public/data/shapes/president-{2012,2024}.svg`           | Electoral vote maps (2012 is used for 2000–2020)             | SVG                      |
 
 **[`src/lib/types.ts`](src/lib/types.ts) is the full reference for the JSON format.**
 It documents the fields in each type.
@@ -115,11 +115,16 @@ other parties' candidates (explained in `sideNote`) or estimated votes (when `es
 
 ## County results
 
-There are 936 county results files. They cover every presidential race on the site except Alaska's
-2012, every Senate and governor race from 2016, and the earlier Senate and governor races that
+There are 1,085 county results files. They cover every presidential race on the site except Alaska's
+before 2016, every Senate and governor race from 2016, and the earlier Senate and governor races that
 OpenElections or the state has county figures for. [scripts/openelections](scripts/openelections/README.md)
 rebuilds the OpenElections files and lists the races whose county figures differ from the statewide
-result. This is an excerpt from
+result. `node scripts/mit-president.mjs --write` builds the 2000–2008 presidential results: each
+state's and Maine's and Nebraska's districts' from Wikipedia, and the counties' from the MIT
+Election Data and Science Lab's `countypres_2000-2024.csv` (in the repository root). Where the MIT
+figures for the two main candidates are more than 0.5% off the statewide result (Maine, Mississippi
+and New York in 2004, New York in 2008), it uses the state article's Wikipedia county table instead,
+which adds up. This is an excerpt from
 `public/data/counties/2016/president-WY.json`, with `source` shortened and only one county shown:
 
 ```json
@@ -153,13 +158,14 @@ result. This is an excerpt from
 Most area codes are five-digit county FIPS codes, and most map files are named by state code. The
 exceptions are:
 
-| Map file      | Areas                                                          | Codes                       |
-| ------------- | -------------------------------------------------------------- | --------------------------- |
-| `AK`          | Alaska's state house districts before 2022                     | District numbers            |
-| `AK-2022`     | Alaska's state house districts from 2022                       | District numbers            |
-| `CT`          | Connecticut's towns                                            | Ten-digit Census town codes |
-| `RI`          | Rhode Island's cities and towns                                | Ten-digit Census town codes |
-| `RI-counties` | Rhode Island's counties, for 2026 until there are town results | County FIPS codes           |
+| Map file      | Areas                                                                                                                 | Codes                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `AK`          | Alaska's state house districts before 2022                                                                            | District numbers            |
+| `AK-2022`     | Alaska's state house districts from 2022                                                                              | District numbers            |
+| `CT`          | Connecticut's towns                                                                                                   | Ten-digit Census town codes |
+| `RI`          | Rhode Island's cities and towns                                                                                       | Ten-digit Census town codes |
+| `CT-counties` | Connecticut's counties, for presidential results 2000–2008 (`node scripts/build-ct-counties.mjs` merges `CT`'s towns) | County FIPS codes           |
+| `RI-counties` | Rhode Island's counties, for 2026 and presidential 2000–2008                                                          | County FIPS codes           |
 
 ## Map shapes
 
