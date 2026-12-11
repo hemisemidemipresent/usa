@@ -1,8 +1,10 @@
 <!--
-    The presidential map by county: every county in the country (Alaska by state house district),
-    coloured on the same continuous scale as the county pop-ups, D+60 to R+60, with the roads and
-    city names from The New York Times' state maps over it. More cities and the smaller roads show
-    as the map is zoomed in. Clicking a county opens its state's county pop-up.
+    The Senate, governor and presidential maps by county: every county in the country (Alaska by
+    state house district), coloured on the same continuous scale as the county pop-ups, D+60 to
+    R+60, with the roads and city names from The New York Times' state maps over it. More cities
+    and the smaller roads show as the map is zoomed in. Clicking a county opens its state's county
+    pop-up. For Senate and governor, only the states that held a race show their counties: the
+    others are covered by a plain shape, without roads or cities.
 
     The counties are drawn on a canvas under the SVG (see county-canvas.ts), which keeps only the
     borders and labels, the roads drawn on the canvas too: thousands of SVG paths, and the long
@@ -16,8 +18,9 @@
         type NationalCounty,
     } from "../../lib/national-counties.svelte.ts";
     import { fade } from "svelte/transition";
+    import { countyFade } from "../../lib/county-fade.ts";
     import { countyColors } from "../../lib/county-results.ts";
-    import { NO_DATA_FILL } from "../../lib/colors.ts";
+    import { AWAITING_FILL, NO_DATA_FILL } from "../../lib/colors.ts";
     import { MapZoom, narrowScreen } from "../../lib/map-zoom.svelte.ts";
     import { mapFullscreen } from "../../lib/map-fullscreen.svelte.ts";
     import {
@@ -27,6 +30,7 @@
     } from "../../lib/zoom-view.ts";
     import { settings } from "../../lib/settings.svelte.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
+    import type { CountyOffice, PlaceCode } from "../../lib/types.ts";
     import ZoomControls from "./ZoomControls.svelte";
 
     const results = getResultsState();
@@ -101,6 +105,36 @@
     }
 
     const shown = $derived(results.showingCounties);
+    /** The office the map is of, while shown. */
+    const office = $derived(
+        results.office === "house" ? null : (results.office as CountyOffice),
+    );
+    const OFFICE_NOUNS: Record<CountyOffice, string> = {
+        president: "presidential",
+        senate: "Senate",
+        governor: "governor",
+    };
+    /**
+     * For Senate and governor, the states that held a race this year, and whether its results
+     * are still to be added; null for president, where every state voted.
+     */
+    const raceStates = $derived.by(() => {
+        if (!shown || !office || office === "president") return null;
+        if (!results.isLoaded(results.year, office)) return null;
+        const states = new Map<PlaceCode, { awaiting: boolean }>();
+        for (const race of results.statewideResults(office).races) {
+            const awaiting = race.status === "noResults";
+            const seen = states.get(race.stateCode);
+            // A state with a regular and a special race is awaiting only if both are.
+            states.set(race.stateCode, {
+                awaiting: awaiting && (seen?.awaiting ?? true),
+            });
+        }
+        return states;
+    });
+    /** Whether a state's counties are drawn: it voted for the office this year. */
+    const hasRace = (stateCode: PlaceCode) =>
+        !raceStates || raceStates.has(stateCode);
     const map = $derived(counties.map);
     const viewBox = $derived(
         map
@@ -124,20 +158,22 @@
     /** Each area's colour, once the year's results are in. */
     const fills = $derived.by(() => {
         const year = results.year;
-        if (!counties.results(year)) return null;
+        if (!office || !counties.results(year, office)) return null;
         return new Map(
             [...areasByKey].map(([key, area]) => {
                 const row = counties.resultsFor(
                     year,
+                    office,
                     area.stateCode,
                     area.code,
                 );
-                return [
-                    key,
-                    row
-                        ? countyColors(row.results, row.code).fill
-                        : NO_DATA_FILL,
-                ];
+                const fill = row
+                    ? countyColors(row.results, row.code).fill
+                    : raceStates?.get(area.stateCode)?.awaiting
+                      ? AWAITING_FILL
+                      : NO_DATA_FILL;
+                // States without a race are covered over (see .no-race), and fade to the panel.
+                return [key, hasRace(area.stateCode) ? fill : "var(--panel)"];
             }),
         );
     });
@@ -153,6 +189,24 @@
     });
     $effect(() => {
         if (canvas && fills) canvas.setColors(fills);
+    });
+    /**
+     * The areas of states that voted but have no county results, drawn grey: their roads turn
+     * white in the dark theme, where black ones would not show.
+     */
+    const lightRoadKeys = $derived.by(() => {
+        const year = results.year;
+        const byState = office ? counties.results(year, office) : undefined;
+        if (!byState) return [];
+        return [...areasByKey]
+            .filter(
+                ([, area]) =>
+                    hasRace(area.stateCode) && !byState[area.stateCode],
+            )
+            .map(([key]) => key);
+    });
+    $effect(() => {
+        canvas?.setLightRoads(lightRoadKeys);
     });
     $effect(() => {
         canvas?.setRoads(places ? places.roads : null);
@@ -183,7 +237,10 @@
         const height = FONT_SIZE * pixel;
         const gap = 3 * pixel;
         return places.cities
-            .filter((city) => city.rank <= maxRank)
+            .filter(
+                (city) =>
+                    city.rank <= maxRank && (!city.st || hasRace(city.st)),
+            )
             .map((city) => ({
                 ...city,
                 label:
@@ -245,9 +302,9 @@
     });
 
     $effect(() => {
-        if (!shown) return;
+        if (!shown || !office) return;
         loadError = null;
-        counties.load(results.year).catch((error: Error) => {
+        counties.load(results.year, office).catch((error: Error) => {
             loadError = error.message;
         });
     });
@@ -273,10 +330,11 @@
         };
     });
 
+    /** The area under the pointer, unless it is in a state without a race. */
     function areaAt(event: MouseEvent) {
         const key = canvas?.areaAt(event.clientX, event.clientY);
         const area = key ? areasByKey.get(key) : undefined;
-        return area ? { key: key!, area } : null;
+        return area && hasRace(area.stateCode) ? { key: key!, area } : null;
     }
 
     function onMouseMove(event: MouseEvent) {
@@ -301,9 +359,13 @@
 
     function onClick(event: MouseEvent) {
         const area = areaAt(event)?.area;
-        if (!area) return;
+        if (!area || !office) return;
         results.hideTooltip();
-        results.openCounties({ stateCode: area.stateCode, special: false });
+        // The race the map shows: the regular one, unless the state held only a special.
+        const special =
+            counties.resultsFor(results.year, office, area.stateCode, area.code)
+                ?.special ?? false;
+        results.openCounties({ stateCode: area.stateCode, special });
     }
 </script>
 
@@ -338,7 +400,9 @@
             ? narrowAspectRatio(frame)
             : undefined}
         role="img"
-        aria-label="Map of the presidential vote by county, {results.year}"
+        aria-label="Map of the {office
+            ? OFFICE_NOUNS[office]
+            : ''} vote by county, {results.year}"
     >
         {#if map && settings.countyBorders}
             <path class="county-borders" d={map.countyBorders} />
@@ -348,12 +412,20 @@
             />
         {/if}
         {#if map}
+            <!-- Over the counties, their borders and the roads of states without a race. -->
+            {#each map.states as state (state.code)}
+                <path
+                    class="state-shape"
+                    class:no-race={!hasRace(state.code)}
+                    d={state.path}
+                />
+            {/each}
             <path class="state-borders" d={map.stateBorders} />
         {/if}
         {#if places}
             <g class="cities">
                 {#each cities as city (`${city.st}-${city.name}`)}
-                    <g transition:fade={{ duration: 150 }}>
+                    <g transition:fade={countyFade()}>
                         <circle
                             class="city-dot"
                             cx={city.point[0]}
@@ -412,6 +484,22 @@
         stroke-linejoin: round;
         vector-effect: non-scaling-stroke;
         pointer-events: none;
+    }
+    /* A state without a race is a plain shape, faintly shaded, that fades in and out. */
+    .state-shape {
+        fill: color-mix(in srgb, var(--no-data) 45%, var(--panel));
+        stroke: none;
+        opacity: 0;
+        transition: opacity var(--county-fade-time) var(--county-fade-ease);
+        pointer-events: none;
+    }
+    .state-shape.no-race {
+        opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .state-shape {
+            transition: none;
+        }
     }
     .state-borders {
         fill: none;

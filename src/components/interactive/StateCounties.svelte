@@ -43,6 +43,7 @@
     import MarginText from "../shared/MarginText.svelte";
     import { tick, untrack } from "svelte";
     import { fade } from "svelte/transition";
+    import { countyFade } from "../../lib/county-fade.ts";
     import { cubicOut } from "svelte/easing";
     import { Tween } from "svelte/motion";
     import { MediaQuery } from "svelte/reactivity";
@@ -575,8 +576,8 @@
                     {#if places && settings.showPlaces}
                         <g
                             class="roads"
-                            class:on-grey={showLead}
-                            transition:fade={{ duration: 200 }}
+                            class:on-grey={showLead || !countyResults}
+                            transition:fade={countyFade()}
                         >
                             <path class="minor-road" d={places.roads.minor} />
                             <path class="major-road" d={places.roads.major} />
@@ -651,7 +652,7 @@
                         {/each}
                     {/if}
                     {#if places && pixel && settings.showPlaces}
-                        <g class="cities" transition:fade={{ duration: 200 }}>
+                        <g class="cities" transition:fade={countyFade()}>
                             {#each places.cities as city (city.name)}
                                 <circle
                                     class="city-dot"
@@ -744,8 +745,8 @@
     .county {
         cursor: pointer;
         transition:
-            fill min(0.4s, var(--map-time)) ease,
-            stroke min(0.4s, var(--map-time)) ease;
+            fill var(--county-fade-time) var(--county-fade-ease),
+            stroke var(--county-fade-time) var(--county-fade-ease);
     }
     .county:hover {
         filter: brightness(0.86);
@@ -754,8 +755,8 @@
     .lead {
         pointer-events: none;
         transition:
-            fill min(0.4s, var(--map-time)) ease,
-            stroke min(0.4s, var(--map-time)) ease;
+            fill var(--county-fade-time) var(--county-fade-ease),
+            stroke var(--county-fade-time) var(--county-fade-ease);
     }
     @media (prefers-reduced-motion: reduce) {
         .lead {
@@ -775,8 +776,10 @@
         stroke-linejoin: round;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
+        /* Turning light or dark with the counties' colours. */
+        transition: stroke var(--county-fade-time) var(--county-fade-ease);
     }
-    /* Over the grey counties of "Size of lead", which are dark in the dark theme. */
+    /* Over grey counties ("Size of lead", or no county results), which are dark in the dark theme. */
     .roads.on-grey path {
         stroke: var(--ink);
     }
@@ -835,8 +838,8 @@
         dominant-baseline: central;
         pointer-events: none;
         transition:
-            fill min(0.4s, var(--map-time)) ease,
-            transform 0.4s ease;
+            fill var(--county-fade-time) var(--county-fade-ease),
+            transform var(--county-fade-time) var(--county-fade-ease);
     }
     .no-counties {
         position: absolute;

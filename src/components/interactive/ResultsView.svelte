@@ -17,8 +17,11 @@
         electoralVoteTally,
     } from "../../lib/president.ts";
     import {
+        mapQuery,
         pagePath,
+        parseMapQuery,
         parsePagePath,
+        type MapOptions,
         type OpenPlace,
     } from "../../lib/routes.ts";
     import { mapFullscreen } from "../../lib/map-fullscreen.svelte.ts";
@@ -187,23 +190,30 @@
 
         results.prefetchYears(results.office);
 
-        // Back and forward return to the year, office and pop-up each history entry was pushed for.
+        // Back and forward return to the year, office, pop-up and map options each history
+        // entry was pushed for.
+        const initialPage: Page = {
+            year: init.year,
+            office: init.office,
+            place: init.place,
+            options: parseMapQuery(init.office, location.search),
+        };
+        historyKey = pageKey(initialPage);
         history.replaceState(historyKey, "");
         const restoreSelection = (event: PopStateEvent) => {
             const page =
                 typeof event.state === "string"
-                    ? parsePagePath(event.state)
+                    ? parsePageKey(event.state)
                     : null;
             restore(
                 page ?? {
-                    year: init.year,
-                    office: init.office,
-                    place: init.place,
+                    ...initialPage,
+                    options: parseMapQuery(init.office, location.search),
                 },
             ).then(() => results.prefetchYears(results.office));
         };
         addEventListener("popstate", restoreSelection);
-        if (init.place) restore(init);
+        if (init.place || location.search) restore(initialPage);
 
         return () => {
             removeEventListener("popstate", restoreSelection);
@@ -216,45 +226,87 @@
 
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-    /** The year/office/pop-up the current history entry shows, as pagePath gives it. */
-    // svelte-ignore state_referenced_locally
-    let historyKey = pagePath(init.year, init.office, init.place);
-    /** Set while the page follows a URL, so the steps on the way push no history entries. */
-    let restoring = false;
-
-    /** Shows the year, office and pop-up a URL names, then makes the URL match what is shown. */
-    async function restore(page: {
+    /** What a URL shows: a page, the pop-up open on it and the office's map options. */
+    interface Page {
         year: ElectionYear;
         office: Office;
         place: OpenPlace | null;
-    }): Promise<void> {
+        /** The office's map options; the others' are left as they are. */
+        options: Partial<MapOptions>;
+    }
+
+    /**
+     * A history entry's key: pagePath's path, then the map options' query, e.g.
+     * "2024/house/CA?districts=geo".
+     */
+    function pageKey({ year, office, place, options }: Page): string {
+        return (
+            pagePath(year, office, place) +
+            mapQuery(office, { ...results.mapOptions, ...options })
+        );
+    }
+
+    /** The page a key made by pageKey names; null if it names none. */
+    function parsePageKey(key: string): Page | null {
+        const [path = "", query = ""] = key.split("?");
+        const page = parsePagePath(path);
+        return page && { ...page, options: parseMapQuery(page.office, query) };
+    }
+
+    /** A key's URL: its path below the site's base, with a slash before the query. */
+    function keyUrl(key: string): string {
+        const [path, query] = key.split("?");
+        return `${BASE}/${path}/${query ? `?${query}` : ""}`;
+    }
+
+    /** The key of the page now shown. */
+    function shownKey(): string {
+        return pageKey({
+            year: results.year,
+            office: results.office,
+            place: results.openPlace,
+            options: results.mapOptions,
+        });
+    }
+
+    /** The key of the current history entry. Set on mount, once the URL's query can be read. */
+    let historyKey = "";
+    /** Set while the page follows a URL, so the steps on the way push no history entries. */
+    let restoring = false;
+
+    /**
+     * Shows the year, office, pop-up and map options a URL names, then makes the URL match what
+     * is shown.
+     */
+    async function restore(page: Page): Promise<void> {
         restoring = true;
-        historyKey = pagePath(page.year, page.office, page.place);
+        historyKey = pageKey(page);
         try {
-            await results.change({ year: page.year, office: page.office });
+            await results.change({
+                year: page.year,
+                office: page.office,
+                ...page.options,
+            });
             await results.openPlaceFromUrl(page.place);
         } finally {
             restoring = false;
-            // A pop-up the year has no race for, say, may be shown under another URL.
-            const key = pagePath(
-                results.year,
-                results.office,
-                results.openPlace,
-            );
-            if (key !== historyKey) {
-                historyKey = key;
-                history.replaceState(key, "", `${BASE}/${key}/`);
-            }
+            // A pop-up the year has no race for, say, may be shown under another URL, and an
+            // unrecognised query is dropped.
+            historyKey = shownKey();
+            history.replaceState(historyKey, "", keyUrl(historyKey));
         }
     }
 
     // Each year and office has its own page (e.g. /2026/senate/), and each state's pop-up within
-    // it (e.g. /2026/senate/MT/): moving to another pushes its URL.
+    // it (e.g. /2026/senate/MT/): moving to another pushes its URL. The map toggles only change
+    // the query of the current one (e.g. /2026/house/?map=states).
     $effect(() => {
-        const key = pagePath(results.year, results.office, results.openPlace);
-        if (restoring || key === historyKey) return;
+        const key = shownKey();
+        if (restoring || !historyKey || key === historyKey) return;
+        const samePage = key.split("?")[0] === historyKey.split("?")[0];
         historyKey = key;
-        history.pushState(key, "", `${BASE}/${key}/`);
+        if (samePage) history.replaceState(key, "", keyUrl(key));
+        else history.pushState(key, "", keyUrl(key));
     });
 
     $effect(() => {

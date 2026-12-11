@@ -1,6 +1,6 @@
 /**
- * The presidential map by county: every county in the country on one map, with each state's
- * county results, and the roads and city labels over it. Owned by ResultsState.
+ * The Senate, governor and presidential maps by county: every county in the country on one map,
+ * with each state's county results, and the roads and city labels over it. Owned by ResultsState.
  *
  * Connecticut and Rhode Island report by town; their towns are added up into counties here. Alaska
  * reports by state house district, which its map is drawn in.
@@ -18,6 +18,7 @@ import {
 } from "./results-client.ts";
 import type {
     CountyCode,
+    CountyOffice,
     CountyResults,
     ElectionYear,
     MapPlaces,
@@ -43,6 +44,8 @@ export interface NationalCountyMap {
     counties: NationalCounty[];
     /** Alaska's districts, by plan. */
     alaska: { 2016: NationalCounty[]; 2022: NationalCounty[] };
+    /** Each state's (and DC's) outline. */
+    states: { code: PlaceCode; path: string }[];
     /** The lines between states. */
     stateBorders: string;
     /** The lines between counties, and between Alaska's districts by plan. */
@@ -105,6 +108,10 @@ function decode(topology: NationalCountyTopology): NationalCountyMap {
         ) ?? "";
     const states = shapes.objects.states as GeometryCollection;
     return {
+        states: feature(shapes, states).features.map((state) => ({
+            code: String(state.id) as PlaceCode,
+            path: path(state) ?? "",
+        })),
         width: topology.width,
         height: topology.height,
         counties: areas("counties"),
@@ -131,6 +138,18 @@ export function townsByCounty(results: CountyResults): CountyResults {
     return { ...results, counties };
 }
 
+/** A state's county results on the national map, and which of its races they are from. */
+export interface StateCountyResults {
+    results: CountyResults;
+    /** The special election's results (shown only where the state held no regular one). */
+    special: boolean;
+}
+
+/** The key of an office's results for a year. */
+function officeKey(year: ElectionYear, office: CountyOffice): string {
+    return `${year}/${office}`;
+}
+
 export class NationalCounties {
     /**
      * The area under the pointer, set by the map (its areas are drawn on a canvas, so the page's
@@ -140,10 +159,10 @@ export class NationalCounties {
     #map: NationalCountyMap | null = $state.raw(null);
     /** Null where they failed to load: they are only decoration. */
     #places: MapPlaces | null | undefined = $state.raw(undefined);
-    /** Each year's results, by state, once every state's have loaded. */
-    #results: Record<ElectionYear, Partial<Record<PlaceCode, CountyResults>>> =
+    /** Each year's results for an office (see officeKey), by state, once every state's have loaded. */
+    #results: Record<string, Partial<Record<PlaceCode, StateCountyResults>>> =
         $state.raw({});
-    #loading = new Map<ElectionYear, Promise<void>>();
+    #loading = new Map<string, Promise<void>>();
     #mapRequest: Promise<void> | null = null;
 
     get map(): NationalCountyMap | null {
@@ -154,11 +173,12 @@ export class NationalCounties {
         return this.#places;
     }
 
-    /** A year's county results by state, once loaded. */
+    /** A year's county results for an office by state, once loaded. */
     results(
         year: ElectionYear,
-    ): Partial<Record<PlaceCode, CountyResults>> | undefined {
-        return this.#results[year];
+        office: CountyOffice,
+    ): Partial<Record<PlaceCode, StateCountyResults>> | undefined {
+        return this.#results[officeKey(year, office)];
     }
 
     /** The areas drawn for a year: every county, with Alaska's districts for the year. */
@@ -171,16 +191,23 @@ export class NationalCounties {
     /** The results row an area is coloured by, and the results it is from. */
     resultsFor(
         year: ElectionYear,
+        office: CountyOffice,
         stateCode: PlaceCode,
         code: CountyCode,
-    ): { results: CountyResults; code: CountyCode } | undefined {
-        const results = this.#results[year]?.[stateCode];
-        if (!results) return undefined;
-        return { results, code: COUNTED_WITH[code] ?? code };
+    ):
+        | { results: CountyResults; code: CountyCode; special: boolean }
+        | undefined {
+        const state = this.#results[officeKey(year, office)]?.[stateCode];
+        if (!state) return undefined;
+        return {
+            results: state.results,
+            code: COUNTED_WITH[code] ?? code,
+            special: state.special,
+        };
     }
 
-    /** Loads the map, its roads and labels, and a year's results in every state. */
-    load(year: ElectionYear): Promise<void> {
+    /** Loads the map, its roads and labels, and a year's results for an office in every state. */
+    load(year: ElectionYear, office: CountyOffice): Promise<void> {
         this.#mapRequest ??= fetchNationalCountyShapes().then((topology) => {
             this.#map = decode(topology);
         });
@@ -189,37 +216,53 @@ export class NationalCounties {
                 .catch(() => null)
                 .then((places) => (this.#places = places));
         }
-        let loading = this.#loading.get(year);
+        const key = officeKey(year, office);
+        let loading = this.#loading.get(key);
         if (!loading) {
-            loading = this.#loadResults(year);
-            this.#loading.set(year, loading);
-            loading.catch(() => this.#loading.delete(year));
+            loading = this.#loadResults(year, office);
+            this.#loading.set(key, loading);
+            loading.catch(() => this.#loading.delete(key));
         }
         return Promise.all([this.#mapRequest, loading]).then(() => {});
     }
 
-    async #loadResults(year: ElectionYear): Promise<void> {
+    /**
+     * Fetches each state's county results for an office: its regular race's, or where it held
+     * only a special election, the special's.
+     */
+    async #loadResults(
+        year: ElectionYear,
+        office: CountyOffice,
+    ): Promise<void> {
         const index = await fetchCountyResultsIndex();
-        const prefix = `${year}/president-`;
-        const keys = index.races.filter(
-            (race) =>
-                race.startsWith(prefix) && race.length === prefix.length + 2,
+        const available = new Set(index.races);
+        const prefix = `${year}/${office}-`;
+        const states = new Set(
+            index.races
+                .filter((race) => race.startsWith(prefix))
+                .map((race) => race.slice(prefix.length, prefix.length + 2)),
         );
-        const byState: Partial<Record<PlaceCode, CountyResults>> = {};
+        const byState: Partial<Record<PlaceCode, StateCountyResults>> = {};
         await Promise.all(
-            keys.map(async (key) => {
-                const stateCode = key.slice(prefix.length) as PlaceCode;
-                if (
-                    key !==
-                    countyResultsKey(year, "president", stateCode, false)
-                )
-                    return;
+            [...states].map(async (code) => {
+                const stateCode = code as PlaceCode;
+                const special = !available.has(
+                    countyResultsKey(year, office, stateCode, false),
+                );
+                const key = countyResultsKey(year, office, stateCode, special);
+                if (!available.has(key)) return;
                 const results = await fetchCountyResults(key);
-                byState[stateCode] = TOWN_STATES.has(stateCode)
-                    ? townsByCounty(results)
-                    : results;
+                byState[stateCode] = {
+                    results: TOWN_STATES.has(stateCode)
+                        ? townsByCounty(results)
+                        : results,
+                    special,
+                };
             }),
         );
-        this.#results = { ...this.#results, [year]: byState };
+        this.#results = {
+            ...this.#results,
+            [officeKey(year, office)]: byState,
+        };
     }
 }

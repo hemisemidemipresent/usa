@@ -48,8 +48,10 @@
             return topTwo ? PARTY_TEXT_COLORS[topTwo.side] : noResultAccent;
         }
         if (target.kind === "nationalCounty") {
+            if (results.office === "house") return noResultAccent;
             const row = results.nationalCounties.resultsFor(
                 results.year,
+                results.office,
                 target.stateCode,
                 target.county,
             );

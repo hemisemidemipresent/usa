@@ -48,9 +48,11 @@
     let container: HTMLDivElement;
     let svgReady = $state(false);
     let loadError: string | null = $state(null);
-    /** The House by district and the presidency have their own maps. */
+    /** The House by district, the presidency and the maps by county have their own maps. */
     const shown = $derived(
-        !results.showingDistricts && results.office !== "president",
+        !results.showingDistricts &&
+            !results.showingCounties &&
+            results.office !== "president",
     );
     const circlePositions = new Map<StateCode, [number, number]>();
 

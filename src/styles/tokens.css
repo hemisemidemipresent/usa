@@ -11,6 +11,11 @@
     /* How long the page takes to change theme, and the national maps to change year or office. */
     --theme-time: 0.2s;
     --map-time: 0.5s;
+    /* How long county colours, roads and town labels take to fade or change on the county maps,
+       and how they ease: one timing, so they move together. Kept in step with COUNTY_FADE_TIME
+       and countyFadeEase in county-fade.ts (the canvas and the fades in script). */
+    --county-fade-time: min(0.4s, var(--map-time));
+    --county-fade-ease: cubic-bezier(0.45, 0, 0.55, 1);
     --page: #ffffff;
     --panel: #f0f0f0;
     --ink: #222222;

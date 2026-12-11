@@ -1,9 +1,9 @@
 <!--
-    Vote share bar chart: one row per candidate, most votes first. A grid of name, bar and share;
-    the rows keep the ARIA roles of a table, so screen readers read it as one. Rows have one fixed
-    height (long names are cut short with an ellipsis), and while collapsed the chart keeps room for
-    its largest collapsed size, so switching years never changes its height and the map below
-    stays in place.
+    Vote share bar chart: one row per candidate, most votes first. A grid of bar (name and vote
+    count over the fill) and share; the rows keep the ARIA roles of a table, so screen readers
+    read it as one. Rows have one fixed height (long names are cut short with an ellipsis), and
+    while collapsed the chart keeps room for its largest collapsed size, so switching years never
+    changes its height and the map below stays in place.
 -->
 <script lang="ts">
     import { formatShare } from "../../lib/margins.ts";
@@ -32,7 +32,7 @@
                 name: candidate.name,
                 votes: candidate.votes,
                 innerColor: candidateSwatch(candidate, 2),
-                outerColor: candidateSwatch(candidate, 2) + "44"
+                outerColor: candidateSwatch(candidate, 2) + "44",
             };
         }),
     );
@@ -47,15 +47,19 @@
     <div class="share-bars" role="table" aria-label="Vote share">
         {#each shownBars as bar (bar.name)}
             <div class="row" role="row">
-                <span class="track" role="cell" style:background-color={bar.outerColor}>
+                <span
+                    class="track"
+                    role="cell"
+                    style:background-color={bar.outerColor}
+                >
                     <span
                         class="bar"
                         style:width="{(100 * bar.votes) / total}%"
                         style:background-color={bar.innerColor}
-                    >
-                        {bar.name}
-                        <span class="votes">{Intl.NumberFormat().format(bar.votes)}</span>
-
+                    ></span>
+                    <span class="name">{bar.name}</span>
+                    <span class="votes">
+                        {Intl.NumberFormat().format(bar.votes)}
                     </span>
                 </span>
                 <span class="share" role="cell" style:color={bar.innerColor}>
@@ -88,9 +92,10 @@
         /* The most rows shown while collapsed: 2 bars and "Show more", or 3 bars. */
         --reserved-rows: 3;
         display: grid;
-        /* Names take up to 40% and are cut short past that; the bar takes the rest; shares fit
-           their text. */
+        /* The track takes the room left over; shares fit their text. */
         grid-template-columns: auto fit-content(40%);
+        /* Every row is exactly one row height and nothing in a cell can stretch it, so the gaps
+           between bars stay the same whatever the names, numbers or fonts. */
         grid-auto-rows: var(--row-height);
         align-items: center;
         /* Rows start at the top; reserved room left over stays empty below them. */
@@ -105,50 +110,69 @@
         min-width: 200px;
         max-width: 480px;
     }
-    /* The row wrapper drops out of layout, so its three cells are the grid's items. */
+    /* The row wrapper drops out of layout, so its cells are the grid's items. */
     .row {
         display: contents;
     }
-    .bar,
+    .track,
+    .share,
+    .more {
+        box-sizing: border-box;
+        height: var(--row-height);
+        line-height: var(--row-height);
+    }
+    .track,
+    .share {
+        overflow: hidden;
+    }
+    .name,
     .votes,
     .share {
-        font: 500 14px var(--mono);
+        font: 500 14px/var(--row-height) var(--mono);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
     .share {
         text-align: right;
-        white-space: nowrap;
         font-size: 16px;
         font-weight: 700;
     }
+    /* The fill sits behind the labels: the name on the left, cut short with an ellipsis when it
+       would run into the vote count, which keeps the right end of the track. */
     .track {
+        position: relative;
         display: flex;
         align-items: center;
-        height: 100%;
+        gap: 0.5em;
+        padding: 0 0.25em;
         min-width: min(200px, 50vw);
         border-radius: 5px;
         background: var(--no-data);
-        overflow: hidden;
     }
     .bar {
-        box-sizing: border-box; /* so the padding doesn't push the bar past its % width */
-        height: 100%;
-        line-height: var(--row-height);
+        position: absolute;
+        inset: 0 auto 0 0;
         border-radius: 5px;
-        padding: 0 0.25em;
-        white-space: nowrap;
     }
-    /* In light mode the name gets a white outline, drawn under the fill so the letters keep
+    .name {
+        position: relative;
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .votes {
+        position: relative;
+        flex: none;
+        margin-left: auto;
+    }
+    /* In light mode the labels get a white outline, drawn under the fill so the letters keep
        their weight. */
-    :global(:root:not([data-theme="dark"])) .bar {
+    :global(:root:not([data-theme="dark"])) :is(.name, .votes) {
         -webkit-text-stroke: 3px rgba(255, 255, 255, 0.75);
         paint-order: stroke fill;
     }
-    .votes {
-        margin-left: auto;
-        margin-right: 0.25em;
-    }
-    /* "Show more" takes the place of a bar row, across all three columns. */
+    /* "Show more" takes the place of a bar row, across both columns. */
     .more {
         grid-column: 1 / -1;
     }
@@ -158,7 +182,7 @@
         padding: 0;
         cursor: pointer;
         color: var(--muted);
-        font: 500 12.5px var(--mono);
+        font: 500 12.5px/var(--row-height) var(--mono);
         text-decoration: underline;
         text-underline-offset: 2px;
     }

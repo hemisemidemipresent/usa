@@ -6,6 +6,8 @@
 -->
 <script lang="ts">
     import { onMount } from "svelte";
+    import { fade } from "svelte/transition";
+    import { countyFade } from "../../lib/county-fade.ts";
     import {
         NO_DATA_FILL,
         PARTY_TEXT_COLORS,
@@ -693,7 +695,11 @@
                     />
                 {/each}
                 {#if places && settings.showPlaces}
-                    <g class="roads" class:on-grey={choice.view === "votes"}>
+                    <g
+                        class="roads"
+                        class:on-grey={choice.view === "votes"}
+                        transition:fade={countyFade()}
+                    >
                         <path class="minor-road" d={places.roads.minor} />
                         <path class="major-road" d={places.roads.major} />
                     </g>
@@ -712,7 +718,7 @@
                     />
                 {/each}
                 {#if places && pixel && settings.showPlaces}
-                    <g class="cities">
+                    <g class="cities" transition:fade={countyFade()}>
                         {#each places.cities as city (city.name)}
                             <circle
                                 class="city-dot"
@@ -951,6 +957,8 @@
         stroke-linejoin: round;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
+        /* Turning light or dark with the counties' colours. */
+        transition: stroke var(--county-fade-time) var(--county-fade-ease);
     }
     .roads.on-grey path {
         stroke: var(--ink);
@@ -1023,8 +1031,8 @@
     .county {
         cursor: pointer;
         transition:
-            fill 0.4s ease,
-            stroke 0.4s ease;
+            fill var(--county-fade-time) var(--county-fade-ease),
+            stroke var(--county-fade-time) var(--county-fade-ease);
     }
     .county:hover {
         filter: brightness(0.86);

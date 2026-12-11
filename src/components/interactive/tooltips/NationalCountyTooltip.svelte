@@ -1,4 +1,4 @@
-<!-- One county (or Alaska house district) on the national presidential county map. -->
+<!-- One county (or Alaska house district) on the national Senate, governor or presidential county map. -->
 <script lang="ts">
     import { countyCandidates } from "../../../lib/county-results.ts";
     import { topTwoCandidates } from "../../../lib/margins.ts";
@@ -22,21 +22,28 @@
                 (area) => area.code === county && area.stateCode === stateCode,
             )?.name ?? county,
     );
-    const candidates = $derived.by(() => {
-        const row = results.nationalCounties.resultsFor(
-            results.year,
-            stateCode,
-            county,
-        );
-        return row ? countyCandidates(row.results, row.code) : null;
-    });
+    const row = $derived(
+        results.office === "house"
+            ? undefined
+            : results.nationalCounties.resultsFor(
+                  results.year,
+                  results.office,
+                  stateCode,
+                  county,
+              ),
+    );
+    const candidates = $derived(
+        row ? countyCandidates(row.results, row.code) : null,
+    );
     const topTwo = $derived(
         candidates ? topTwoCandidates({ candidates, called: true }) : null,
     );
 </script>
 
 <h3>{name}</h3>
-<div class="meta">{results.stateNames[stateCode]}</div>
+<div class="meta">
+    {results.stateNames[stateCode]}{row?.special ? " · Special election" : ""}
+</div>
 {#if candidates && topTwo}
     <MarginLine margin={topTwo.margin} side={topTwo.side} />
     <CandidateBarChart {candidates} />

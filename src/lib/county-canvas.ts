@@ -10,6 +10,11 @@
  * under the pointer. Browser only.
  */
 import earcut from "earcut";
+import {
+    COUNTY_FADE_TIME,
+    countyFadeEase,
+    prefersReducedMotion,
+} from "./county-fade.ts";
 
 export type Rgb = [number, number, number];
 type Ring = [number, number][];
@@ -21,15 +26,45 @@ export interface CanvasArea {
     rings: Ring[];
 }
 
-/** How long colours take to change, in ms (none with reduced motion). */
-const EASE_TIME = 450;
 /** Size of the grid cells the hit test looks areas up by, in map units. */
 const CELL = 12;
 /** How much darker the area under the pointer is drawn. */
 const HOVER_DARKEN = 0.86;
 
-const easeInOut = (t: number) =>
-    t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+/**
+ * A number easing to a target over COUNTY_FADE_TIME, as colours do: the roads' opacity, and how
+ * far their colour has turned.
+ */
+class Tween {
+    #from: number;
+    #to: number;
+    #start = 0;
+
+    constructor(value: number) {
+        this.#from = this.#to = value;
+    }
+
+    get target(): number {
+        return this.#to;
+    }
+
+    value(now = performance.now()): number {
+        const t = (now - this.#start) / COUNTY_FADE_TIME;
+        if (t >= 1) return this.#to;
+        return this.#from + (this.#to - this.#from) * countyFadeEase(t);
+    }
+
+    moving(now = performance.now()): boolean {
+        return this.#from !== this.#to && now - this.#start < COUNTY_FADE_TIME;
+    }
+
+    /** Eases from the value now to a target (or sets it at once, with reduced motion). */
+    set(target: number, from = this.value()): void {
+        this.#from = prefersReducedMotion() ? target : from;
+        this.#to = target;
+        this.#start = performance.now();
+    }
+}
 
 /** The first three numbers in a colour such as rgb(1, 2, 3). */
 function numbersOf(color: string): Rgb {
@@ -135,7 +170,10 @@ export interface RoadLines {
     minor: string;
 }
 
-/** How the roads are drawn: black, at this opacity and width (CSS pixels) in both themes. */
+/**
+ * How the roads are drawn: black, at this opacity and width (CSS pixels) in both themes, except
+ * over the areas set by setLightRoads, where they are white in the dark theme.
+ */
 const ROAD_STYLE = {
     major: { opacity: 0.25, width: 1 },
     minor: { opacity: 0.14, width: 0.7 },
@@ -166,14 +204,24 @@ interface Frame {
     view: [number, number, number, number];
     /** Device pixels per CSS pixel. */
     ratio: number;
-    /** Which roads to draw. */
-    roads: { major: boolean; minor: boolean };
+    /** How opaque each road layer is, 0 (not drawn) to 1, as it fades in or out. */
+    roads: { major: number; minor: number };
+    /**
+     * Whether the roads over the light-road areas are drawn white (in the dark theme), and how far
+     * the roads over areas that became or stopped being light-road areas have turned, 0 to 1.
+     */
+    lightRoads: { on: boolean; mix: number };
 }
 
 interface Renderer {
     setGeometry(areas: CanvasArea[]): void;
     setColors(from: Float32Array, to: Float32Array): void;
     setRoads(roads: RoadLines | null): void;
+    /**
+     * The areas (by index) whose roads are drawn white when the frame asks for it, now and before
+     * the last change: roads turn from one to the other as the frame's lightRoads.mix goes to 1.
+     */
+    setLightRoadAreas(now: number[], before: number[]): void;
     draw(frame: Frame): void;
 }
 
@@ -236,12 +284,51 @@ void main() {
     gl_Position = vec4(pixel.x / u_size.x * 2.0 - 1.0, 1.0 - pixel.y / u_size.y * 2.0, 0.0, 1.0);
 }`;
 
+/** A road's colour at an opacity, premultiplied for the blend in #drawRoads. */
 const LINE_FRAGMENT_SHADER = `
 precision mediump float;
+uniform vec3 u_color;
 uniform float u_opacity;
 void main() {
-    gl_FragColor = vec4(0.0, 0.0, 0.0, u_opacity);
+    gl_FragColor = vec4(u_color * u_opacity, u_opacity);
 }`;
+
+/**
+ * The stencil bits marking the light-road areas now and before the last change. The bits under
+ * them count the road segments drawn at a pixel in a road layer, so each layer darkens (or
+ * lightens) a pixel only once.
+ */
+const LIGHT_NOW_BIT = 0x80;
+const LIGHT_BEFORE_BIT = 0x40;
+const SEGMENT_COUNT_BITS = 0x3f;
+
+/** The light-road areas split by whether they were and are light-road areas. */
+interface LightRoadGroups<T> {
+    /** Light before and now: white roads. */
+    both: T;
+    /** Light now only: roads turning white. */
+    now: T;
+    /** Light before only: roads turning black. */
+    before: T;
+}
+
+function lightRoadGroups(
+    now: number[],
+    before: number[],
+): LightRoadGroups<number[]> {
+    const was = new Set(before);
+    const is = new Set(now);
+    return {
+        both: now.filter((i) => was.has(i)),
+        now: now.filter((i) => !was.has(i)),
+        before: before.filter((i) => !is.has(i)),
+    };
+}
+
+/** The grey (0 black, 1 white) of the roads over each group as they turn. */
+function lightRoadGreys(mix: number): LightRoadGroups<number> {
+    return { both: 1, now: mix, before: 1 - mix };
+}
 
 /** The corners of a segment's two triangles: (along, side). */
 const QUAD = [0, -1, 1, -1, 1, 1, 0, -1, 1, 1, 0, 1];
@@ -387,6 +474,7 @@ class WebGlRenderer implements Renderer {
             "u_row1",
             "u_size",
             "u_width",
+            "u_color",
             "u_opacity",
         ]) {
             this.#lineUniforms[name] = gl.getUniformLocation(
@@ -441,17 +529,36 @@ class WebGlRenderer implements Renderer {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.enable(gl.STENCIL_TEST);
-        gl.stencilFunc(gl.EQUAL, 0, 0xff);
         gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+        // Black roads where no light-road bit is set, then (if asked) each group of light-road
+        // areas in its grey: one pass per stencil value, each drawing all the roads.
+        const passes: [number, number][] = [[0, 0]];
+        if (frame.lightRoads.on) {
+            const greys = lightRoadGreys(frame.lightRoads.mix);
+            const bits: LightRoadGroups<number> = {
+                both: LIGHT_NOW_BIT | LIGHT_BEFORE_BIT,
+                now: LIGHT_NOW_BIT,
+                before: LIGHT_BEFORE_BIT,
+            };
+            for (const group of ["both", "now", "before"] as const) {
+                if (this.#lightRanges[group].length) {
+                    passes.push([bits[group], greys[group]]);
+                }
+            }
+        }
         for (const kind of ["minor", "major"] as const) {
-            if (!frame.roads[kind] || !roads[kind].vertices) continue;
+            if (frame.roads[kind] <= 0 || !roads[kind].vertices) continue;
             // Lines thinner than a device pixel are drawn a pixel wide and fainter.
             const width = ROAD_STYLE[kind].width * frame.ratio;
             gl.uniform1f(u.u_width!, Math.max(1, width));
             gl.uniform1f(
                 u.u_opacity!,
-                ROAD_STYLE[kind].opacity * Math.min(1, width),
+                ROAD_STYLE[kind].opacity *
+                    Math.min(1, width) *
+                    frame.roads[kind],
             );
+            // Clears the segment counts, keeping the light-road bits.
+            gl.stencilMask(SEGMENT_COUNT_BITS);
             gl.clear(gl.STENCIL_BUFFER_BIT);
             gl.bindBuffer(gl.ARRAY_BUFFER, roads[kind].buffer);
             gl.enableVertexAttribArray(at.from);
@@ -460,13 +567,69 @@ class WebGlRenderer implements Renderer {
             gl.vertexAttribPointer(at.to, 2, gl.FLOAT, false, 24, 8);
             gl.enableVertexAttribArray(at.corner);
             gl.vertexAttribPointer(at.corner, 2, gl.FLOAT, false, 24, 16);
-            gl.drawArrays(gl.TRIANGLES, 0, roads[kind].vertices);
+            for (const [bits, grey] of passes) {
+                // Only where no segment of this layer has been drawn yet (no count bits set).
+                gl.stencilFunc(gl.EQUAL, bits, 0xff);
+                gl.uniform3f(u.u_color!, grey, grey, grey);
+                gl.drawArrays(gl.TRIANGLES, 0, roads[kind].vertices);
+            }
         }
+        gl.stencilMask(0xff);
         gl.disableVertexAttribArray(at.from);
         gl.disableVertexAttribArray(at.to);
         gl.disableVertexAttribArray(at.corner);
         gl.disable(gl.STENCIL_TEST);
         gl.disable(gl.BLEND);
+    }
+
+    /** Each area's vertices in the position buffer: its first, and how many. */
+    #ranges: [number, number][] = [];
+    #lightRanges: LightRoadGroups<[number, number][]> = {
+        both: [],
+        now: [],
+        before: [],
+    };
+
+    setLightRoadAreas(now: number[], before: number[]): void {
+        const groups = lightRoadGroups(now, before);
+        const ranges = (indexes: number[]) =>
+            indexes.flatMap((i) => {
+                const range = this.#ranges[i];
+                return range && range[1] ? [range] : [];
+            });
+        this.#lightRanges = {
+            both: ranges(groups.both),
+            now: ranges(groups.now),
+            before: ranges(groups.before),
+        };
+    }
+
+    /** Sets the light-road bits in the stencil under the light-road areas, drawing no colour. */
+    #markLightRoadAreas(): void {
+        const gl = this.#gl;
+        gl.colorMask(false, false, false, false);
+        gl.enable(gl.STENCIL_TEST);
+        gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+        const marks: [number, [number, number][]][] = [
+            [
+                LIGHT_NOW_BIT,
+                [...this.#lightRanges.both, ...this.#lightRanges.now],
+            ],
+            [
+                LIGHT_BEFORE_BIT,
+                [...this.#lightRanges.both, ...this.#lightRanges.before],
+            ],
+        ];
+        for (const [bit, ranges] of marks) {
+            gl.stencilMask(bit);
+            gl.stencilFunc(gl.ALWAYS, bit, 0xff);
+            for (const [first, count] of ranges) {
+                gl.drawArrays(gl.TRIANGLES, first, count);
+            }
+        }
+        gl.stencilMask(0xff);
+        gl.disable(gl.STENCIL_TEST);
+        gl.colorMask(true, true, true, true);
     }
 
     setGeometry(areas: CanvasArea[]): void {
@@ -476,11 +639,14 @@ class WebGlRenderer implements Renderer {
         const positions = new Float32Array(count * 2);
         const indexes = new Float32Array(count);
         let at = 0;
-        parts.forEach((part, i) => {
+        this.#ranges = parts.map((part, i) => {
             positions.set(part, at * 2);
             indexes.fill(i, at, at + part.length / 2);
+            const range: [number, number] = [at, part.length / 2];
             at += part.length / 2;
+            return range;
         });
+        this.#lightRanges = { both: [], now: [], before: [] };
         gl.bindBuffer(gl.ARRAY_BUFFER, this.#positions);
         gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.#areaIndexes);
@@ -522,7 +688,9 @@ class WebGlRenderer implements Renderer {
         const u = this.#uniforms;
         gl.viewport(0, 0, frame.width, frame.height);
         gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clearStencil(0);
+        gl.stencilMask(0xff);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
         if (!this.#vertices) return;
         gl.useProgram(this.#program);
         const [a, b, c, d, e, f] = frame.transform;
@@ -552,6 +720,7 @@ class WebGlRenderer implements Renderer {
         gl.enableVertexAttribArray(this.#attributes.area);
         gl.vertexAttribPointer(this.#attributes.area, 1, gl.FLOAT, false, 0, 0);
         gl.drawArrays(gl.TRIANGLES, 0, this.#vertices);
+        if (frame.lightRoads.on) this.#markLightRoadAreas();
         gl.disableVertexAttribArray(this.#attributes.position);
         gl.disableVertexAttribArray(this.#attributes.area);
         this.#drawRoads(frame);
@@ -581,6 +750,45 @@ class CanvasRenderer implements Renderer {
     setGeometry(areas: CanvasArea[]): void {
         this.#paths = areas.map((area) => new Path2D(area.path));
         this.#boxes = areas.map((area) => ringBox(area.rings));
+        this.#lightAreas = null;
+    }
+
+    /** The light-road areas in their groups, each as one path (null if empty); null for none. */
+    #lightAreas: LightRoadGroups<Path2D | null> | null = null;
+
+    setLightRoadAreas(now: number[], before: number[]): void {
+        const groups = lightRoadGroups(now, before);
+        const path = (indexes: number[]) => {
+            if (!indexes.length) return null;
+            const path = new Path2D();
+            for (const i of indexes) {
+                const area = this.#paths[i];
+                if (area) path.addPath(area);
+            }
+            return path;
+        };
+        this.#lightAreas =
+            now.length || before.length
+                ? {
+                      both: path(groups.both),
+                      now: path(groups.now),
+                      before: path(groups.before),
+                  }
+                : null;
+    }
+
+    /** Strokes the roads in a colour, at each layer's opacity and width. */
+    #strokeRoads(frame: Frame, color: string): void {
+        const context = this.#context;
+        context.strokeStyle = color;
+        for (const kind of ["minor", "major"] as const) {
+            if (frame.roads[kind] <= 0) continue;
+            context.globalAlpha = ROAD_STYLE[kind].opacity * frame.roads[kind];
+            context.lineWidth =
+                (ROAD_STYLE[kind].width * frame.ratio) / frame.transform[0];
+            context.stroke(this.#roads![kind]);
+        }
+        context.globalAlpha = 1;
     }
 
     setColors(from: Float32Array, to: Float32Array): void {
@@ -618,16 +826,33 @@ class CanvasRenderer implements Renderer {
             context.fill(this.#paths[i]!, "evenodd");
             context.stroke(this.#paths[i]!);
         }
-        if (this.#roads) {
-            context.strokeStyle = "#000";
-            for (const kind of ["minor", "major"] as const) {
-                if (!frame.roads[kind]) continue;
-                context.globalAlpha = ROAD_STYLE[kind].opacity;
-                context.lineWidth =
-                    (ROAD_STYLE[kind].width * frame.ratio) / frame.transform[0];
-                context.stroke(this.#roads[kind]);
+        const light = frame.lightRoads.on ? this.#lightAreas : null;
+        if (this.#roads && !light) {
+            this.#strokeRoads(frame, "#000");
+        } else if (this.#roads && light) {
+            // Black outside the light-road areas: the view with those areas cut out of it.
+            const groups = ["both", "now", "before"] as const;
+            const outside = new Path2D();
+            outside.rect(left, top, right - left, bottom - top);
+            for (const group of groups) {
+                const path = light[group];
+                if (path) outside.addPath(path);
             }
-            context.globalAlpha = 1;
+            context.save();
+            context.clip(outside, "evenodd");
+            this.#strokeRoads(frame, "#000");
+            context.restore();
+            // Each group of light-road areas in its grey.
+            const greys = lightRoadGreys(frame.lightRoads.mix);
+            for (const group of groups) {
+                const path = light[group];
+                if (!path) continue;
+                const grey = Math.round(greys[group] * 255);
+                context.save();
+                context.clip(path, "evenodd");
+                this.#strokeRoads(frame, rgbString(grey, grey, grey));
+                context.restore();
+            }
         }
     }
 }
@@ -651,8 +876,17 @@ export class CountyCanvas {
     #to: Float32Array = new Float32Array();
     #hovered = -1;
     #borders = false;
-    #hasRoads = false;
+    /** The roads set, kept while they fade out. */
+    #roadLines: RoadLines | null = null;
+    #roadsShown = false;
     #minorRoads = false;
+    /** Each road layer's opacity, fading in and out. */
+    #roadOpacity = { major: new Tween(0), minor: new Tween(0) };
+    /** The keys of the areas whose roads are white in the dark theme, now and before the last change. */
+    #lightRoadKeys = new Set<string>();
+    #lightRoadKeysBefore = new Set<string>();
+    /** How far the roads over the areas that changed have turned, 0 to 1. */
+    #lightRoadMix = new Tween(1);
     #frame = 0;
     #easeStart = 0;
     #easing = false;
@@ -704,16 +938,20 @@ export class CountyCanvas {
             ? color.match(/rgb\([^)]*\)/g)
             : null;
         if (pair?.length === 2) {
-            this.#dark ??=
-                this.#computed(
-                    "light-dark(rgb(0, 0, 0), rgb(255, 255, 255))",
-                )[0] > 127;
-            rgb = numbersOf(pair[this.#dark ? 1 : 0]!);
+            rgb = numbersOf(pair[this.#isDark() ? 1 : 0]!);
         } else {
             rgb = this.#computed(color);
         }
         this.#colors.set(color, rgb);
         return rgb;
+    }
+
+    /** Whether the dark theme is on. */
+    #isDark(): boolean {
+        this.#dark ??=
+            this.#computed("light-dark(rgb(0, 0, 0), rgb(255, 255, 255))")[0] >
+            127;
+        return this.#dark;
     }
 
     /** A CSS colour as RGB, through the probe's computed style. */
@@ -770,13 +1008,42 @@ export class CountyCanvas {
         this.#hovered = -1;
         this.#renderer.setGeometry(areas);
         this.#renderer.setColors(this.#from, this.#to);
+        this.#setLightRoadAreas();
         this.draw();
+    }
+
+    /**
+     * The areas whose roads are drawn white in the dark theme, where black ones would not show:
+     * those drawn grey for want of results. Roads over areas that join or leave them turn as
+     * colours change, together with the colours set at the same time.
+     */
+    setLightRoads(keys: Iterable<string>): void {
+        const next = new Set(keys);
+        const same = (a: Set<string>, b: Set<string>) =>
+            a.size === b.size && [...a].every((key) => b.has(key));
+        if (same(next, this.#lightRoadKeys)) return;
+        this.#lightRoadKeysBefore = this.#lightRoadKeys;
+        this.#lightRoadKeys = next;
+        this.#lightRoadMix.set(1, 0);
+        this.#setLightRoadAreas();
+        this.draw();
+    }
+
+    #setLightRoadAreas(): void {
+        const indexes = (keys: Set<string>) =>
+            [...keys].flatMap((key) => {
+                const index = this.#indexOf.get(key);
+                return index === undefined ? [] : [index];
+            });
+        this.#renderer.setLightRoadAreas(
+            indexes(this.#lightRoadKeys),
+            indexes(this.#lightRoadKeysBefore),
+        );
     }
 
     /** New colours by area key, eased to from the current ones (or set at once). */
     setColors(colors: Map<string, string>, animate = true): void {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const ease = animate && !reduce;
+        const ease = animate && !prefersReducedMotion();
         const mix = this.#mixNow();
         const from = new Float32Array(this.#keys.length * 3);
         const to = new Float32Array(this.#keys.length * 3);
@@ -801,20 +1068,37 @@ export class CountyCanvas {
     /** How far the colours have eased, 0 to 1. */
     #mixNow(now = performance.now()): number {
         if (!this.#easing) return 1;
-        return easeInOut(Math.min(1, (now - this.#easeStart) / EASE_TIME));
+        return countyFadeEase(
+            Math.min(1, (now - this.#easeStart) / COUNTY_FADE_TIME),
+        );
     }
 
-    /** The roads over the areas, or none. */
+    /** The roads over the areas, fading in, or none, the roads shown fading out. */
     setRoads(roads: RoadLines | null): void {
-        this.#renderer.setRoads(roads);
-        this.#hasRoads = roads !== null;
-        this.draw();
+        if (roads && roads !== this.#roadLines) {
+            this.#renderer.setRoads(roads);
+            this.#roadLines = roads;
+        }
+        this.#roadsShown = roads !== null;
+        this.#fadeRoads();
     }
 
-    /** Whether the smaller roads show too. */
+    /** Whether the smaller roads show too (fading in and out). */
     set minorRoads(on: boolean) {
         if (on === this.#minorRoads) return;
         this.#minorRoads = on;
+        this.#fadeRoads();
+    }
+
+    #fadeRoads(): void {
+        const targets = {
+            major: this.#roadsShown ? 1 : 0,
+            minor: this.#roadsShown && this.#minorRoads ? 1 : 0,
+        };
+        for (const kind of ["major", "minor"] as const) {
+            const opacity = this.#roadOpacity[kind];
+            if (opacity.target !== targets[kind]) opacity.set(targets[kind]);
+        }
         this.draw();
     }
 
@@ -872,6 +1156,10 @@ export class CountyCanvas {
     #paint(now: number): void {
         const mix = this.#mixNow(now);
         if (mix >= 1) this.#easing = false;
+        const roads = {
+            major: this.#roadOpacity.major.value(now),
+            minor: this.#roadOpacity.minor.value(now),
+        };
         const canvas = this.#canvas;
         const rect = canvas.getBoundingClientRect();
         const matrix = this.#svg.getScreenCTM();
@@ -901,9 +1189,14 @@ export class CountyCanvas {
             borders: this.#borders,
             panel: this.#borders ? this.resolve("var(--panel)") : [0, 0, 0],
             ratio,
-            roads: {
-                major: this.#hasRoads,
-                minor: this.#hasRoads && this.#minorRoads,
+            roads,
+            lightRoads: {
+                on:
+                    (roads.major > 0 || roads.minor > 0) &&
+                    (this.#lightRoadKeys.size > 0 ||
+                        this.#lightRoadKeysBefore.size > 0) &&
+                    this.#isDark(),
+                mix: this.#lightRoadMix.value(now),
             },
             view: [
                 left,
@@ -912,6 +1205,22 @@ export class CountyCanvas {
                 top + rect.height / matrix.d,
             ],
         });
-        if (this.#easing) this.draw();
+        const lightRoadsTurning = this.#lightRoadMix.moving(now);
+        if (
+            !lightRoadsTurning &&
+            this.#lightRoadKeysBefore !== this.#lightRoadKeys
+        ) {
+            // Done turning: the areas before are no longer drawn apart.
+            this.#lightRoadKeysBefore = this.#lightRoadKeys;
+            this.#setLightRoadAreas();
+        }
+        if (
+            this.#easing ||
+            lightRoadsTurning ||
+            this.#roadOpacity.major.moving(now) ||
+            this.#roadOpacity.minor.moving(now)
+        ) {
+            this.draw();
+        }
     }
 }

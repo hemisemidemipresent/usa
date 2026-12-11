@@ -331,6 +331,12 @@ export type HexMapShapes = Record<StateCode, Record<string, HexDistrictShape>>;
 /** Which map draws the House districts. */
 export type DistrictShapeKind = "hex" | "geo";
 
+/** The House map: each state's seats, or every district. */
+export type MapView = "state" | "district";
+
+/** The Senate, governor and presidential map: states, or every county. */
+export type MapShapeKind = "state" | "county";
+
 /** One state on the national geographic district map. */
 export interface GeoNationalState {
     /** The state's border, drawn over its districts. */
