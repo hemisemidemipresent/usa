@@ -1,0 +1,20 @@
+---
+// The national comparison page, e.g. /compare/?current=2026-senate&previous=2024-president: two
+// years' statewide elections compared county by county. Opened from the national results pages.
+import NationalCompare from "../../components/interactive/NationalCompare.svelte";
+import Base from "../../layouts/Base.astro";
+import {
+    allOfficeYears,
+    compareElections,
+    stateNames,
+} from "../../lib/data.ts";
+---
+
+<Base title="Comparing U.S. election results by county">
+    <NationalCompare
+        client:load
+        elections={compareElections()}
+        stateNames={stateNames()}
+        officeYears={allOfficeYears()}
+    />
+</Base>

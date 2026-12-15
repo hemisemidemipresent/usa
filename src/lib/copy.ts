@@ -66,10 +66,10 @@ export function mapHint(
     showingCounties = false,
 ): string {
     if (office === "president" && showingCounties) {
-        return "Margin between the top two candidates in each county (Alaska: each state house district), from D+60 to R+60. Zoom in for more roads and towns; click a county for its state.";
+        return "Margin between the top two candidates in each county. Click a county for its state.";
     }
     if (office !== "house" && showingCounties) {
-        return `Margin between the top two candidates in each county (Alaska: each state house district), from D+60 to R+60. Shaded states had no race this year${awaitingResults ? "; grey counties' results are not yet added" : ""}. Zoom in for more roads and towns; click a county for its state's race.`;
+        return `Margin between the top two candidates in each county (Alaska: each state house district). Shaded states had no race this year${awaitingResults ? "; grey counties' results are not yet added" : ""}.Click a county for its state's race.`;
     }
     if (office === "president") {
         return "Numbers are electoral votes; Maine and Nebraska give two to their statewide winner and one to the winner of each district. Click a state for its results by county.";

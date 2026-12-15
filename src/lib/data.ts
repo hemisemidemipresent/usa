@@ -15,6 +15,7 @@ import {
     type Bounds,
 } from "./geometry.ts";
 import { raceLabel, raceSlug, type CompareRace } from "./compare.ts";
+import { raceEnds, type CompareElection } from "./national-compare.ts";
 import { byState, stateEntries } from "./state-codes.ts";
 import type {
     CountyOffice,
@@ -266,6 +267,50 @@ export function compareRaces(stateCode: PlaceCode): CompareRace[] {
             b.year - a.year ||
             OFFICE_ORDER[a.office] - OFFICE_ORDER[b.office] ||
             Number(a.special) - Number(b.special),
+    );
+}
+
+/**
+ * Every year's elections for an office with county results, newest first, for the national
+ * comparison page, with the states whose race can be compared: the regular one, or the special
+ * one where there was no other (as the national county map picks them).
+ */
+export function compareElections(): CompareElection[] {
+    const index = readPublicJson<CountyResultsIndex>("counties", "index.json");
+    const keys = new Set(index.races);
+    const elections = new Map<string, CompareElection>();
+    for (const key of index.races) {
+        const match =
+            /^(\d{4})\/(president|senate|governor)-([A-Z]{2})(-special)?$/.exec(
+                key,
+            );
+        if (!match) continue;
+        const special = Boolean(match[4]);
+        if (special && keys.has(key.replace(/-special$/, ""))) continue;
+        const results = readPublicJson<CountyResults>(
+            "counties",
+            `${key}.json`,
+        );
+        if (!raceEnds(results)) continue;
+        const year = Number(match[1]);
+        const office = match[2] as CountyOffice;
+        const slug = raceSlug(year, office, false);
+        let election = elections.get(slug);
+        if (!election) {
+            election = {
+                slug,
+                year,
+                office,
+                label: raceLabel(year, office, false),
+                states: [],
+            };
+            elections.set(slug, election);
+        }
+        election.states.push(match[3] as PlaceCode);
+    }
+    return [...elections.values()].sort(
+        (a, b) =>
+            b.year - a.year || OFFICE_ORDER[a.office] - OFFICE_ORDER[b.office],
     );
 }
 

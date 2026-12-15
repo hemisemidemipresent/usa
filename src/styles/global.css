@@ -117,6 +117,10 @@ button {
         animation: none !important;
     }
 }
+/* Seats outside the legend key picked out (see legend-highlight.svelte.ts). */
+.dimmed {
+    opacity: 0.15;
+}
 /* A map being dragged with the mouse (see map-zoom.svelte.ts). */
 .zoom-dragging,
 .zoom-dragging * {

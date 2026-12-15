@@ -55,15 +55,25 @@ export function raceLabel(
     return `${year} ${OFFICE_LABELS[office]}${special ? " (special)" : ""}`;
 }
 
-/** The comparison page for a state, opened on one race (under the site's base path). */
+interface RaceName {
+    year: ElectionYear;
+    office: CountyOffice;
+    special: boolean;
+}
+
+/**
+ * The comparison page for a state, opened on one race, or on two (under the site's base path).
+ */
 export function comparePath(
     stateCode: string,
-    current?: { year: ElectionYear; office: CountyOffice; special: boolean },
+    current?: RaceName,
+    previous?: RaceName,
 ): string {
     const page = `compare/${stateCode}/`;
-    return current
-        ? `${page}?current=${raceSlug(current.year, current.office, current.special)}`
-        : page;
+    if (!current) return page;
+    const slug = (race: RaceName) =>
+        raceSlug(race.year, race.office, race.special);
+    return `${page}?current=${slug(current)}${previous ? `&previous=${slug(previous)}` : ""}`;
 }
 
 /**

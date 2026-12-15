@@ -29,6 +29,8 @@ The site doesn't update live.
 - **President:** electoral votes by state and DC, including Maine's and Nebraska's districts.
 - Stripes mark flipped seats/states
 - Hovering shows details such as candidates, votes and margins.
+- Hovering over a margin band, "Uncontested" or "Flipped" in the legend dims every other seat;
+  clicking keeps it so until clicked again.
 
 ### State pop-ups
 
@@ -46,6 +48,14 @@ Click a state or district to open its pop-up.
     - Connecticut uses towns.
     - DC is a single area.
 - If a state has both a regular and a special election, the pop-up can switch between them.
+
+### Comparing elections
+
+- **National:** `/compare/` (the "Compare" button beside the map switch) shades every county by its
+  swing between two Senate, governor or presidential elections, such as 2026 Senate against 2024
+  President. Only counties with results in both are compared. Click one to compare its state's races.
+- **By state:** `/compare/PA/`, for example (the "Compare" button in a state's pop-up), compares two
+  of the state's races by margin or by votes.
 
 ### Totals and close races
 

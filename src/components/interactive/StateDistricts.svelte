@@ -5,6 +5,7 @@
 <script lang="ts">
     import { DISTRICT_MAP_HINT } from "../../lib/copy.ts";
     import { boundsOfPaths, stateMapFrame } from "../../lib/geometry.ts";
+    import { LegendHighlight } from "../../lib/legend-highlight.svelte.ts";
     import { getResultsState } from "../../lib/state.svelte.ts";
     import Legend from "../shared/Legend.svelte";
     import MarginText from "../shared/MarginText.svelte";
@@ -19,6 +20,7 @@
     const LABEL_ROOM_IN_FONT_SIZES = 1.6;
 
     const results = getResultsState();
+    const highlight = new LegendHighlight();
 
     const stateCode = $derived(results.openState);
     const house = $derived(
@@ -148,10 +150,11 @@
                 viewBox={districtMap.viewBox}
                 fontSize={districtMap.fontSize}
                 strokeWidth={districtMap.strokeWidth}
+                {highlight}
             />
         {/snippet}
         {#snippet footer()}
-            <Legend showUncontested showFlipped />
+            <Legend showUncontested showFlipped {highlight} />
         {/snippet}
     </PopUpShell>
 {/if}

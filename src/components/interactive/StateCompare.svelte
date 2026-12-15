@@ -51,18 +51,16 @@
         MapPlaces,
         PlaceCode,
     } from "../../lib/types.ts";
+    import HoverBox from "../shared/HoverBox.svelte";
     import LeadLegend from "../shared/LeadLegend.svelte";
-    import Legend from "../shared/Legend.svelte";
     import MarginText from "../shared/MarginText.svelte";
+    import RaceSelect from "../shared/RaceSelect.svelte";
+    import SwingLegend from "../shared/SwingLegend.svelte";
     import Masthead from "./Masthead.svelte";
     import { settings } from "../../lib/settings.svelte.ts";
     import { MapZoom } from "../../lib/map-zoom.svelte.ts";
     import ZoomControls from "./ZoomControls.svelte";
     import ArrowLeft from "@lucide/svelte/icons/arrow-left";
-    import ChevronDown from "@lucide/svelte/icons/chevron-down";
-    import Expand from "@lucide/svelte/icons/expand";
-    import Shrink from "@lucide/svelte/icons/shrink";
-    import Vote from "@lucide/svelte/icons/vote";
 
     interface Props {
         stateCode: PlaceCode;
@@ -386,8 +384,6 @@
     const largestSwing = $derived(
         Math.max(0, ...[...changes.values()].map((c) => Math.abs(c.swing))),
     );
-    /** Whether the scale can be fitted to the map: only when no county swings SWING_MAX or more. */
-    const canFit = $derived(changes.size > 0 && Math.ceil(largestSwing) < SWING_MAX);
     const scaleMax = $derived(swingScaleMax(largestSwing, fitScale));
     const fittedMax = $derived(swingScaleMax(largestSwing, true));
 
@@ -461,7 +457,6 @@
 
     // The hover box.
     let hovered: { code: string; x: number; y: number } | null = $state(null);
-    let tooltip: HTMLDivElement | undefined = $state();
     function hover(event: MouseEvent) {
         const code =
             (event.target as Element).closest<SVGElement>("[data-county]")
@@ -474,20 +469,6 @@
     const hoveredName = $derived(
         hovered ? (shapes?.counties[hovered.code]?.name ?? hovered.code) : "",
     );
-    $effect(() => {
-        if (!hovered || !tooltip) return;
-        const padding = 14;
-        let x = hovered.x + padding;
-        let y = hovered.y + padding;
-        const width = tooltip.offsetWidth;
-        const height = tooltip.offsetHeight;
-        if (x + width > innerWidth - 8)
-            x = Math.max(8, hovered.x - width - padding);
-        if (y + height > innerHeight - 8)
-            y = Math.max(8, innerHeight - height - 8);
-        tooltip.style.left = `${x}px`;
-        tooltip.style.top = `${y}px`;
-    });
 
     const backHref = $derived(
         `${BASE}/${pagePath(choice.current.year, choice.current.office, {
@@ -530,59 +511,27 @@
     </div>
 
     <section class="choices" aria-label="Races to compare">
-        <div class="race-choice">
-            <label>
-                <span>Current race</span>
-                <span class="select">
-                    <Vote class="select-icon" size={16} aria-hidden="true" />
-                    <select
-                        value={choice.current.slug}
-                        onchange={(e) => selectCurrent(e.currentTarget.value)}
-                    >
-                        {#each races as race (race.slug)}
-                            <option value={race.slug}>{race.label}</option>
-                        {/each}
-                    </select>
-                    <ChevronDown
-                        class="select-chevron"
-                        size={16}
-                        aria-hidden="true"
-                    />
-                </span>
-            </label>
-        </div>
-        <div class="race-choice">
-            <label>
-                <span>Previous race</span>
-                <span class="select">
-                    <Vote class="select-icon" size={16} aria-hidden="true" />
-                    <select
-                        value={choice.previous?.slug ?? ""}
-                        onchange={(e) => selectPrevious(e.currentTarget.value)}
-                    >
-                        {#if !choice.previous}
-                            <option value="" disabled>None to compare</option>
-                        {/if}
-                        {#each races as race (race.slug)}
-                            <option
-                                value={race.slug}
-                                disabled={race === choice.current ||
-                                    !sameMap(race)}
-                            >
-                                {race.label}{sameMap(race)
-                                    ? ""
-                                    : ` (different ${units.singular} map)`}
-                            </option>
-                        {/each}
-                    </select>
-                    <ChevronDown
-                        class="select-chevron"
-                        size={16}
-                        aria-hidden="true"
-                    />
-                </span>
-            </label>
-        </div>
+        <RaceSelect
+            label="Current race"
+            options={races.map((race) => ({
+                value: race.slug,
+                label: race.label,
+            }))}
+            value={choice.current.slug}
+            onSelect={selectCurrent}
+        />
+        <RaceSelect
+            label="Previous race"
+            options={races.map((race) => ({
+                value: race.slug,
+                label: sameMap(race)
+                    ? race.label
+                    : `${race.label} (different ${units.singular} map)`,
+                disabled: race === choice.current || !sameMap(race),
+            }))}
+            value={choice.previous?.slug ?? ""}
+            onSelect={selectPrevious}
+        />
         <div class="segmented" role="group" aria-label="Map view">
             <button
                 type="button"
@@ -751,32 +700,13 @@
 
     {#if choice.previous}
         {#if choice.view === "margin"}
-            <div class="legend-row">
-                <Legend
-                    continuous
-                    {axis}
-                    maxMargin={scaleMax}
-                    opponent={sides.independentOpponent}
-                />
-                {#if canFit}
-                    <button
-                        type="button"
-                        class="scale-button"
-                        onclick={() => (fitScale = !fitScale)}
-                    >
-                        {#if fitScale}
-                            <Expand size={14} aria-hidden="true" />
-                            Use the usual scale ({axis.left.letter}+{SWING_MAX} to
-                            {axis.right.letter}+{SWING_MAX})
-                        {:else}
-                            <Shrink size={14} aria-hidden="true" />
-                            Fit the scale to this map ({axis.left
-                                .letter}+{fittedMax} to {axis.right
-                                .letter}+{fittedMax})
-                        {/if}
-                    </button>
-                {/if}
-            </div>
+            <SwingLegend
+                {axis}
+                max={scaleMax}
+                fittedMax={changes.size > 0 ? fittedMax : SWING_MAX}
+                opponent={sides.independentOpponent}
+                bind:fit={fitScale}
+            />
         {:else}
             <LeadLegend
                 sides={[]}
@@ -794,11 +724,9 @@
     </p>
 </main>
 
-<div
-    class="tooltip"
-    hidden={!hovered}
-    bind:this={tooltip}
-    style:border-top-color={hoveredChange
+<HoverBox
+    point={hovered}
+    accent={hoveredChange
         ? PARTY_TEXT_COLORS[
               swingSide(
                   choice.view === "votes"
@@ -854,7 +782,7 @@
             <div class="meta">No results in both races.</div>
         {/if}
     {/if}
-</div>
+</HoverBox>
 
 <style>
     .headline-block {
@@ -887,63 +815,6 @@
         align-items: flex-end;
         gap: 14px 32px;
         margin-top: 18px;
-    }
-    .race-choice {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    label {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        font-size: 13px;
-        color: var(--muted);
-    }
-    /* A native select, restyled: a Lucide icon before the text and a chevron after it. */
-    .select {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        color: var(--ink);
-    }
-    select {
-        appearance: none;
-        font: 500 14px var(--mono);
-        color: var(--ink);
-        background: var(--page);
-        border: 1px solid var(--ink);
-        border-radius: 0;
-        padding: 6px 32px 6px 32px;
-        min-width: 13ch;
-        cursor: pointer;
-    }
-    select:hover {
-        background: var(--hover);
-    }
-    select:disabled {
-        cursor: default;
-        color: var(--muted);
-        border-color: var(--hairline);
-    }
-    select option {
-        background: var(--page);
-        color: var(--ink);
-    }
-    .select :global(.select-icon),
-    .select :global(.select-chevron) {
-        position: absolute;
-        pointer-events: none;
-    }
-    .select :global(.select-icon) {
-        left: 9px;
-        color: var(--muted);
-    }
-    .select :global(.select-chevron) {
-        right: 9px;
-    }
-    .select:has(select:disabled) :global(.select-chevron) {
-        color: var(--muted);
     }
     /* Roads and cities (from The New York Times' county maps) over the counties, as on the
        county pop-up; they don't catch the pointer, so hovering still finds the county. */
@@ -1049,80 +920,11 @@
     .vote-margin {
         font-family: var(--mono);
     }
-    .legend-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0 24px;
-    }
-    .scale-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 12px;
-        padding: 5px 10px;
-        background: none;
-        border: 1px solid var(--ink);
-        cursor: pointer;
-        font: 500 13px var(--mono);
-    }
-    .scale-button:hover {
-        background: var(--hover);
-    }
     .note {
         font-size: 13px;
         color: var(--muted);
         margin: 10px 0 0;
         max-width: 75ch;
-    }
-    .tooltip {
-        position: fixed;
-        z-index: 40;
-        pointer-events: none;
-        background: var(--page);
-        color: var(--ink);
-        border: 1px solid var(--hairline);
-        border-top: 4px solid var(--ink);
-        box-shadow: var(--shadow);
-        padding: 10px 12px 11px;
-        width: max-content;
-        max-width: min(370px, calc(100vw - 24px));
-        font-size: 13.5px;
-        line-height: 1.4;
-    }
-    .tooltip h3 {
-        font-weight: 800;
-        font-size: 17px;
-        letter-spacing: -0.01em;
-        margin: 0;
-    }
-    .tooltip .swing {
-        margin: 2px 0 6px;
-        font: 500 18px var(--mono);
-    }
-    .tooltip .swing small {
-        font: 400 12px var(--sans);
-        color: var(--muted);
-    }
-    .tooltip .meta {
-        color: var(--muted);
-        font-size: 12.5px;
-    }
-    .tooltip table {
-        border-collapse: collapse;
-        width: 100%;
-        font-variant-numeric: tabular-nums;
-    }
-    .tooltip td {
-        padding: 4px 4px 4px 0;
-        border-top: 1px solid var(--hairline);
-    }
-    .tooltip td.number {
-        text-align: right;
-        white-space: nowrap;
-        font-family: var(--mono);
-        font-size: 12.5px;
-        padding-left: 10px;
     }
     @media (max-width: 560px) {
         .map-panel {

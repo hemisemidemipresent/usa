@@ -14,6 +14,8 @@
 
 <script lang="ts">
     import { districtPaint, flipPatternsMarkup } from "../../lib/flip-patterns.ts";
+    import { NO_DATA_TEXT } from "../../lib/colors.ts";
+    import type { LegendHighlight } from "../../lib/legend-highlight.svelte.ts";
     import { districtTextColor } from "../../lib/margins.ts";
     import { districtKey, houseRaceFor } from "../../lib/summaries.ts";
     import type { HouseResults, StateCode } from "../../lib/types.ts";
@@ -26,6 +28,8 @@
         viewBox: string;
         fontSize: number;
         strokeWidth: number;
+        /** What the legend picks out. */
+        highlight: LegendHighlight;
     }
 
     let {
@@ -36,6 +40,7 @@
         viewBox,
         fontSize,
         strokeWidth,
+        highlight,
     }: Props = $props();
 </script>
 
@@ -47,14 +52,13 @@
 >
     <defs>{@html flipPatternsMarkup("pop-up", viewBox)}</defs>
     {#each districts as district (district.number)}
+        {@const race = houseRaceFor(house, stateCode, district.number)}
         <path
             class="district"
+            class:dimmed={highlight.dimsDistrict(race)}
             data-district={districtKey(stateCode, district.number)}
             d={district.path}
-            fill={districtPaint(
-                houseRaceFor(house, stateCode, district.number),
-                "pop-up",
-            )}
+            fill={districtPaint(race, "pop-up")}
             fill-rule="evenodd"
             stroke="var(--panel)"
             stroke-width={strokeWidth}
@@ -63,15 +67,16 @@
     {/each}
     {#each districts as district (district.number)}
         {#if district.showLabel}
+            {@const race = houseRaceFor(house, stateCode, district.number)}
             <text
                 x={district.labelPoint[0]}
                 y={district.labelPoint[1]}
                 text-anchor="middle"
                 dominant-baseline="central"
                 font-size={fontSize}
-                fill={districtTextColor(
-                    houseRaceFor(house, stateCode, district.number),
-                )}
+                fill={highlight.dimsDistrict(race)
+                    ? NO_DATA_TEXT
+                    : districtTextColor(race)}
                 pointer-events="none"
             >
                 {districts.length === 1 ? "AL" : district.number}
@@ -93,6 +98,7 @@
     }
     .district {
         cursor: pointer;
+        transition: opacity 0.2s ease;
     }
     .district:hover {
         filter: brightness(0.86);

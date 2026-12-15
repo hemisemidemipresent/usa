@@ -6,6 +6,7 @@
 import { getContext, setContext, tick } from "svelte";
 import type { Bounds } from "./geometry.ts";
 import { CountyPanel, type OpenCountyRace } from "./counties.svelte.ts";
+import { LegendHighlight } from "./legend-highlight.svelte.ts";
 import { fadeIn, leaveFadingSnapshot } from "./map-transitions.ts";
 import { targetAt } from "./tooltip-targets.ts";
 import {
@@ -148,6 +149,8 @@ export class ResultsState {
     readonly shapes = new DistrictShapes();
     /** The Senate, governor and presidential maps by county. */
     readonly nationalCounties = new NationalCounties();
+    /** What the legend picks out on the national maps. */
+    readonly legendHighlight = new LegendHighlight();
     tooltip: { target: TooltipTarget; pointer: PointerPosition } | null =
         $state(null);
 

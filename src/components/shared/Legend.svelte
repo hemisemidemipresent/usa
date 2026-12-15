@@ -1,5 +1,6 @@
-<!-- Diverging margin ramp (Democratic left, unless given another axis), plus optional Independent, uncontested and flipped-seat keys. -->
+<!-- Diverging margin ramp (Democratic left, unless given another axis), plus optional Independent, uncontested and flipped-seat keys. The four bands and the keys beside them pick out their seats on the map. -->
 <script lang="ts">
+    import { onMount } from "svelte";
     import {
         FLIP_STRIPE_PALETTE,
         MARGIN_PALETTE,
@@ -14,6 +15,8 @@
     } from "../../lib/margins.ts";
     import { siteMarginScale } from "../../lib/site-margin-scale.ts";
     import type { Side } from "../../lib/colors.ts";
+    import type { LegendHighlight } from "../../lib/legend-highlight.svelte.ts";
+    import type { LegendKey } from "../../lib/legend-keys.ts";
 
     interface Props {
         showIndependent?: boolean;
@@ -33,6 +36,8 @@
         axis?: MarginAxis | null;
         /** The margin the continuous bar's ends stand for, if not CONTINUOUS_MARGIN_MAX. */
         maxMargin?: number;
+        /** What the legend picks out on its map; needed with the four bands. */
+        highlight?: LegendHighlight;
     }
 
     let {
@@ -44,6 +49,7 @@
         opponent = "R",
         axis = null,
         maxMargin = CONTINUOUS_MARGIN_MAX,
+        highlight,
     }: Props = $props();
 
     const ends = $derived(axis ?? PARTY_AXIS);
@@ -51,7 +57,54 @@
         ends.left.side === "I" || ends.right.side === "I",
     );
 
-    const ramp = [...MARGIN_PALETTE.D].reverse().concat(MARGIN_PALETTE.R);
+    /** A side's four bands, narrowest first, with what each is called. */
+    function bands(side: Side): { key: LegendKey; label: string }[] {
+        const names = [
+            `${side} by under 1`,
+            `${side}+1 to ${side}+5`,
+            `${side}+5 to ${side}+15`,
+            `${side}+15 or more`,
+        ];
+        return MARGIN_PALETTE[side].map((key, i) => ({
+            key,
+            label: names[i]!,
+        }));
+    }
+    const ramp = [...bands("D").reverse(), ...bands("R")];
+    const independentBands = bands("I");
+
+    /** The keys that can be picked out. */
+    const keys = $derived<LegendKey[]>([
+        ...(continuous ? [] : ramp.map(({ key }) => key)),
+        ...(!continuous && showIndependent
+            ? independentBands.map(({ key }) => key)
+            : []),
+        ...(showUncontested ? (["uncontested"] as const) : []),
+        ...(showFlipped ? (["flipped"] as const) : []),
+    ]);
+    $effect(() => highlight?.keepOnly(keys));
+    onMount(() => () => highlight?.clear());
+
+    /** What makes a button pick out a key: the mouse over it, or a click, which holds it. */
+    function keyButton(key: LegendKey) {
+        return {
+            type: "button",
+            "aria-pressed": highlight?.pinned === key,
+            onpointerenter(event: PointerEvent) {
+                // A tap is only a click: it would leave the key hovered.
+                if (highlight && event.pointerType !== "touch") {
+                    highlight.hovered = key;
+                }
+            },
+            onpointerleave() {
+                if (highlight) highlight.hovered = null;
+            },
+            onclick() {
+                highlight?.toggle(key);
+            },
+        } as const;
+    }
+
     const ticks = ["D+15", "D+5", "D+1", "0", "R+1", "R+5", "R+15"];
 
     type Theme = Parameters<MarginScale>[2];
@@ -118,8 +171,15 @@
     {:else}
         <div>
             <div class="ramp">
-                {#each ramp as color, i (i)}<i style:background={color}
-                    ></i>{/each}
+                {#each ramp as { key, label } (key)}
+                    <button
+                        {...keyButton(key)}
+                        class="band"
+                        class:active={highlight?.active === key}
+                        style:background={key}
+                        aria-label={label}
+                    ></button>
+                {/each}
                 {#each ticks as tick, i (tick)}<span
                         class="ramp-tick"
                         style:grid-column={i + 2}
@@ -140,24 +200,38 @@
         {#if showIndependent}
             <div class="legend-key">
                 <span class="swatches">
-                    {#each MARGIN_PALETTE.I as color (color)}<i
-                            style:background={color}
-                        ></i>{/each}
+                    {#each independentBands as { key, label } (key)}
+                        <button
+                            {...keyButton(key)}
+                            class="band"
+                            class:active={highlight?.active === key}
+                            style:background={key}
+                            aria-label={label}
+                        ></button>
+                    {/each}
                 </span>Independent
             </div>
         {/if}
     {/if}
     {#if showUncontested}
-        <div class="legend-key">
+        <button
+            {...keyButton("uncontested")}
+            class="legend-key"
+            class:active={highlight?.active === "uncontested"}
+        >
             <span class="swatches">
                 <i style:background={UNCONTESTED_COLORS.D}></i><i
                     style:background={UNCONTESTED_COLORS.R}
                 ></i>
             </span>Uncontested by other party
-        </div>
+        </button>
     {/if}
     {#if showFlipped}
-        <div class="legend-key">
+        <button
+            {...keyButton("flipped")}
+            class="legend-key"
+            class:active={highlight?.active === "flipped"}
+        >
             <span class="swatches">
                 {#each ["D", "R"] as const as side (side)}<i
                         class="striped"
@@ -165,7 +239,7 @@
                         style:--stripe={FLIP_STRIPE_PALETTE[side][2]}
                     ></i>{/each}
             </span>{flippedLabel}
-        </div>
+        </button>
     {/if}
 </div>
 
@@ -184,9 +258,34 @@
         grid-template-columns: repeat(8, 34px);
         row-gap: 4px;
     }
-    .ramp i {
+    button {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+    .band {
+        position: relative;
         height: 14px;
         display: block;
+    }
+    /* Reaches above and below the band, which is thin for a fingertip. */
+    .band::after {
+        content: "";
+        position: absolute;
+        inset: -10px 0;
+    }
+    button.active {
+        outline: 2px solid var(--ink);
+    }
+    .band.active {
+        z-index: 1;
+    }
+    .legend-key.active {
+        outline-offset: 4px;
     }
     .ramp-tick {
         grid-row: 2;
@@ -243,6 +342,9 @@
     }
     .swatches {
         display: inline-flex;
+    }
+    .swatches .band {
+        width: 18px;
     }
     .swatches i {
         width: 18px;

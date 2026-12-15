@@ -70,14 +70,15 @@
             {#each states as stateCode (stateCode)}
                 <g data-hex-state={stateCode}>
                     {#each Object.entries(shapes?.[stateCode] ?? {}) as [number, shape] (number)}
+                        {@const race = houseRaceFor(house, stateCode, number)}
                         <path
                             class="district"
+                            class:dimmed={results.legendHighlight.dimsDistrict(
+                                race,
+                            )}
                             data-district={districtKey(stateCode, number)}
                             d={shape.path}
-                            fill={districtPaint(
-                                houseRaceFor(house, stateCode, number),
-                                "hex",
-                            )}
+                            fill={districtPaint(race, "hex")}
                             stroke="var(--panel)"
                             stroke-width="1.2"
                             stroke-linejoin="round"
@@ -100,6 +101,7 @@
     }
     .district {
         cursor: pointer;
+        transition: opacity 0.2s ease;
     }
     .district:hover {
         filter: brightness(0.86);

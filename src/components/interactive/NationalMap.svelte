@@ -130,11 +130,16 @@
         svg.prepend(defs);
     }
 
+    /** Recolours every state, dimming those outside the legend key picked out. */
     function paintStates(svg: SVGSVGElement) {
         svg.querySelectorAll<SVGElement>("[data-st]").forEach((shape) => {
             if (shape.dataset.lab) return;
             const result = stateResult(parseStateCode(shape.dataset.st));
             shape.style.fill = result ? result.fill : "var(--no-data)";
+            shape.classList.toggle(
+                "dimmed",
+                results.legendHighlight.dims(result),
+            );
             paintStripes(shape, result, "states");
         });
         svg.querySelectorAll<SVGElement>("[data-lab]").forEach((owner) => {
@@ -155,7 +160,10 @@
             // already have as an attribute: `translate` adds to it.
             text.style.translate =
                 label !== null ? "0 0" : `0 ${CENTRED_LABEL_SHIFT}px`;
-            text.style.fill = result ? result.text : NO_DATA_TEXT;
+            text.style.fill =
+                result && !results.legendHighlight.dims(result)
+                    ? result.text
+                    : NO_DATA_TEXT;
         });
     }
 
@@ -226,6 +234,11 @@
                     circle.style.transition = "";
                 }
                 circle.style.fill = special.fill;
+                circle.style.setProperty("--circle-fill", special.fill);
+                circle.classList.toggle(
+                    "dimmed",
+                    results.legendHighlight.dims(special),
+                );
                 paintStripes(circle, special, "states");
             }
         }
@@ -364,6 +377,7 @@
     .us-map :global(text) {
         transition:
             fill var(--map-time) ease,
+            opacity 0.2s ease,
             translate 0.3s ease;
     }
     /* The margin, which fades as its label slides. */
@@ -394,6 +408,16 @@
             fill var(--map-time) ease,
             opacity 0.5s ease;
     }
+    /* Dimmed by colour, not opacity, which would show the state under it. */
+    .us-map :global(circle.special-election.dimmed) {
+        fill: color-mix(
+            in srgb,
+            var(--circle-fill) 15%,
+            var(--panel)
+        ) !important;
+        opacity: 1;
+        transition-duration: 0.2s, 0.5s;
+    }
     .us-map :global(circle.special-election:hover),
     .us-map :global(circle.special-election.hovered) {
         filter: brightness(0.9);
@@ -402,6 +426,11 @@
     .us-map :global(circle.flip-stripes) {
         pointer-events: none;
         transition: opacity 0.5s ease;
+    }
+    /* Over a dimmed shape, whose own colour is enough. Stripes set their opacity inline. */
+    .us-map :global(.dimmed + .flip-stripes) {
+        opacity: 0 !important;
+        transition-duration: 0.2s;
     }
     .us-map :global([data-st]:hover + .flip-stripes),
     .us-map :global(circle:hover + .flip-stripes),

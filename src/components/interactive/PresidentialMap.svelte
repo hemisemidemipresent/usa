@@ -52,12 +52,17 @@
         return { fill, flipped: contest.flipped, text: textColorOnFill(fill) };
     }
 
+    /** Recolours every place, dimming those outside the legend key picked out. */
     function paint(president: PresidentialResults) {
         container
             .querySelectorAll<SVGElement>("[data-unit]")
             .forEach((shape) => {
                 const result = unitResult(president, shape.dataset.unit);
                 shape.style.fill = result?.fill ?? "var(--no-data)";
+                shape.classList.toggle(
+                    "dimmed",
+                    results.legendHighlight.dims(result),
+                );
                 paintStripes(shape, result, "president");
             });
         container
@@ -65,7 +70,10 @@
             .forEach((label) => {
                 const unit = label.dataset.label;
                 const result = unitResult(president, unit);
-                label.style.fill = result?.text ?? NO_DATA_TEXT;
+                label.style.fill =
+                    result && !results.legendHighlight.dims(result)
+                        ? result.text
+                        : NO_DATA_TEXT;
                 // The 2012 map also serves 2000–2020, whose electoral votes differ.
                 const votes = label.querySelector('[map-type="value-text"]');
                 const contest = contestFor(president, unit);
@@ -152,7 +160,9 @@
     }
     .president-map :global([data-unit]) {
         cursor: pointer;
-        transition: fill var(--map-time) ease;
+        transition:
+            fill var(--map-time) ease,
+            opacity 0.2s ease;
     }
     .president-map :global([data-unit]:hover),
     .president-map :global([data-unit]:hover + .flip-stripes) {
@@ -161,6 +171,11 @@
     .president-map :global(.flip-stripes) {
         pointer-events: none;
         transition: opacity 0.5s ease;
+    }
+    /* Over a dimmed shape, whose own colour is enough. Stripes set their opacity inline. */
+    .president-map :global(.dimmed + .flip-stripes) {
+        opacity: 0 !important;
+        transition-duration: 0.2s;
     }
     /* Labels sit on their shapes, which take the pointer. */
     .president-map :global([data-label]) {

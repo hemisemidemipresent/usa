@@ -26,7 +26,7 @@ export function paintStripes(
         stripes = shape.cloneNode(true) as SVGElement;
         // Only the shape itself is looked up by these.
         for (const name of IDENTIFYING) stripes.removeAttribute(name);
-        stripes.classList.remove("hovered");
+        stripes.classList.remove("hovered", "dimmed");
         stripes.classList.add("flip-stripes");
         stripes.setAttribute("aria-hidden", "true");
         stripes.style.opacity = "0";

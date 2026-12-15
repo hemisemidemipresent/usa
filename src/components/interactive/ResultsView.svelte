@@ -385,6 +385,7 @@
             flippedLabel={results.office === "president"
                 ? "Flipped since the last election"
                 : undefined}
+            highlight={results.legendHighlight}
         />
         <div class="source-line">
             {#if awaitingResults}
